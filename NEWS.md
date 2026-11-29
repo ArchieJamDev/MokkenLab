@@ -1,4 +1,4 @@
-# MokkenLab 1.0.5 (2026-11-29)
+# MokkenLab 1.0.5 (released 2026-11-29, DOI 10.5281/zenodo.24648390)
 
 Cleanup from the jamovi module audit of 1.0.4 (2026-11-28). No option is
 renamed, no result changes and nothing visible changes, so saved analyses

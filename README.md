@@ -252,7 +252,7 @@ deletion or two-way imputation) rather than silently.
 MokkenLab is in the official jamovi Library. In jamovi, open
 **Modules** (the **+** at the right of the Analyses ribbon) › **jamovi
 library**, find **MokkenLab** and click **Install**. The Library may carry
-an earlier version than the latest release (1.0.4, accepted on 2026-11-28; 1.0.5 is being prepared);
+an earlier version than the latest release (1.0.5, submitted to jamovi);
 the [release notes](NEWS.md) list what changed in each version.
 
 ### From source (any system)
@@ -334,7 +334,8 @@ package.
 | 10 | Published in the jamovi Library (from version 1.0.1) | ✅ Done |
 | 11 | Version 1.0.4 accepted for the jamovi Library (2026-11-28) | ✅ Done |
 | 12 | Ribbon icon for the *Mokken Lab* menu (`jamovi/icons/mokkenlab.svg`), shown once jamovi supports module menu icons | ✅ Done |
-| 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`) | 🔄 In progress |
+| 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`), with Zenodo DOI [10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390) | ✅ Done |
+| 14 | Version 1.0.5 submitted to update the jamovi Library | 🔄 In progress |
 
 ---
 
@@ -344,11 +345,11 @@ If you use MokkenLab in your research, please cite the module and the mokken
 package. Every release is archived in Zenodo. The DOI
 [10.5281/zenodo.23955263](https://doi.org/10.5281/zenodo.23955263) covers all
 versions and always resolves to the latest one; each version also has its own
-DOI, listed on the Zenodo page. Version 1.0.4 is
-[10.5281/zenodo.24441938](https://doi.org/10.5281/zenodo.24441938).
+DOI, listed on the Zenodo page. Version 1.0.5 is
+[10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390).
 
 > Chacón Chacón, A. D. L. (2026). *MokkenLab: A jamovi module for Mokken
-> scale analysis* (Version 1.0.4) [Computer software]. Zenodo.
+> scale analysis* (Version 1.0.5) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.23955263
 
 > van der Ark, L. A. (2012). New developments in Mokken scale analysis in R.
