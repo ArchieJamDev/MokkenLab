@@ -1,7 +1,7 @@
 ---
 name: MokkenLab
 title: Mokken Lab
-version: 1.0.4
+version: 1.0.5
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -23,7 +23,6 @@ description: >
   documentation.
 usesNative: false
 minApp: 1.0.8
-icon: assets/mokkenlab-icon.png
 menuIcons:
   Mokken Lab: icons/mokkenlab.svg
 analyses:
