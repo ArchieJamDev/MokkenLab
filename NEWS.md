@@ -1,3 +1,22 @@
+# MokkenLab 1.0.5 (2026-11-29)
+
+Cleanup from the jamovi module audit of 1.0.4 (2026-11-28). No option is
+renamed, no result changes and nothing visible changes, so saved analyses
+are not affected.
+
+## Internal changes
+
+* **One icon route.** The ribbon button is drawn only from `menuIcons:` in
+  `jamovi/0000.yaml`, which maps the *Mokken Lab* menu group to
+  `jamovi/icons/mokkenlab.svg`. The unused `icon:` key and the file it
+  pointed to, `jamovi/assets/mokkenlab-icon.png`, were removed, so the PNG is
+  no longer packaged into the module.
+* The leftover `docs/logo/analysis-mokkenlab.svg`, an older copy of the
+  ribbon artwork that nothing referenced, was removed.
+* `ARCHITECTURE.md` and `DEVELOPER_GUIDE.md` now describe the real
+  `jamovi/` and `inst/` folders (icons and translations) instead of an
+  `assets/` folder.
+
 # MokkenLab 1.0.4 (released 2026-11-22, DOI 10.5281/zenodo.24441938)
 
 Wording fixes from the jamovi module audit of 1.0.3 (2026-11-21). No option

@@ -181,11 +181,11 @@ MokkenLab/
 
 ├── jamovi/
 
-│   └── assets/
+│   └── icons/
 
 ├── inst/
 
-│   └── assets/
+│   └── i18n/
 
 ├── data/
 
@@ -230,12 +230,14 @@ DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
 
-Defines analysis options and user interfaces. Also holds `jamovi/assets/`,
-the module's own icon.
+Defines analysis options and user interfaces. Also holds the ribbon icon,
+`jamovi/icons/mokkenlab.svg`, which `menuIcons:` in `0000.yaml` maps to the
+*Mokken Lab* menu group; it is the module's only icon route.
 
 ### inst/
 
-Package-installed resources: icons/logos and the plain-text `CITATION` file.
+Package-installed resources: translations (`inst/i18n/`) and the plain-text
+`CITATION` file.
 
 ### data/ and data-raw/
 
