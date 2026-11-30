@@ -252,8 +252,8 @@ deletion or two-way imputation) rather than silently.
 MokkenLab is in the official jamovi Library. In jamovi, open
 **Modules** (the **+** at the right of the Analyses ribbon) › **jamovi
 library**, find **MokkenLab** and click **Install**. The Library may carry
-an earlier version than the latest release (1.0.5, submitted to jamovi);
-the [release notes](NEWS.md) list what changed in each version.
+an earlier version than the latest release on GitHub; the
+[release notes](NEWS.md) list what changed in each version.
 
 ### From source (any system)
 
@@ -333,9 +333,9 @@ package.
 | 9 | Version 1.0.4, wording fixes from the jamovi audit of 1.0.3, with Zenodo DOI [10.5281/zenodo.24441938](https://doi.org/10.5281/zenodo.24441938) | ✅ Done |
 | 10 | Published in the jamovi Library (from version 1.0.1) | ✅ Done |
 | 11 | Version 1.0.4 accepted for the jamovi Library (2026-11-28) | ✅ Done |
-| 12 | Ribbon icon for the *Mokken Lab* menu (`jamovi/icons/mokkenlab.svg`), shown once jamovi supports module menu icons | ✅ Done |
+| 12 | Ribbon icon for the *Mokken Lab* menu (`jamovi/icons/mokkenlab.svg`), declared with `menuIcons:` in `jamovi/0000.yaml` | ✅ Done |
 | 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`), with Zenodo DOI [10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390) | ✅ Done |
-| 14 | Version 1.0.5 submitted to update the jamovi Library | 🔄 In progress |
+| 14 | Version 1.0.5 accepted for the jamovi Library (2026-11-29) | ✅ Done |
 
 ---
 
