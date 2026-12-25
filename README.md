@@ -252,7 +252,8 @@ deletion or two-way imputation) rather than silently.
 MokkenLab is in the official jamovi Library. In jamovi, open
 **Modules** (the **+** at the right of the Analyses ribbon) › **jamovi
 library**, find **MokkenLab** and click **Install**. The Library may carry
-an earlier version than the latest release on GitHub; the
+an earlier version than the latest release on GitHub (from 1.1.0 on, MokkenLab
+requires jamovi 28.14 or later; jamovi 2.7 users keep 1.0.5); the
 [release notes](NEWS.md) list what changed in each version.
 
 ### From source (any system)
@@ -336,6 +337,7 @@ package.
 | 12 | Ribbon icon for the *Mokken Lab* menu (`jamovi/icons/mokkenlab.svg`), declared with `menuIcons:` in `jamovi/0000.yaml` | ✅ Done |
 | 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`), with Zenodo DOI [10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390) | ✅ Done |
 | 14 | Version 1.0.5 accepted for the jamovi Library (2026-11-29) | ✅ Done |
+| 15 | Version 1.1.0 (requires jamovi 28.14 or later): theoretical subscales with confirmatory DETECT, person fit (Gnormed, U3, Ht), scores and norms as new variables, colour for significant results, simulated example datasets and a reading under every plot, with Zenodo DOI [10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423) | ✅ Done |
 
 ---
 
@@ -345,11 +347,11 @@ If you use MokkenLab in your research, please cite the module and the mokken
 package. Every release is archived in Zenodo. The DOI
 [10.5281/zenodo.23955263](https://doi.org/10.5281/zenodo.23955263) covers all
 versions and always resolves to the latest one; each version also has its own
-DOI, listed on the Zenodo page. Version 1.0.5 is
-[10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390).
+DOI, listed on the Zenodo page. Version 1.1.0 is
+[10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423).
 
 > Chacón Chacón, A. D. L. (2026). *MokkenLab: A jamovi module for Mokken
-> scale analysis* (Version 1.0.5) [Computer software]. Zenodo.
+> scale analysis* (Version 1.1.0) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.23955263
 
 > van der Ark, L. A. (2012). New developments in Mokken scale analysis in R.
