@@ -88,6 +88,11 @@ items:
         title: "Value"
         type: text
 
+  - name: scalesGuide
+    title: How to read the subscale table
+    type: Html
+    visible: (showGuides)
+
   - name: scales
     title: Scalability of each subscale
     type: Table
@@ -175,6 +180,11 @@ items:
         title: "Strength"
         type: text
 
+  - name: crossGuide
+    title: How to read item scalability with each subscale
+    type: Html
+    visible: (showGuides && showCrossHi)
+
   - name: crossHi
     title: Item scalability with each subscale
     type: Table
@@ -205,6 +215,11 @@ items:
         title: "Reading"
         type: text
 
+  - name: betweenGuide
+    title: How to read scalability between subscales
+    type: Html
+    visible: (showGuides && showBetween)
+
   - name: between
     title: Scalability between subscales
     type: Table
@@ -227,6 +242,11 @@ items:
       - name: subscale
         title: "Subscale"
         type: text
+
+  - name: detectGuide
+    title: How to read confirmatory DETECT
+    type: Html
+    visible: (showGuides && showDetect)
 
   - name: detect
     title: Confirmatory DETECT
@@ -270,6 +290,11 @@ items:
       - name: reading
         title: "Reading"
         type: text
+
+  - name: aispGuide
+    title: How to read the comparison with automated item selection
+    type: Html
+    visible: (showGuides && showAisp)
 
   - name: aisp
     title: Agreement with the automated item selection

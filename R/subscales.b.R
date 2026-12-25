@@ -174,6 +174,12 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             c_bound <- as.numeric(self$options$lowerbound)
             warnings <- character(0)
 
+            if (isTRUE(self$options$showGuides)) {
+                guides <- c(scalesGuide = "sub_scales", crossGuide = "sub_cross", betweenGuide = "sub_between",
+                            detectGuide = "sub_detect", aispGuide = "sub_aisp")
+                for (name in names(guides))
+                    self$results[[name]]$setContent(.mk_guide_block(lang, guides[[name]]))
+            }
             if (isTRUE(self$options$showChoicesGuide))
                 self$results$choicesGuide$setContent(.mk_choices_guide(lang,
                     .mk_data_choices(lang, self$options, prep)))
@@ -346,6 +352,10 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             se <- .mk_clean_num(fit$value$se.H)
             ci <- .mk_ci(h, se, level, self$options$typeCI)
             out$h <- h
+            hi <- as.numeric(fit$value$Hi)
+            out$n_items <- ncol(Xs)
+            out$min_hi <- .mk_clean_num(min(hi))
+            out$min_item <- colnames(Xs)[which.min(hi)]
             values <- c(values, list(est = h, se = se, lower = .mk_clean_num(ci$lower), upper = .mk_clean_num(ci$upper),
                                      minHi = .mk_clean_num(min(as.numeric(fit$value$Hi))),
                                      strength = .mk_h_label(lang, h)))
@@ -355,8 +365,10 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 out$warnings <- c(out$warnings, rel$warnings)
                 if (is.null(rel$value))
                     table$addFootnote(rowKey = k, col = "ms", sprintf(txt("subscales", "rel_failed"), rel$error))
-                else
+                else {
                     values$ms <- .mk_clean_num(rel$value$MS)
+                    out$ms <- values$ms
+                }
             }
             if (isTRUE(self$options$showMono)) {
                 mono <- .mk_cached_capture(store, "check.monotonicity", list(Xs), mokken::check.monotonicity,
@@ -407,6 +419,7 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             low <- character(0)
             other <- character(0)
             negative <- character(0)
+            moves <- list()
             for (i in seq_along(items)) {
                 own_k <- match(membership[i], st$labels)
                 own_h <- cross[i, own_k]
@@ -421,7 +434,11 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 is_low <- is.finite(own_h) && own_h < c_bound
                 is_negative <- is.finite(own_h) && own_h < 0
                 if (is_low) low <- c(low, items[i])
-                if (better) other <- c(other, items[i])
+                if (better) {
+                    other <- c(other, items[i])
+                    moves[[items[i]]] <- sprintf(txt("subscales", "interp_item_move"), items[i], .mk_fmt_num(own_h, 2),
+                                                 st$labels[own_k], .mk_fmt_num(cross[i, best_k], 2), st$labels[best_k])
+                }
                 if (is_negative) negative <- c(negative, items[i])
                 verdict <- if (is_low && better) sprintf(txt("subscales", "fit_low_other"), st$labels[best_k])
                            else if (better) sprintf(txt("subscales", "fit_other"), st$labels[best_k])
@@ -437,7 +454,7 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             if (isTRUE(self$options$showCrossHi))
                 self$results$crossHi$setNote("cross", txt("subscales", "cross_note"))
-            list(low = low, other = other, negative = negative)
+            list(low = low, other = other, negative = negative, moves = unlist(moves, use.names = FALSE))
         },
 
         # ---------------------------------------------------------------------
@@ -494,6 +511,18 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 }
                 private$.addKey("findings", sprintf(txt("subscales", "key_scales"), f2(min(hs, na.rm = TRUE)),
                                                     f2(max(hs, na.rm = TRUE))))
+                # One sentence per subscale: H and its strength, the weakest
+                # item and, when computed, the reliability.
+                # ES: Una frase por subescala: H y su fuerza, el ítem más
+                # débil y, si se calculó, la fiabilidad.
+                for (p in per) {
+                    if (!is.finite(.mk_clean_num(p$h))) next
+                    line <- sprintf(txt("subscales", "interp_subscale"), p$label, as.integer(p$n_items), f2(p$h),
+                                    .mk_h_label(lang, p$h), p$min_item, f2(p$min_hi))
+                    if (is.finite(.mk_clean_num(p$ms)))
+                        line <- paste(line, sprintf(txt("subscales", "interp_subscale_ms"), f2(p$ms)))
+                    parts <- c(parts, line)
+                }
             }
             if (length(items_eval$low) > 0) {
                 parts <- c(parts, sprintf(txt("subscales", "interp_items_low"), f2(c_bound), length(items_eval$low),
@@ -501,8 +530,9 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 private$.addKey("warnings", sprintf(txt("subscales", "key_items_low"), length(items_eval$low)))
             }
             if (length(items_eval$other) > 0) {
-                parts <- c(parts, sprintf(txt("subscales", "interp_items_other"), length(items_eval$other),
-                                          paste(items_eval$other, collapse = ", ")))
+                parts <- c(parts, paste(sprintf(txt("subscales", "interp_items_other"), length(items_eval$other),
+                                                paste(items_eval$other, collapse = ", ")),
+                                        paste(items_eval$moves, collapse = " ")))
                 private$.addKey("warnings", sprintf(txt("subscales", "key_items_other"), length(items_eval$other)))
             }
             if (length(items_eval$negative) > 0) {
@@ -532,8 +562,11 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
 
             if (!is.null(detect)) {
-                parts <- c(parts, sprintf(txt("subscales", "interp_detect"), .mk_fmt_num(detect$detect, 1),
-                                          detect$reading, f2(detect$assi), f2(detect$ratio)))
+                parts <- c(parts, paste(sprintf(txt("subscales", "interp_detect"), .mk_fmt_num(detect$detect, 1),
+                                                detect$reading, f2(detect$assi), f2(detect$ratio)),
+                                        txt("subscales", "interp_detect_bands")))
+                if (is.finite(.mk_clean_num(detect$detect)) && detect$detect < 20)
+                    parts <- c(parts, txt("subscales", "interp_detect_low"))
                 private$.addKey("findings", sprintf(txt("subscales", "key_detect"), .mk_fmt_num(detect$detect, 1),
                                                     detect$reading))
                 if (!is.null(detect_aisp))

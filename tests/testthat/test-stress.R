@@ -85,10 +85,20 @@ test_that("simulated datasets give the answers documented in data/README.md", {
     expect_equal(cross$item[grepl("better", cross$verdict)], "B4")
     expect_false(any(grepl("-0.00", b$results$keySummary$content, fixed = TRUE)))
     expect_match(b$results$keySummary$content, "C2")
+    g <- runAnalysis("subscales", sim, subscales = s, negItems = "C2", showGuides = TRUE, showDetect = TRUE,
+                     showAisp = TRUE)
+    for (name in c("scalesGuide", "crossGuide", "betweenGuide", "detectGuide", "aispGuide"))
+        expect_true(nzchar(g$results[[name]]$content), info = name)
+    expect_match(g$results$interpretation$content, "weakest item is B4")
     pf <- utils::read.csv(file.path(dir, "mokkenlab_sim_personfit.csv"))
     fit <- MokkenLab:::.mk_person_fit(as.matrix(pf[, -(1:2)]), 0)
     fences <- MokkenLab:::.mk_fences(fit$Ht)
     expect_true(all(fit$Ht[pf$aberrant == 1] < fences$lower2))
+    m <- runAnalysis("msa", pf, vars = names(pf)[-(1:2)], showFit = TRUE, fitHt = TRUE, showGuides = TRUE,
+                     showErrors = TRUE, errorsOplus = TRUE)
+    expect_true(nzchar(m$results$fitGuide$content))
+    expect_match(m$results$interpretation$content, "flagged by every statistic")
+    expect_match(m$results$interpretation$content, "no person-fit value")
 })
 
 test_that("an entirely empty dataset stops with a MokkenLab message", {

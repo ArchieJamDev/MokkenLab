@@ -35,6 +35,18 @@ renamed, so analyses saved with 1.0.5 open with the same results.
   do not use them (`weightsSupport: none`), because person-level outputs and
   multilevel structure cannot be replicated safely.
 
+* **Deeper report texts for the new sections.** Theoretical Subscales gains
+  "How to read each table" blocks (subscale table, item scalability with each
+  subscale, scalability between subscales, confirmatory DETECT, comparison
+  with AISP) and an interpretation with one sentence per subscale, the Hi
+  values behind each suggested move and the reading bands of DETECT. Person
+  fit gains its own "How to read" block and an interpretation that counts the
+  flags by statistic, says how many respondents every statistic flags, lists
+  their rows, explains why extreme total scores have no value, warns about
+  low power on short scales and proposes a with/without comparison.
+* A fence that lies outside the observed range (for example the
+  skew-adjusted fence of O+) now carries a footnote saying it cannot flag
+  anyone.
 * Numbers that round to zero are printed as 0.00 instead of -0.00 in the
   summaries and interpretations.
 * **Two simulated example datasets** in the Data Library: subscales with a

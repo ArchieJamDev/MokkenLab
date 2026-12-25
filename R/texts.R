@@ -170,7 +170,13 @@
         iio = .("How to read invariant item ordering"), rest = .("How to read the rest-score method"),
         pmat = .("How to read the P-matrix method"), ca = .("How to read conditional association"),
         ml = .("How to read two-level scalability"),
-        boot = .("How to read bootstrap stability")
+        boot = .("How to read bootstrap stability"),
+        fit = .("How to read person fit"),
+        sub_scales = .("How to read the subscale table"),
+        sub_cross = .("How to read item scalability with each subscale"),
+        sub_between = .("How to read scalability between subscales"),
+        sub_detect = .("How to read confirmatory DETECT"),
+        sub_aisp = .("How to read the comparison with automated item selection")
     ),
 
     # Teaching blocks shown before each table (option "How to read each
@@ -180,6 +186,41 @@
     # mide, cómo funciona, qué valores esperar y la lectura errónea más
     # común.
     guide = list(
+        fit = c(
+            .("What person fit measures: whether a respondent's pattern of answers agrees with the ordering of the item steps shared by the rest of the sample. A respondent who passes difficult steps while failing easy ones produces a pattern the scale did not expect."),
+            .("Gnormed divides the respondent's Guttman errors by the most errors possible with the same total score, so respondents with different totals are comparable; 0 is a perfect Guttman pattern and 1 the reversed pattern. U3 makes the same comparison on the log-odds scale of the item-step popularities, which weighs an error on a very easy or very difficult step more heavily."),
+            .("Ht, for dichotomous items only, is the scalability coefficient of the respondent with all the other respondents, the person counterpart of Hi: values near 1 mean the respondent's pattern is consistent with everyone else's; values near or below 0 mean it runs against them."),
+            .("The fences mark the patterns that stand apart in this sample. Person-fit statistics are usually skewed, so the skew-adjusted fence is the better guide; Tukey's fence flags more respondents and is a looser screen."),
+            .("Common misreading: a flagged respondent is not an invalid case to delete. Person fit tells you that a pattern is unusual, not why. Inspect the patterns, compare the results with and without them, and report what you did (Meijer & Sijtsma, 2001; see references).")
+        ),
+        sub_scales = c(
+            .("Each row is one subscale analysed on its own, as if you had run Mokken Scale Analysis with only its items: H for the subscale, its standard error and interval, the lowest Hi of its items and, when requested, the Molenaar-Sijtsma reliability, monotonicity and invariant item ordering."),
+            .("Mokken's criteria apply within each subscale: H of at least .30 for a weak scale, .40 for a moderate one and .50 for a strong one, with every Hi at or above the lower bound c. A subscale below c should not be summed into one score."),
+            .("The lowest Hi points to the weakest item of each subscale; the table of item scalability with each subscale shows whether that item belongs elsewhere."),
+            .("Common misreading: good subscales do not confirm the theory by themselves. Each subscale can scale well while the items would also scale as one set; the structure checks below test whether the subscales are distinct.")
+        ),
+        sub_cross = c(
+            .("Each cell is the scalability of one item with the items of one subscale (itself excluded). The cell of the item's own subscale is its Hi within that subscale; the other cells show how well the item would scale if it were moved there."),
+            .("An item fits its assignment when its own cell is the highest of its row and reaches c. If another subscale reaches c and is higher, the item may be misassigned or tap content shared by two subscales."),
+            .("A negative value in the item's own cell means the item orders respondents against the rest of its subscale; the most common cause is a negatively worded item that was not declared as such."),
+            .("Common misreading: moving every item to its highest cell is not a validation. Decide on content first, change one item at a time and confirm the new structure in new data.")
+        ),
+        sub_between = c(
+            .("On the diagonal: H of each subscale. Off the diagonal: the scalability of the item pairs formed by one item of each subscale, a measure of how strongly two subscales are related in Mokken's metric."),
+            .("Distinct subscales show off-diagonal values clearly below the diagonal. When an off-diagonal value approaches the diagonal, the two subscales behave as one scale and their separate scores add little."),
+            .("Common misreading: low values between subscales do not mean the attributes are unrelated; scalability depends on the item popularities as well as on the strength of the relation.")
+        ),
+        sub_detect = c(
+            .("Confirmatory DETECT asks how well your partition separates the items: within a subscale the conditional covariances given the rest of the items should be positive, and between subscales negative. DETECT is 100 times their mean, counted positively within and negatively between subscales (Zhang & Stout, 1999; see references)."),
+            .("Usual reading: below 20 essentially unidimensional, 20 to 40 weak, 40 to 100 moderate and above 100 strong multidimensionality (Roussos & Ozbek, 2006; see references). ASSI is the share of item pairs whose sign agrees with the partition and RATIO compares DETECT with its maximum; ASSI of at least .25 together with RATIO of at least .36 suggests approximate simple structure (Jang & Roussos, 2007; see references)."),
+            .("Compare the theoretical partition with that of the automated item selection: a clearly larger DETECT for one of them means it captures the multidimensionality better."),
+            .("Common misreading: a low DETECT does not invalidate distinct subscales. It means one attribute dominates the conditional covariances, so a total score could also be defensible; the subscales may still be useful facets.")
+        ),
+        sub_aisp = c(
+            .("The automated item selection groups all the items into Mokken scales without knowing your subscales. Each row shows the item's theoretical subscale and the scale AISP assigned it to; unscalable items are listed apart."),
+            .("The adjusted Rand index summarises the agreement between both partitions: 1 means identical groupings, about 0 the agreement expected by chance; it does not depend on how the scales are numbered (Hubert & Arabie, 1985; see references)."),
+            .("Common misreading: AISP is not the true structure. It looks for scales that satisfy the criterion one at a time, so it can join two related subscales into one or split a broad one; disagreement is a prompt to examine content, not a verdict against the theory.")
+        ),
         scale = c(
             .("What H measures: how well the items order respondents in the same way. Think of a Guttman scale: if items are ordered from easiest to hardest, a respondent who endorses a hard item should also endorse every easier one. Each time this fails is a Guttman error."),
             .("How it works: H = 1 - (observed Guttman errors / Guttman errors expected if the items were unrelated). H = 1 means no errors at all (a perfect Guttman scale); H = 0 means as many errors as pure chance; negative values mean more errors than chance."),
@@ -483,6 +524,16 @@
         interp_fit = .("Person fit: %d of %d respondents pass the skew-adjusted fence of at least one person-fit statistic (Gnormed, U3 or Ht). Their response patterns are unusually inconsistent with the order of the item steps: careless or random responding, misunderstanding of items, or a response process different from the rest of the sample. Inspect these patterns, and compare the results with and without them before removing anyone (Meijer & Sijtsma, 2001; see references)."),
         interp_fit_none = .("Person fit: no respondent passes the skew-adjusted fence of the person-fit statistics, so no response pattern stands apart from the rest of the sample."),
         key_fit = .("Person fit: %d respondent(s) with patterns beyond the skew-adjusted fence."),
+        key_fit_short = .("Person fit with only %d items: the statistics have little power, so few flags do not prove consistent responding."),
+        fence_beyond_high = .("This fence lies above the largest observed value (%s), so it cannot flag anyone. The skew adjustment widens the fence when the distribution has a long right tail; read Tukey's fence as a looser screen, keeping in mind that both fences are descriptive."),
+        fence_beyond_low = .("This fence lies below the smallest observed value (%s), so it cannot flag anyone. The skew adjustment widens the fence when the distribution has a long left tail; read Tukey's fence as a looser screen, keeping in mind that both fences are descriptive."),
+        interp_fit_stats = .("Respondents beyond the skew-adjusted fence, by statistic: %s."),
+        interp_fit_agree = .("%d of them are flagged by every statistic computed. A pattern flagged by all the statistics is the most consistent evidence of misfit; a pattern flagged by only one deserves a closer look before any conclusion, because each statistic weighs errors differently."),
+        interp_fit_rows = .("Rows of the flagged respondents in the data: %s."),
+        interp_fit_rows_more = .("Rows of the flagged respondents in the data: %s, and %d more. Save the statistics as new variables (Save box) to filter them in the spreadsheet."),
+        interp_fit_next = .("To judge their impact, save the statistics, filter out the flagged respondents and repeat the analysis: if H, Hi and the reliability barely change, the misfitting patterns do not drive the conclusions; if they change markedly, report both results. Read each flagged pattern before deciding: an aberrant pattern can come from careless or random responding, from misunderstanding the items, or from a respondent for whom the attribute is expressed differently."),
+        interp_fit_excluded = .("%d respondent(s) with the lowest or highest possible total score have no person-fit value: their patterns are perfect Guttman patterns by construction, so they carry no information on fit."),
+        interp_fit_short = .("With only %d items the person-fit statistics have little power: many aberrant patterns cannot be told apart from ordinary ones, so a small number of flagged respondents does not show that everyone answered consistently (Emons, 2008; see references)."),
         ov_total = .("Total score: sum of the item scores, negatively worded items reversed (MokkenLab)."),
         ov_z = .("Standard score of the total score in this sample (mokken check.norms)."),
         ov_perc = .("Percentile rank of the total score in this sample (mokken check.norms)."),
@@ -515,6 +566,11 @@
         fit_other = .("Scales better with %s"),
         fit_low_other = .("Below c; scales better with %s"),
         fit_negative = .("Negative Hi in its subscale; check whether it is reversed"),
+        interp_subscale = .("%s (%d items): H = %s, %s; its weakest item is %s (Hi = %s)."),
+        interp_subscale_ms = .("Molenaar-Sijtsma reliability of its total score: %s."),
+        interp_item_move = .("%s: Hi = %s with its own subscale (%s) and %s with %s."),
+        interp_detect_bands = .("DETECT below 20 is read as essentially unidimensional, 20 to 40 as weak, 40 to 100 as moderate and above 100 as strong multidimensionality (Roussos & Ozbek, 2006; see references); ASSI of at least .25 with RATIO of at least .36 suggests approximate simple structure (Jang & Roussos, 2007; see references)."),
+        interp_detect_low = .("A DETECT this low means the conditional covariances between subscales are small compared with those within them: one attribute dominates, and the subscales may be facets of it. A total score across subscales could then also be defensible; check H of all the items together in Mokken Scale Analysis before choosing between subscale scores and a total score."),
         between_note = .("Off the diagonal: the scalability of the item pairs formed by one item of each subscale. On the diagonal: H of each subscale. Values near those of the diagonal mean the subscales are hardly distinguishable as Mokken scales; values close to 0 mean they share little. Scalability alone does not establish separate dimensions (Smits et al., 2012; see references)."),
         detect_theory = .("Theoretical subscales"),
         detect_aisp = .("Automated item selection (c = %s)"),

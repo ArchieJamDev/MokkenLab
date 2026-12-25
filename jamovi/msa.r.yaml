@@ -545,6 +545,11 @@ items:
       - scoreMin
       - scoreMax
 
+  - name: fitGuide
+    title: How to read person fit
+    type: Html
+    visible: (showGuides && showFit)
+
   - name: personFit
     title: Person fit
     type: Table

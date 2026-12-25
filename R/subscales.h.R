@@ -11,6 +11,7 @@ subscalesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             negItems = list(),
             showKeySummary = TRUE,
             showChoicesGuide = FALSE,
+            showGuides = FALSE,
             showRepro = TRUE,
             naHandling = "listwise",
             twowaySets = 1,
@@ -79,6 +80,10 @@ subscalesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showChoicesGuide <- jmvcore::OptionBool$new(
                 "showChoicesGuide",
                 showChoicesGuide,
+                default=FALSE)
+            private$..showGuides <- jmvcore::OptionBool$new(
+                "showGuides",
+                showGuides,
                 default=FALSE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
@@ -217,6 +222,7 @@ subscalesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..negItems)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showGuides)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..naHandling)
             self$.addOption(private$..twowaySets)
@@ -249,6 +255,7 @@ subscalesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         negItems = function() private$..negItems$value,
         showKeySummary = function() private$..showKeySummary$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
+        showGuides = function() private$..showGuides$value,
         showRepro = function() private$..showRepro$value,
         naHandling = function() private$..naHandling$value,
         twowaySets = function() private$..twowaySets$value,
@@ -280,6 +287,7 @@ subscalesOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..negItems = NA,
         ..showKeySummary = NA,
         ..showChoicesGuide = NA,
+        ..showGuides = NA,
         ..showRepro = NA,
         ..naHandling = NA,
         ..twowaySets = NA,
@@ -317,10 +325,15 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         keySummary = function() private$.items[["keySummary"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
         summary = function() private$.items[["summary"]],
+        scalesGuide = function() private$.items[["scalesGuide"]],
         scales = function() private$.items[["scales"]],
+        crossGuide = function() private$.items[["crossGuide"]],
         crossHi = function() private$.items[["crossHi"]],
+        betweenGuide = function() private$.items[["betweenGuide"]],
         between = function() private$.items[["between"]],
+        detectGuide = function() private$.items[["detectGuide"]],
         detect = function() private$.items[["detect"]],
+        aispGuide = function() private$.items[["aispGuide"]],
         aisp = function() private$.items[["aisp"]],
         scoresOV = function() private$.items[["scoresOV"]],
         crossHiPlot = function() private$.items[["crossHiPlot"]],
@@ -388,6 +401,11 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="value", 
                         `title`="Value", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="scalesGuide",
+                title="How to read the subscale table",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="scales",
@@ -488,6 +506,11 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="strength", 
                         `title`="Strength", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="crossGuide",
+                title="How to read item scalability with each subscale",
+                visible="(showGuides && showCrossHi)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="crossHi",
@@ -521,6 +544,11 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="verdict", 
                         `title`="Reading", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="betweenGuide",
+                title="How to read scalability between subscales",
+                visible="(showGuides && showBetween)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="between",
@@ -545,6 +573,11 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="subscale", 
                         `title`="Subscale", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="detectGuide",
+                title="How to read confirmatory DETECT",
+                visible="(showGuides && showDetect)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="detect",
@@ -594,6 +627,11 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="reading", 
                         `title`="Reading", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="aispGuide",
+                title="How to read the comparison with automated item selection",
+                visible="(showGuides && showAisp)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="aisp",
@@ -714,6 +752,7 @@ subscalesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param negItems .
 #' @param showKeySummary .
 #' @param showChoicesGuide .
+#' @param showGuides .
 #' @param showRepro .
 #' @param naHandling .
 #' @param twowaySets .
@@ -746,10 +785,15 @@ subscalesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$scalesGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$scales} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$crossGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$crossHi} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$betweenGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$between} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$detectGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$detect} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$aispGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$aisp} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$scoresOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$crossHiPlot} \tab \tab \tab \tab \tab an image \cr
@@ -772,6 +816,7 @@ subscales <- function(
     negItems = list(),
     showKeySummary = TRUE,
     showChoicesGuide = FALSE,
+    showGuides = FALSE,
     showRepro = TRUE,
     naHandling = "listwise",
     twowaySets = 1,
@@ -813,6 +858,7 @@ subscales <- function(
         negItems = negItems,
         showKeySummary = showKeySummary,
         showChoicesGuide = showChoicesGuide,
+        showGuides = showGuides,
         showRepro = showRepro,
         naHandling = naHandling,
         twowaySets = twowaySets,

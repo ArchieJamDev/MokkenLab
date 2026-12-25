@@ -106,6 +106,15 @@ options:
     type: Bool
     default: false
 
+  # Teaching blocks before each table, off by default as in Mokken Scale
+  # Analysis.
+  # ES: Bloques didácticos antes de cada tabla, desactivados por defecto como
+  # en el Análisis de escalamiento de Mokken.
+  - name: showGuides
+    title: How to read each table
+    type: Bool
+    default: false
+
   - name: showRepro
     title: Reproducibility record
     type: Bool

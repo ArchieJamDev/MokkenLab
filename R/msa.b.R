@@ -510,7 +510,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .fillGuides = function(lang) {
             guides <- c(scaleGuide = "scale", hijGuide = "hij", reliabilityGuide = "reliability",
-                        errorsGuide = "errors", boundsGuide = "bounds", normsGuide = "norms")
+                        errorsGuide = "errors", fitGuide = "fit", boundsGuide = "bounds", normsGuide = "norms")
             for (name in names(guides))
                 self$results[[name]]$setContent(.mk_guide_block(lang, guides[[name]]))
         },
@@ -673,6 +673,9 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         stat = label, mean = .mk_clean_num(mean(values)), median = .mk_clean_num(stats::median(values)),
                         max = .mk_clean_num(max(values)), u1 = u1, n1 = as.integer(sum(values > u1, na.rm = TRUE)),
                         u2 = u2, n2 = as.integer(sum(values > u2, na.rm = TRUE))))
+                if (isTRUE(self$options$showErrors) && is.finite(u2) && u2 > max(values, na.rm = TRUE))
+                    table$addFootnote(rowKey = key, col = "u2", sprintf(txt("msa", "fence_beyond_high"),
+                                                                       .mk_fmt_num(max(values, na.rm = TRUE), 2)))
                 list(values = values, u1 = u1, u2 = u2, label = label)
             }
             if (!is.null(err$Gplus) && isTRUE(self$options$errorsGplus))
@@ -911,6 +914,8 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 return(NULL)
             }
             flagged <- rep(FALSE, nrow(X))
+            n_flags <- rep(0L, nrow(X))
+            counts <- character(0)
             series <- list()
             for (key in names(stats)) {
                 s <- stats[[key]]
@@ -925,14 +930,26 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 f1 <- if (s$high) f$upper1 else f$lower1
                 f2 <- if (s$high) f$upper2 else f$lower2
                 beyond <- function(fence) if (s$high) is.finite(v) & v > fence else is.finite(v) & v < fence
-                if (is.finite(f2))
+                if (is.finite(f2)) {
                     flagged <- flagged | beyond(f2)
+                    n_flags <- n_flags + as.integer(beyond(f2))
+                }
+                counts <- c(counts, sprintf("%s %d", key, if (is.finite(f2)) as.integer(sum(beyond(f2))) else 0L))
                 .mk_add_row(table, key, list(
                     stat = s$label, n = as.integer(sum(is.finite(v))),
                     mean = .mk_clean_num(mean(v, na.rm = TRUE)), median = .mk_clean_num(stats::median(v, na.rm = TRUE)),
                     side = if (s$high) .("High values") else .("Low values"),
                     f1 = .mk_clean_num(f1), n1 = as.integer(sum(beyond(f1))),
                     f2 = .mk_clean_num(f2), n2 = as.integer(sum(beyond(f2)))))
+                # A fence outside the observed range cannot flag anyone; say so.
+                # ES: Una valla fuera del rango observado no puede señalar a
+                # nadie; se dice.
+                if (is.finite(f2) && s$high && f2 > max(v, na.rm = TRUE))
+                    table$addFootnote(rowKey = key, col = "f2", sprintf(txt("msa", "fence_beyond_high"),
+                                                                       .mk_fmt_num(max(v, na.rm = TRUE), 2)))
+                if (is.finite(f2) && !s$high && f2 < min(v, na.rm = TRUE))
+                    table$addFootnote(rowKey = key, col = "f2", sprintf(txt("msa", "fence_beyond_low"),
+                                                                       .mk_fmt_num(min(v, na.rm = TRUE), 2)))
                 series[[key]] <- list(values = v[is.finite(v)], f1 = f1, f2 = f2, label = s$label)
             }
             table$setNote("fit", txt("msa", "fit_note"))
@@ -945,7 +962,11 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     x = .("Value"), y = .("Respondents"),
                     f1 = .("Tukey fence"), f2 = .("Adjusted fence"))))
             }
-            list(flagged = flagged[!is.na(pf$Gnormed) | !is.na(pf$U3)])
+            valid <- !is.na(pf$Gnormed) | !is.na(pf$U3)
+            list(flagged = flagged[valid], counts = counts, n_stats = length(counts),
+                 n_all = as.integer(sum(n_flags[valid] == length(counts) & flagged[valid])),
+                 rows = rownames(prep$data)[flagged & valid], excluded = as.integer(sum(!valid)),
+                 n_items = ncol(X))
         },
 
         .plotFit = function(image, ggtheme, theme, ...) {
@@ -1050,9 +1071,24 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 n_flag <- sum(fit_res$flagged, na.rm = TRUE)
                 if (n_flag > 0) {
                     parts <- c(parts, sprintf(txt("msa", "interp_fit"), as.integer(n_flag), length(fit_res$flagged)))
+                    detail <- sprintf(txt("msa", "interp_fit_stats"), paste(fit_res$counts, collapse = ", "))
+                    if (fit_res$n_stats > 1)
+                        detail <- paste(detail, sprintf(txt("msa", "interp_fit_agree"), fit_res$n_all))
+                    shown <- utils::head(fit_res$rows, 10)
+                    detail <- paste(detail, if (length(fit_res$rows) > 10)
+                        sprintf(txt("msa", "interp_fit_rows_more"), paste(shown, collapse = ", "), length(fit_res$rows) - 10L)
+                    else
+                        sprintf(txt("msa", "interp_fit_rows"), paste(shown, collapse = ", ")))
+                    parts <- c(parts, detail, txt("msa", "interp_fit_next"))
                     private$.addKey("warnings", sprintf(txt("msa", "key_fit"), as.integer(n_flag)))
                 } else {
                     parts <- c(parts, txt("msa", "interp_fit_none"))
+                }
+                if (fit_res$excluded > 0)
+                    parts <- c(parts, sprintf(txt("msa", "interp_fit_excluded"), fit_res$excluded))
+                if (fit_res$n_items < 10) {
+                    parts <- c(parts, sprintf(txt("msa", "interp_fit_short"), as.integer(fit_res$n_items)))
+                    private$.addKey("uncertain", sprintf(txt("msa", "key_fit_short"), as.integer(fit_res$n_items)))
                 }
             }
 

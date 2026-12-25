@@ -655,6 +655,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         errorsPlot = function() private$.items[["errorsPlot"]],
         gplusOV = function() private$.items[["gplusOV"]],
         oplusOV = function() private$.items[["oplusOV"]],
+        fitGuide = function() private$.items[["fitGuide"]],
         personFit = function() private$.items[["personFit"]],
         fitPlot = function() private$.items[["fitPlot"]],
         gnormedOV = function() private$.items[["gnormedOV"]],
@@ -1236,6 +1237,11 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scoreRange",
                     "scoreMin",
                     "scoreMax")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="fitGuide",
+                title="How to read person fit",
+                visible="(showGuides && showFit)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="personFit",
@@ -1930,6 +1936,7 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$errorsPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$gplusOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$oplusOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$fitGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$personFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fitPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$gnormedOV} \tab \tab \tab \tab \tab an output \cr
