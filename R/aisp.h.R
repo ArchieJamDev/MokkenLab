@@ -482,11 +482,14 @@ aispResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         bootGuide = function() private$.items[["bootGuide"]],
         bootTable = function() private$.items[["bootTable"]],
         bootPlotImg = function() private$.items[["bootPlotImg"]],
+        bootPlotNote = function() private$.items[["bootPlotNote"]],
         sequenceGuide = function() private$.items[["sequenceGuide"]],
         sequence = function() private$.items[["sequence"]],
         sequenceSummary = function() private$.items[["sequenceSummary"]],
         scalePlotImg = function() private$.items[["scalePlotImg"]],
+        scalePlotNote = function() private$.items[["scalePlotNote"]],
         sequencePlot = function() private$.items[["sequencePlot"]],
+        sequencePlotNote = function() private$.items[["sequencePlotNote"]],
         interpretation = function() private$.items[["interpretation"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
@@ -815,6 +818,10 @@ aispResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotValueLabels")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="bootPlotNote",
+                visible="(lbMode:single && bootStability && bootPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="sequenceGuide",
                 title="How to read the sequence of lower bounds",
                 visible="(showGuides && lbMode:sequence)"))
@@ -954,6 +961,10 @@ aispResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "typeZ",
                     "testHi",
                     "startSet")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="scalePlotNote",
+                visible="(lbMode:single && scalePlot)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="sequencePlot",
@@ -997,6 +1008,10 @@ aispResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "typeZ",
                     "testHi",
                     "startSet")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="sequencePlotNote",
+                visible="(lbMode:sequence && sequencePlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="interpretation",
@@ -1099,11 +1114,14 @@ aispBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$bootGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$bootTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$bootPlotImg} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$bootPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$sequenceGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$sequence} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sequenceSummary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$scalePlotImg} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$scalePlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$sequencePlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$sequencePlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr

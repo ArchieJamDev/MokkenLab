@@ -270,6 +270,15 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     zone = .("Zone"), na = .("Not evaluable"),
                     na_short = .("not evaluable"),
                     sig = .("Outlined: items with at least one significant violation."))))
+                top <- crit_df[is.finite(crit_df$crit), , drop = FALSE]
+                if (nrow(top) > 0) {
+                    top <- top[which.max(top$crit), ]
+                    serious <- unique(crit_df$item[is.finite(crit_df$crit) & crit_df$crit > 80])
+                    facts <- sprintf(txt("plots", "crit_top"), top$item, top$check, .mk_fmt_num(top$crit, 0))
+                    if (length(serious) > 0)
+                        facts <- c(facts, sprintf(txt("plots", "check_serious"), paste(serious, collapse = ", ")))
+                    self$results$critPlotNote$setContent(.mk_plot_note(lang, "crit", facts))
+                }
             }
 
             if (length(parts) == 0)
@@ -376,6 +385,26 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (crit < 40) return(.mk_text(lang, "check", "verdict_minor"))
             if (crit <= 80) return(.mk_text(lang, "check", "verdict_doubtful"))
             .mk_text(lang, "check", "verdict_serious")
+        },
+
+        # Reading of a check's plot, with the items that this check flags.
+        # ES: Lectura del gráfico de una verificación, con los ítems que
+        # señala.
+        .checkPlotNote = function(name, key, res, n_plot, n_items, lang, txt) {
+            if (is.null(self$results[[name]]$state))
+                return(invisible(NULL))
+            facts <- character(0)
+            if (!is.null(res)) {
+                if (length(res$serious) > 0)
+                    facts <- c(facts, sprintf(txt("plots", "check_serious"), paste(res$serious, collapse = ", ")))
+                if (length(res$doubtful) > 0)
+                    facts <- c(facts, sprintf(txt("plots", "check_doubtful"), paste(res$doubtful, collapse = ", ")))
+                if (length(res$serious) == 0 && length(res$doubtful) == 0)
+                    facts <- c(facts, txt("plots", "check_none"))
+            }
+            if (is.finite(n_plot) && is.finite(n_items) && n_plot < n_items)
+                facts <- c(facts, sprintf(txt("plots", "check_subset"), as.integer(n_plot), as.integer(n_items)))
+            self$results[[paste0(name, "Note")]]$setContent(.mk_plot_note(lang, key, facts))
         },
 
         .fillViolations = function(table, summ, lang, level_label = NULL, prefix = "", check = NULL) {
@@ -517,6 +546,7 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       curve = .("Curve"))))
                 }
             }
+            private$.checkPlotNote("monoPlot", "mono", res, length(plot_items), ncol(X), lang, txt)
             list(warnings = fit$warnings, text = private$.sectionText(lang, txt, "mono", res))
         },
 
@@ -718,6 +748,7 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 }
             }
 
+            private$.checkPlotNote("iioPlot", "iio", res, NA, NA, lang, txt)
             text <- private$.sectionText(lang, txt, "iio", res)
             if (length(removed) > 0) {
                 text <- c(text, sprintf(txt("check", "iio_removed"), length(removed), paste(names(removed), collapse = ", ")))
@@ -827,6 +858,7 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       y = .("Mean item score"), item = .("Item"))))
                 }
             }
+            private$.checkPlotNote("restPlot", "rest", res, NA, NA, lang, txt)
             list(warnings = fit$warnings, text = private$.sectionText(lang, txt, "rest", res))
         },
 
@@ -883,6 +915,7 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       step = .("Item step"))))
                 }
             }
+            private$.checkPlotNote("pmatPlot", "pmat", res, length(plot_items), ncol(X), lang, txt)
             list(warnings = fit$warnings, text = private$.sectionText(lang, txt, "pmat", res))
         },
 

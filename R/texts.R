@@ -75,6 +75,7 @@
         estimation_failed = .("MokkenLab could not compute the scalability coefficients: %s. This usually means an item has scores in only one category for every pair of items, or a variable that is not an item score was selected. Check the selected items and their scores."),
         warnings_title = .("Messages from MokkenLab"),
         interp_title = .("Applied interpretation"),
+        plot_note_title = .("How to read this plot"),
         key_failed = .("%s: could not be computed, see the footnote of that table. Results that could not be computed are not evidence in favor of the scale."),
         not_computable = .("Not computable"),
         h_unscalable = .("unscalable (H < .30)"),
@@ -162,6 +163,52 @@
         ca_body = .("Local independence is checked through three special cases of conditional association (Holland & Rosenbaum, 1986; see references): covariances between items must not be negative conditional on sum scores of other items. The worst offending item is removed and the check repeated, until no item is flagged (Straat et al., 2016; see references).")
     ),
 
+    # How to read each plot (shown under the plot), and the sentences that
+    # say what this particular plot shows.
+    # ES: Cómo leer cada gráfico (bajo el gráfico) y las frases que dicen qué
+    # muestra este gráfico en particular.
+    plot_read = list(
+        hi = .("Each point is the Hi of one item, ordered from lowest to highest, with its confidence interval when intervals are shown. The dashed line marks the lower bound and the shaded zone below it holds the items that do not reach the criterion. Highlighted points, when the colour option is on, are the items whose Hi is significantly above the tested value."),
+        hij = .("Each cell is the scalability Hij of one pair of items; the colour scale goes from negative to high values. Read the map by rows: an item whose row has many pale or negative cells shares little with the rest and is the first one to review. The diagonal is empty because an item is not paired with itself."),
+        group = .("Each colour is one group and each point the Hi of an item in that group. Points of an item that lie close together mean the item scales alike in every group; points far apart mean the item works differently across groups, a possible sign of differential item functioning that deserves a closer look."),
+        errors = .("The histogram shows how many respondents have each number of Guttman errors; the vertical lines are Tukey's fence and the skew-adjusted fence. A long right tail is normal for error counts. Respondents to the right of the skew-adjusted fence are the clearest outliers; a small separate cluster there suggests a distinct group of aberrant patterns."),
+        fit = .("One panel per person-fit statistic, with the two fences as vertical lines. For Gnormed and U3 misfit lies to the right, for Ht to the left. Most respondents gather near the Guttman end; the respondents beyond the skew-adjusted fence are those whose patterns stand apart."),
+        norms = .("The curve gives the percentile rank of each total score, with its confidence band. A steep stretch means small score differences move respondents a lot in the ranking; a wide band means the percentile rank is imprecise there, usually at the extremes where few respondents score."),
+        scale = .("Each point is the Hi of an item within the scale the automated selection assigned it to, coloured by scale, with its confidence interval. The dashed line is the lower bound c. Items close to the line are the weakest members of their scale; items listed under the plot did not join any scale."),
+        sequence = .("Each column is a lower bound c and each cell the scale of an item at that bound. Items that become unscalable as c rises are the weak ones. One scale that loses items as c rises suggests one attribute; one scale that splits into several suggests related but distinct attributes (Hemker et al., 1995; see references)."),
+        boot = .("Each cell is the proportion of bootstrap samples in which the two items fall in the same scale. Values near 1 or 0 are stable groupings; values in the middle mark item pairs whose grouping depends on the sample, so their assignment should be reported as uncertain."),
+        level = .("For each item, the within-rater scalability (HWi) and the between-rater scalability (HBi), with their intervals when shown. HBi is usually lower than HWi. The closer the two points of an item are, the more the item orders the subjects rather than each rater's own tendency; an HBi near zero means raters do not agree on that item."),
+        mono = .("Each panel is the response function of one item: its mean score, or its item-step probabilities, across rest-score groups. Under monotone homogeneity the curve never goes down. Small dips within the confidence band are sampling noise; a clear and sustained fall is a violation."),
+        iio = .("Each panel is a pair of items: their mean scores along the rest score. Under invariant item ordering the curves keep the same order everywhere; curves that cross clearly, beyond their confidence bands, show a pair whose order depends on the level of the attribute."),
+        rest = .("Each panel is a pair of items compared with the rest-score method: their mean scores along the rest score. Under invariant item ordering the curves do not cross; a clear crossing, beyond the confidence bands, is a violation for that pair."),
+        pmat = .("Each panel shows one item step: its joint proportions with the other item steps, ordered from least to most popular. Under double monotonicity the P(++) curves rise and the P(--) curves fall from left to right, and the curves of different steps keep their order; a curve that breaks this pattern points to a violation."),
+        crit = .("One bar per item and check: its Crit statistic, with the bands for doubtful (40 to 80) and serious (above 80) violations. Outlined bars have at least one significant violation. Items with long bars in several checks are the first to revise or remove, one at a time."),
+        cross = .("Rows are items and columns subscales; each cell is the Hi of the item with the items of that subscale, and the outlined cell is the item's own subscale. A row whose highest value is not the outlined cell flags an item that scales better with another subscale; a row with low values everywhere flags an item that scales with none.")
+    ),
+
+    plots = list(
+        hi_low = .("In this plot %d of %d items fall in the shaded zone (%s); the weakest is %s (Hi = %s)."),
+        hi_ok = .("In this plot every item lies above the dashed line; the weakest is %s (Hi = %s)."),
+        hi_sig = .("%d item(s) have a Hi significantly above the tested value."),
+        hij_neg = .("%d pair(s) have a negative Hij; the lowest is %s (%s)."),
+        hij_min = .("No pair has a negative Hij; the lowest is %s (%s)."),
+        group_gap = .("The largest difference between groups is for %s, whose Hi goes from %s to %s."),
+        errors_n = .("Respondents to the right of the skew-adjusted fence: %s."),
+        fit_n = .("Respondents beyond the skew-adjusted fence: %s."),
+        norms_fact = .("A total score of about %s sits at the median; the band is widest at score %s (percentile rank from %s to %s)."),
+        scale_fact = .("%d scale(s); the weakest member is %s in scale %s (Hi = %s)."),
+        sequence_fact = .("At c = %s the items form %d scale(s) with %d unscalable item(s); at c = %s, %d scale(s) with %d unscalable item(s)."),
+        boot_fact = .("%d of %d item pairs fall between .20 and .80, the zone of unstable grouping."),
+        level_fact = .("The lowest between-rater scalability is for %s (HBi = %s, against HWi = %s)."),
+        check_serious = .("Items with serious violations (Crit above 80): %s."),
+        check_doubtful = .("Items with doubtful violations (Crit from 40 to 80): %s."),
+        check_none = .("No item shows a serious or doubtful violation in this check."),
+        check_subset = .("The plot shows %d of the %d items; choose the items to plot to see the others."),
+        crit_top = .("The highest Crit is for %s in %s (%s)."),
+        cross_moves = .("Items whose highest value lies outside their own subscale: %s."),
+        cross_ok = .("Every item has its highest value in its own subscale.")
+    ),
+
     guide_titles = list(
         scale = .("How to read scalability"), hij = .("How to read item pairs"), reliability = .("How to read reliability"),
         errors = .("How to read Guttman errors"), bounds = .("How to read correlation bounds"),
@@ -214,7 +261,7 @@
             .("Confirmatory DETECT asks how well your partition separates the items: within a subscale the conditional covariances given the rest of the items should be positive, and between subscales negative. DETECT is 100 times their mean, counted positively within and negatively between subscales (Zhang & Stout, 1999; see references)."),
             .("Usual reading: below 20 essentially unidimensional, 20 to 40 weak, 40 to 100 moderate and above 100 strong multidimensionality (Roussos & Ozbek, 2006; see references). ASSI is the share of item pairs whose sign agrees with the partition and RATIO compares DETECT with its maximum; ASSI of at least .25 together with RATIO of at least .36 suggests approximate simple structure (Jang & Roussos, 2007; see references)."),
             .("Compare the theoretical partition with that of the automated item selection: a clearly larger DETECT for one of them means it captures the multidimensionality better."),
-            .("Common misreading: a low DETECT does not invalidate distinct subscales. It means one attribute dominates the conditional covariances, so a total score could also be defensible; the subscales may still be useful facets.")
+            .("Common misreading: a low DETECT does not invalidate distinct subscales. It means the conditional covariances between subscales are small compared with those within them, which happens with one dominant attribute but also with correlated subscales; read it together with the scalability between subscales before choosing between subscale scores and a total score.")
         ),
         sub_aisp = c(
             .("The automated item selection groups all the items into Mokken scales without knowing your subscales. Each row shows the item's theoretical subscale and the scale AISP assigned it to; unscalable items are listed apart."),
@@ -477,7 +524,7 @@
         rel_none = .("No reliability coefficient was selected."),
         rel_failed = .("Reliability could not be computed: %s."),
         rel_value_na = .("This coefficient could not be estimated for these data."),
-        lcrc_note = .("Estimated with %d latent classes (%s). LCRC can change with the number of classes and with the starting values of the latent class model; re-run it with another number of classes and report the range if the values differ."),
+        lcrc_note = .("Estimated with %d latent classes (%s). LCRC depends on the number of classes and on the starting values of the latent class model. MokkenLab fixes the seed of those starting values, so the same data give the same LCRC on every run (see the reproducibility record); re-run it with another number of classes and report the range if the values differ."),
         lcrc_auto = .("number of items minus one, mokken's default"),
         lcrc_manual = .("fixed by you"),
         errors_none = .("Select G+ or O+ to compute outlier statistics."),
@@ -570,7 +617,8 @@
         interp_subscale_ms = .("Molenaar-Sijtsma reliability of its total score: %s."),
         interp_item_move = .("%s: Hi = %s with its own subscale (%s) and %s with %s."),
         interp_detect_bands = .("DETECT below 20 is read as essentially unidimensional, 20 to 40 as weak, 40 to 100 as moderate and above 100 as strong multidimensionality (Roussos & Ozbek, 2006; see references); ASSI of at least .25 with RATIO of at least .36 suggests approximate simple structure (Jang & Roussos, 2007; see references)."),
-        interp_detect_low = .("A DETECT this low means the conditional covariances between subscales are small compared with those within them: one attribute dominates, and the subscales may be facets of it. A total score across subscales could then also be defensible; check H of all the items together in Mokken Scale Analysis before choosing between subscale scores and a total score."),
+        interp_detect_low = .("A DETECT this low means the conditional covariances between subscales are small compared with those within them. It can arise because one attribute dominates, but also because the subscales are correlated or the partition holds items that do not fit; it is not proof that a total score is better. Weigh it against the scalability between subscales: if the item pairs between subscales stay clearly below the subscales' own H, the subscales remain distinct."),
+        interp_detect_negative = .("Items with negative Hi in their own subscale lower DETECT and blur the structure: declare reversed items and re-run before interpreting DETECT."),
         between_note = .("Off the diagonal: the scalability of the item pairs formed by one item of each subscale. On the diagonal: H of each subscale. Values near those of the diagonal mean the subscales are hardly distinguishable as Mokken scales; values close to 0 mean they share little. Scalability alone does not establish separate dimensions (Smits et al., 2012; see references)."),
         detect_theory = .("Theoretical subscales"),
         detect_aisp = .("Automated item selection (c = %s)"),

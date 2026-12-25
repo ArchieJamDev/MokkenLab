@@ -222,6 +222,10 @@ items:
       - plotAlpha
       - plotTransparency
 
+  - name: monoPlotNote
+    type: Html
+    visible: (checkMono && monoPlot)
+
   - name: iioGuide
     title: How to read invariant item ordering
     type: Html
@@ -459,6 +463,10 @@ items:
       - plotAlpha
       - plotTransparency
 
+  - name: iioPlotNote
+    type: Html
+    visible: (checkIIO && iioPlot)
+
   - name: restGuide
     title: How to read the rest-score method
     type: Html
@@ -564,6 +572,10 @@ items:
       - plotAlpha
       - plotTransparency
 
+  - name: restPlotNote
+    type: Html
+    visible: (checkRest && restPlot)
+
   - name: pmatGuide
     title: How to read the P-matrix method
     type: Html
@@ -665,6 +677,10 @@ items:
       - plotCI
       - plotAlpha
       - plotTransparency
+
+  - name: pmatPlotNote
+    type: Html
+    visible: (checkPmatrix && pmatPlot)
 
   - name: caGuide
     title: How to read conditional association
@@ -802,6 +818,10 @@ items:
       - caMingroup
       - caNweight
       - caCovweight
+
+  - name: critPlotNote
+    type: Html
+    visible: (critPlot)
 
   - name: interpretation
     title: Applied interpretation

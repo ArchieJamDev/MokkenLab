@@ -4915,3 +4915,171 @@ msgstr ""
 #: R/texts.R
 msgid "A DETECT this low means the conditional covariances between subscales are small compared with those within them: one attribute dominates, and the subscales may be facets of it. A total score across subscales could then also be defensible; check H of all the items together in Mokken Scale Analysis before choosing between subscale scores and a total score."
 msgstr ""
+
+#: R/texts.R
+msgid "How to read this plot"
+msgstr ""
+
+#: R/texts.R
+msgid "Each point is the Hi of one item, ordered from lowest to highest, with its confidence interval when intervals are shown. The dashed line marks the lower bound and the shaded zone below it holds the items that do not reach the criterion. Highlighted points, when the colour option is on, are the items whose Hi is significantly above the tested value."
+msgstr ""
+
+#: R/texts.R
+msgid "Each cell is the scalability Hij of one pair of items; the colour scale goes from negative to high values. Read the map by rows: an item whose row has many pale or negative cells shares little with the rest and is the first one to review. The diagonal is empty because an item is not paired with itself."
+msgstr ""
+
+#: R/texts.R
+msgid "Each colour is one group and each point the Hi of an item in that group. Points of an item that lie close together mean the item scales alike in every group; points far apart mean the item works differently across groups, a possible sign of differential item functioning that deserves a closer look."
+msgstr ""
+
+#: R/texts.R
+msgid "The histogram shows how many respondents have each number of Guttman errors; the vertical lines are Tukey's fence and the skew-adjusted fence. A long right tail is normal for error counts. Respondents to the right of the skew-adjusted fence are the clearest outliers; a small separate cluster there suggests a distinct group of aberrant patterns."
+msgstr ""
+
+#: R/texts.R
+msgid "One panel per person-fit statistic, with the two fences as vertical lines. For Gnormed and U3 misfit lies to the right, for Ht to the left. Most respondents gather near the Guttman end; the respondents beyond the skew-adjusted fence are those whose patterns stand apart."
+msgstr ""
+
+#: R/texts.R
+msgid "The curve gives the percentile rank of each total score, with its confidence band. A steep stretch means small score differences move respondents a lot in the ranking; a wide band means the percentile rank is imprecise there, usually at the extremes where few respondents score."
+msgstr ""
+
+#: R/texts.R
+msgid "Each point is the Hi of an item within the scale the automated selection assigned it to, coloured by scale, with its confidence interval. The dashed line is the lower bound c. Items close to the line are the weakest members of their scale; items listed under the plot did not join any scale."
+msgstr ""
+
+#: R/texts.R
+msgid "Each column is a lower bound c and each cell the scale of an item at that bound. Items that become unscalable as c rises are the weak ones. One scale that loses items as c rises suggests one attribute; one scale that splits into several suggests related but distinct attributes (Hemker et al., 1995; see references)."
+msgstr ""
+
+#: R/texts.R
+msgid "Each cell is the proportion of bootstrap samples in which the two items fall in the same scale. Values near 1 or 0 are stable groupings; values in the middle mark item pairs whose grouping depends on the sample, so their assignment should be reported as uncertain."
+msgstr ""
+
+#: R/texts.R
+msgid "For each item, the within-rater scalability (HWi) and the between-rater scalability (HBi), with their intervals when shown. HBi is usually lower than HWi. The closer the two points of an item are, the more the item orders the subjects rather than each rater's own tendency; an HBi near zero means raters do not agree on that item."
+msgstr ""
+
+#: R/texts.R
+msgid "Each panel is the response function of one item: its mean score, or its item-step probabilities, across rest-score groups. Under monotone homogeneity the curve never goes down. Small dips within the confidence band are sampling noise; a clear and sustained fall is a violation."
+msgstr ""
+
+#: R/texts.R
+msgid "Each panel is a pair of items: their mean scores along the rest score. Under invariant item ordering the curves keep the same order everywhere; curves that cross clearly, beyond their confidence bands, show a pair whose order depends on the level of the attribute."
+msgstr ""
+
+#: R/texts.R
+msgid "Each panel is a pair of items compared with the rest-score method: their mean scores along the rest score. Under invariant item ordering the curves do not cross; a clear crossing, beyond the confidence bands, is a violation for that pair."
+msgstr ""
+
+#: R/texts.R
+msgid "Each panel shows one item step: its joint proportions with the other item steps, ordered from least to most popular. Under double monotonicity the P(++) curves rise and the P(--) curves fall from left to right, and the curves of different steps keep their order; a curve that breaks this pattern points to a violation."
+msgstr ""
+
+#: R/texts.R
+msgid "One bar per item and check: its Crit statistic, with the bands for doubtful (40 to 80) and serious (above 80) violations. Outlined bars have at least one significant violation. Items with long bars in several checks are the first to revise or remove, one at a time."
+msgstr ""
+
+#: R/texts.R
+msgid "Rows are items and columns subscales; each cell is the Hi of the item with the items of that subscale, and the outlined cell is the item's own subscale. A row whose highest value is not the outlined cell flags an item that scales better with another subscale; a row with low values everywhere flags an item that scales with none."
+msgstr ""
+
+#: R/texts.R
+msgid "In this plot %d of %d items fall in the shaded zone (%s); the weakest is %s (Hi = %s)."
+msgstr ""
+
+#: R/texts.R
+msgid "In this plot every item lies above the dashed line; the weakest is %s (Hi = %s)."
+msgstr ""
+
+#: R/texts.R
+msgid "%d item(s) have a Hi significantly above the tested value."
+msgstr ""
+
+#: R/texts.R
+msgid "%d pair(s) have a negative Hij; the lowest is %s (%s)."
+msgstr ""
+
+#: R/texts.R
+msgid "No pair has a negative Hij; the lowest is %s (%s)."
+msgstr ""
+
+#: R/texts.R
+msgid "The largest difference between groups is for %s, whose Hi goes from %s to %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Respondents to the right of the skew-adjusted fence: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Respondents beyond the skew-adjusted fence: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "A total score of about %s sits at the median; the band is widest at score %s (percentile rank from %s to %s)."
+msgstr ""
+
+#: R/texts.R
+msgid "%d scale(s); the weakest member is %s in scale %s (Hi = %s)."
+msgstr ""
+
+#: R/texts.R
+msgid "At c = %s the items form %d scale(s) with %d unscalable item(s); at c = %s, %d scale(s) with %d unscalable item(s)."
+msgstr ""
+
+#: R/texts.R
+msgid "%d of %d item pairs fall between .20 and .80, the zone of unstable grouping."
+msgstr ""
+
+#: R/texts.R
+msgid "The lowest between-rater scalability is for %s (HBi = %s, against HWi = %s)."
+msgstr ""
+
+#: R/texts.R
+msgid "Items with serious violations (Crit above 80): %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Items with doubtful violations (Crit from 40 to 80): %s."
+msgstr ""
+
+#: R/texts.R
+msgid "No item shows a serious or doubtful violation in this check."
+msgstr ""
+
+#: R/texts.R
+msgid "The plot shows %d of the %d items; choose the items to plot to see the others."
+msgstr ""
+
+#: R/texts.R
+msgid "The highest Crit is for %s in %s (%s)."
+msgstr ""
+
+#: R/texts.R
+msgid "Items whose highest value lies outside their own subscale: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Every item has its highest value in its own subscale."
+msgstr ""
+
+#: R/texts.R
+msgid "Common misreading: a low DETECT does not invalidate distinct subscales. It means the conditional covariances between subscales are small compared with those within them, which happens with one dominant attribute but also with correlated subscales; read it together with the scalability between subscales before choosing between subscale scores and a total score."
+msgstr ""
+
+#: R/texts.R
+msgid "Estimated with %d latent classes (%s). LCRC depends on the number of classes and on the starting values of the latent class model. MokkenLab fixes the seed of those starting values, so the same data give the same LCRC on every run (see the reproducibility record); re-run it with another number of classes and report the range if the values differ."
+msgstr ""
+
+#: R/texts.R
+msgid "A DETECT this low means the conditional covariances between subscales are small compared with those within them. It can arise because one attribute dominates, but also because the subscales are correlated or the partition holds items that do not fit; it is not proof that a total score is better. Weigh it against the scalability between subscales: if the item pairs between subscales stay clearly below the subscales' own H, the subscales remain distinct."
+msgstr ""
+
+#: R/texts.R
+msgid "Items with negative Hi in their own subscale lower DETECT and blur the structure: declare reversed items and re-run before interpreting DETECT."
+msgstr ""
+
+#: R/texts.R
+msgid "Seed of the latent class model for LCRC: %d."
+msgstr ""

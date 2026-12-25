@@ -337,6 +337,7 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         aisp = function() private$.items[["aisp"]],
         scoresOV = function() private$.items[["scoresOV"]],
         crossHiPlot = function() private$.items[["crossHiPlot"]],
+        crossHiPlotNote = function() private$.items[["crossHiPlotNote"]],
         interpretation = function() private$.items[["interpretation"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
@@ -705,6 +706,10 @@ subscalesResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotValueLabels")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="crossHiPlotNote",
+                visible="(crossHiPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="interpretation",
                 title="Applied interpretation"))
             self$add(jmvcore::Html$new(
@@ -797,6 +802,7 @@ subscalesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$aisp} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$scoresOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$crossHiPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$crossHiPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr

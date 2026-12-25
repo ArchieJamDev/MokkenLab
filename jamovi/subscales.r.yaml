@@ -364,6 +364,10 @@ items:
       - plotAxisAngle
       - plotValueLabels
 
+  - name: crossHiPlotNote
+    type: Html
+    visible: (crossHiPlot)
+
   - name: interpretation
     title: Applied interpretation
     type: Html

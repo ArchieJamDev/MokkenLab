@@ -653,11 +653,13 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         errorsGuide = function() private$.items[["errorsGuide"]],
         errors = function() private$.items[["errors"]],
         errorsPlot = function() private$.items[["errorsPlot"]],
+        errorsPlotNote = function() private$.items[["errorsPlotNote"]],
         gplusOV = function() private$.items[["gplusOV"]],
         oplusOV = function() private$.items[["oplusOV"]],
         fitGuide = function() private$.items[["fitGuide"]],
         personFit = function() private$.items[["personFit"]],
         fitPlot = function() private$.items[["fitPlot"]],
+        fitPlotNote = function() private$.items[["fitPlotNote"]],
         gnormedOV = function() private$.items[["gnormedOV"]],
         u3OV = function() private$.items[["u3OV"]],
         htOV = function() private$.items[["htOV"]],
@@ -673,9 +675,13 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         normsSta9 = function() private$.items[["normsSta9"]],
         normsPerc = function() private$.items[["normsPerc"]],
         hiPlot = function() private$.items[["hiPlot"]],
+        hiPlotNote = function() private$.items[["hiPlotNote"]],
         hijPlotImg = function() private$.items[["hijPlotImg"]],
+        hijPlotNote = function() private$.items[["hijPlotNote"]],
         groupPlotImg = function() private$.items[["groupPlotImg"]],
+        groupPlotNote = function() private$.items[["groupPlotNote"]],
         normsPlotImg = function() private$.items[["normsPlotImg"]],
+        normsPlotNote = function() private$.items[["normsPlotNote"]],
         interpretation = function() private$.items[["interpretation"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
@@ -1207,6 +1213,10 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "showErrors",
                     "errorsGplus",
                     "errorsOplus")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="errorsPlotNote",
+                visible="(showErrors && errorsPlot)"))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="gplusOV",
@@ -1334,6 +1344,10 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotPointSize",
                     "plotHeight",
                     "plotWidth")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="fitPlotNote",
+                visible="(showFit && fitPlot)"))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="gnormedOV",
@@ -1709,6 +1723,10 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ciWidth",
                     "typeCI",
                     "zLowerbound")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="hiPlotNote",
+                visible="(hiPlot)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="hijPlotImg",
@@ -1741,6 +1759,10 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ciWidth",
                     "typeCI",
                     "zLowerbound")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="hijPlotNote",
+                visible="(hijPlot)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="groupPlotImg",
@@ -1774,6 +1796,10 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ciWidth",
                     "typeCI",
                     "zLowerbound")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="groupPlotNote",
+                visible="(groupPlot)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="normsPlotImg",
@@ -1807,6 +1833,10 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ciWidth",
                     "typeCI",
                     "zLowerbound")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="normsPlotNote",
+                visible="(showNorms && normsPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="interpretation",
@@ -1934,11 +1964,13 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$errorsGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$errors} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$errorsPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$errorsPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$gplusOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$oplusOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$fitGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$personFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fitPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$fitPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$gnormedOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$u3OV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$htOV} \tab \tab \tab \tab \tab an output \cr
@@ -1954,9 +1986,13 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$normsSta9} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$normsPerc} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$hiPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$hiPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$hijPlotImg} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$hijPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groupPlotImg} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$groupPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$normsPlotImg} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$normsPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr

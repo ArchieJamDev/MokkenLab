@@ -374,6 +374,7 @@ mlmsaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         icc = function() private$.items[["icc"]],
         weights = function() private$.items[["weights"]],
         levelPlot = function() private$.items[["levelPlot"]],
+        levelPlotNote = function() private$.items[["levelPlotNote"]],
         interpretation = function() private$.items[["interpretation"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
@@ -844,6 +845,10 @@ mlmsaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotValueLabels")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="levelPlotNote",
+                visible="(levelPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="interpretation",
                 title="Applied interpretation"))
             self$add(jmvcore::Html$new(
@@ -938,6 +943,7 @@ mlmsaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$icc} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$weights} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$levelPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$levelPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr

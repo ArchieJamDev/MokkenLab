@@ -515,6 +515,10 @@ items:
       - errorsGplus
       - errorsOplus
 
+  - name: errorsPlotNote
+    type: Html
+    visible: (showErrors && errorsPlot)
+
   - name: gplusOV
     title: Guttman errors (G+)
     type: Output
@@ -632,6 +636,10 @@ items:
       - plotPointSize
       - plotHeight
       - plotWidth
+
+  - name: fitPlotNote
+    type: Html
+    visible: (showFit && fitPlot)
 
   - name: gnormedOV
     title: Normed Guttman errors (Gnormed)
@@ -980,6 +988,10 @@ items:
       - typeCI
       - zLowerbound
 
+  - name: hiPlotNote
+    type: Html
+    visible: (hiPlot)
+
   - name: hijPlotImg
     title: Item-pair scalability (Hij)
     type: Image
@@ -1011,6 +1023,10 @@ items:
       - ciWidth
       - typeCI
       - zLowerbound
+
+  - name: hijPlotNote
+    type: Html
+    visible: (hijPlot)
 
   - name: groupPlotImg
     title: Item scalability by group
@@ -1045,6 +1061,10 @@ items:
       - typeCI
       - zLowerbound
 
+  - name: groupPlotNote
+    type: Html
+    visible: (groupPlot)
+
   - name: normsPlotImg
     title: Percentile ranks of the total score
     type: Image
@@ -1077,6 +1097,10 @@ items:
       - ciWidth
       - typeCI
       - zLowerbound
+
+  - name: normsPlotNote
+    type: Html
+    visible: (showNorms && normsPlot)
 
   - name: interpretation
     title: Applied interpretation

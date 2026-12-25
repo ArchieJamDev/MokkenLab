@@ -293,6 +293,14 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       own = membership[grid$i] == st$labels[grid$k],
                                       stringsAsFactors = FALSE),
                     items = items, labels = st$labels, legend = "Hi"))
+                own_k <- match(membership, st$labels)
+                elsewhere <- items[vapply(seq_along(items), function(i) {
+                    r <- cross[i, ]
+                    any(is.finite(r)) && is.finite(r[own_k[i]]) && which.max(r) != own_k[i]
+                }, logical(1))]
+                self$results$crossHiPlotNote$setContent(.mk_plot_note(lang, "cross", if (length(elsewhere) > 0)
+                    sprintf(txt("plots", "cross_moves"), paste(elsewhere, collapse = ", "))
+                    else txt("plots", "cross_ok")))
             }
 
             # -----------------------------------------------------------------
@@ -567,6 +575,8 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                         txt("subscales", "interp_detect_bands")))
                 if (is.finite(.mk_clean_num(detect$detect)) && detect$detect < 20)
                     parts <- c(parts, txt("subscales", "interp_detect_low"))
+                if (length(items_eval$negative) > 0)
+                    parts <- c(parts, txt("subscales", "interp_detect_negative"))
                 private$.addKey("findings", sprintf(txt("subscales", "key_detect"), .mk_fmt_num(detect$detect, 1),
                                                     detect$reading))
                 if (!is.null(detect_aisp))

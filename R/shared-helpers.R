@@ -619,6 +619,27 @@
     .mk_html_block(.mk_text(lang, "guide_titles", key), .mk_html_list(.mk_text(lang, "guide", key)), raw = TRUE)
 }
 
+# Runs `expr` with a fixed random seed and restores R's random state after,
+# so a result that depends on random starts is the same on every run.
+# ES: Ejecuta `expr` con una semilla fija y restaura después el estado
+# aleatorio de R, para que un resultado que depende de inicios aleatorios sea
+# el mismo en cada ejecución.
+.mk_with_seed <- function(seed, expr) {
+    had_seed <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
+    old_seed <- if (had_seed) get(".Random.seed", envir = globalenv()) else NULL
+    on.exit(if (had_seed) assign(".Random.seed", old_seed, envir = globalenv())
+            else if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+                rm(".Random.seed", envir = globalenv()))
+    set.seed(seed)
+    expr
+}
+
+.mk_plot_note <- function(lang, key, facts = character(0)) {
+    # Reading of one plot: how to read it, then what this plot shows.
+    # ES: Lectura de un gráfico: cómo leerlo y luego qué muestra este.
+    .mk_html_block(.mk_text(lang, "common", "plot_note_title"), c(.mk_text(lang, "plot_read", key), facts))
+}
+
 .mk_interpretation <- function(lang, parts) {
     .mk_html_block(.mk_text(lang, "common", "interp_title"), parts)
 }
@@ -1250,3 +1271,7 @@
     list(together = together, same = same / done, unscalable = unscalable / done, co = co,
          exact = exact / done, failed = failed, done = done, reps = reps)
 }
+
+# Fixed seed of the latent class model behind LCRC (see .mk_with_seed()).
+# ES: Semilla fija del modelo de clases latentes de LCRC.
+.mk_lcrc_seed <- 20240618L

@@ -280,8 +280,21 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # ES: Gráfico de escalabilidad de los ítems: en su estado va solo
             # lo que dibuja.
             # -----------------------------------------------------------------
-            if (isTRUE(self$options$hiPlot))
+            if (isTRUE(self$options$hiPlot)) {
                 .mk_set_size(self$results$hiPlot, self$options, 550, max(320, 24 * length(items) + 140))
+                bound <- if (lb > 0) lb else 0.3
+                h_items <- as.numeric(hi)
+                weakest <- which.min(h_items)
+                below <- items[is.finite(h_items) & h_items < bound]
+                facts <- if (length(below) > 0)
+                    sprintf(txt("plots", "hi_low"), length(below), length(items), paste(below, collapse = ", "),
+                            items[weakest], .mk_fmt_num(h_items[weakest], 2))
+                else sprintf(txt("plots", "hi_ok"), items[weakest], .mk_fmt_num(h_items[weakest], 2))
+                if (isTRUE(self$options$showZ) && !is.null(zfit))
+                    facts <- c(facts, sprintf(txt("plots", "hi_sig"), as.integer(sum(is.finite(z_items) &
+                        stats::pnorm(z_items, lower.tail = FALSE) < 0.05))))
+                self$results$hiPlotNote$setContent(.mk_plot_note(lang, "hi", facts))
+            }
             if (isTRUE(self$options$hiPlot))
                 self$results$hiPlot$setState(list(
                     data = data.frame(item = items, est = as.numeric(hi),
@@ -382,6 +395,15 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       h = ifelse(grid$i == grid$j, NA_real_, hij[cbind(grid$i, grid$j)]),
                                       stringsAsFactors = FALSE),
                     items = items, labels = list(fill = "Hij")))
+                up <- which(upper.tri(hij) & is.finite(hij), arr.ind = TRUE)
+                if (nrow(up) > 0) {
+                    m <- up[which.min(hij[up]), ]
+                    pair <- paste(items[m[1]], items[m[2]], sep = " – ")
+                    n_neg <- sum(hij[up] < 0)
+                    fact <- if (n_neg > 0) sprintf(txt("plots", "hij_neg"), as.integer(n_neg), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
+                            else sprintf(txt("plots", "hij_min"), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
+                    self$results$hijPlotNote$setContent(.mk_plot_note(lang, "hij", fact))
+                }
             }
             if (isTRUE(self$options$showHij)) {
                 table <- self$results$hij
@@ -456,6 +478,8 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (length(group_name) > 0 && !is.null(group_name))
                 code <- c(code, .mk_r_call("coefH", "X", list(group.var = paste0("@as.integer(factor(extra[[",
                     encodeString(group_name, quote = "\""), "]]))"))))
+            if (isTRUE(opts$showReliability) && isTRUE(opts$relLCRC))
+                code <- c(code, sprintf("set.seed(%d) # LCRC uses random starts", .mk_lcrc_seed))
             if (isTRUE(opts$showReliability))
                 code <- c(code, .mk_r_call("check.reliability", "X", list(MS = isTRUE(opts$relMS),
                     alpha = isTRUE(opts$relAlpha), lambda.2 = isTRUE(opts$relLambda2), LCRC = isTRUE(opts$relLCRC),
@@ -471,6 +495,8 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 code <- c(code, "check.norms(rowSums(X))")
             seeds <- if (!is.null(prep$completed)) sprintf(.("Two-way imputation seed: %d."),
                                                           as.integer(opts$twowaySeed)) else character(0)
+            if (isTRUE(opts$showReliability) && isTRUE(opts$relLCRC))
+                seeds <- c(seeds, sprintf(.("Seed of the latent class model for LCRC: %d."), .mk_lcrc_seed))
             repro <- .mk_repro_block(lang, code, seeds)
             self$results$reproducibility$setContent(repro$html)
             self$results$reproducibilityCode$setContent(repro$code)
@@ -580,6 +606,14 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 .mk_set_size(self$results$groupPlotImg, self$options, 600, max(340, 24 * length(items) + 160))
                 self$results$groupPlotImg$setState(list(data = long, items = items, labels = list(
                     x = .("Item scalability (Hi)"), color = .("Group"))))
+                rng <- vapply(items, function(it) { v <- long$est[long$item == it & is.finite(long$est)]
+                    if (length(v) < 2) NA_real_ else diff(range(v)) }, numeric(1))
+                if (any(is.finite(rng))) {
+                    it <- items[which.max(rng)]
+                    v <- long$est[long$item == it & is.finite(long$est)]
+                    self$results$groupPlotNote$setContent(.mk_plot_note(lang, "group",
+                        sprintf(txt("plots", "group_gap"), it, .mk_fmt_num(min(v), 2), .mk_fmt_num(max(v), 2))))
+                }
             }
             hs <- vapply(seq_along(labels), function(g) .mk_clean_num(res$value$Groups[[g]]$H), numeric(1))
             if (all(is.finite(hs)) && length(hs) > 1)
@@ -605,7 +639,12 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             nclass <- if (identical(opts$lcrcClassesMode, "manual")) as.integer(opts$lcrcClasses) else ncol(X) - 1
             res <- .mk_cached_capture(self$results$cacheStore, "check.reliability", list(
                 X, MS = isTRUE(opts$relMS), alpha = isTRUE(opts$relAlpha), lambda.2 = isTRUE(opts$relLambda2),
-                LCRC = isTRUE(opts$relLCRC), nclass = nclass, irc = isTRUE(opts$relIRC)), mokken::check.reliability,
+                LCRC = isTRUE(opts$relLCRC), nclass = nclass, irc = isTRUE(opts$relIRC)),
+                # LCRC fits a latent class model from random starts: a fixed
+                # seed makes it the same on every run.
+                # ES: LCRC ajusta un modelo de clases latentes desde inicios
+                # aleatorios: una semilla fija lo hace igual en cada ejecución.
+                function(...) .mk_with_seed(.mk_lcrc_seed, mokken::check.reliability(...)),
                 extract = .mk_keep(c("MS", "alpha", "lambda.2", "LCRC", "irc")))
 
             if (is.null(res$value)) {
@@ -708,6 +747,11 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     labels = list(x = .("Score"), y = .("Respondents"),
                                   u1 = .("Tukey fence (U1)"),
                                   u2 = .("Skew-adjusted fence (U2)"))))
+            if (isTRUE(self$options$showErrors) && isTRUE(self$options$errorsPlot) && length(out) > 0)
+                self$results$errorsPlotNote$setContent(.mk_plot_note(lang, "errors", sprintf(txt("plots", "errors_n"),
+                    paste(vapply(out, function(s) sprintf("%s %d", s$label,
+                        if (is.finite(s$u2)) as.integer(sum(s$values > s$u2, na.rm = TRUE)) else 0L), ""),
+                        collapse = "; "))))
             out
         },
 
@@ -849,6 +893,15 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       upper = nr$perc[, 4]),
                     labels = list(x = .("Total score"),
                                   y = .("Percentile rank"))))
+            if (isTRUE(self$options$normsPlot) && nrow(nr$perc) > 0) {
+                sc <- scores(nr$perc)
+                med <- sc[which.min(abs(nr$perc[, 1] - 50))]
+                width <- nr$perc[, 4] - nr$perc[, 3]
+                w <- which.max(width)
+                self$results$normsPlotNote$setContent(.mk_plot_note(lang, "norms", if (length(w) == 1)
+                    sprintf(txt("plots", "norms_fact"), as.character(med), as.character(sc[w]),
+                            .mk_fmt_num(nr$perc[w, 3], 1), .mk_fmt_num(nr$perc[w, 4], 1)) else character(0)))
+            }
             if (isTRUE(self$options$normsPercentiles)) {
                 for (i in seq_len(nrow(nr$perc)))
                     .mk_add_row(self$results$normsPerc, i, c(list(score = scores(nr$perc)[i]), row4(nr$perc, i)))
@@ -961,6 +1014,8 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$fitPlot$setState(list(series = series, labels = list(
                     x = .("Value"), y = .("Respondents"),
                     f1 = .("Tukey fence"), f2 = .("Adjusted fence"))))
+                self$results$fitPlotNote$setContent(.mk_plot_note(lang, "fit",
+                    sprintf(txt("plots", "fit_n"), paste(counts, collapse = ", "))))
             }
             valid <- !is.na(pf$Gnormed) | !is.na(pf$U3)
             list(flagged = flagged[valid], counts = counts, n_stats = length(counts),

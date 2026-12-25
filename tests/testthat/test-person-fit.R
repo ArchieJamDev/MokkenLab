@@ -77,3 +77,20 @@ test_that("the significant color is used only when asked", {
     expect_true(renders(b, "critPlot", ".plotCrit"))
     expect_equal(MokkenLab:::.mk_sig_color(list(sigColor = "red")), "#d95f02")
 })
+
+test_that("every plot carries its reading, and LCRC is the same on every run", {
+    dir <- file.path(testthat::test_path("..", ".."), "data")
+    skip_if_not(file.exists(file.path(dir, "mokkenlab_sim_personfit.csv")))
+    D <- utils::read.csv(file.path(dir, "mokkenlab_sim_personfit.csv"))
+    items <- names(D)[-(1:2)]
+    m <- runAnalysis("msa", D, vars = items, hiPlot = TRUE, hijPlot = TRUE, showErrors = TRUE, errorsPlot = TRUE,
+                     showFit = TRUE, fitPlot = TRUE, showNorms = TRUE, normsPlot = TRUE)
+    for (name in c("hiPlotNote", "hijPlotNote", "errorsPlotNote", "fitPlotNote", "normsPlotNote"))
+        expect_match(m$results[[name]]$content, "How to read this plot", info = name)
+    ck <- runAnalysis("msacheck", D, vars = items, checkMono = TRUE, monoPlot = TRUE, critPlot = TRUE)
+    expect_match(ck$results$monoPlotNote$content, "response function")
+    expect_match(ck$results$critPlotNote$content, "highest Crit")
+    r1 <- runAnalysis("msa", D, vars = items, showReliability = TRUE, relLCRC = TRUE)$results$reliability$asDF
+    r2 <- runAnalysis("msa", D, vars = items, showReliability = TRUE, relLCRC = TRUE)$results$reliability$asDF
+    expect_identical(r1, r2)
+})

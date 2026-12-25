@@ -597,21 +597,26 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         monoGuide = function() private$.items[["monoGuide"]],
         mono = function() private$.items[["mono"]],
         monoPlot = function() private$.items[["monoPlot"]],
+        monoPlotNote = function() private$.items[["monoPlotNote"]],
         iioGuide = function() private$.items[["iioGuide"]],
         iio = function() private$.items[["iio"]],
         iioClusters = function() private$.items[["iioClusters"]],
         iioHT = function() private$.items[["iioHT"]],
         iioPlot = function() private$.items[["iioPlot"]],
+        iioPlotNote = function() private$.items[["iioPlotNote"]],
         restGuide = function() private$.items[["restGuide"]],
         rest = function() private$.items[["rest"]],
         restPlot = function() private$.items[["restPlot"]],
+        restPlotNote = function() private$.items[["restPlotNote"]],
         pmatGuide = function() private$.items[["pmatGuide"]],
         pmat = function() private$.items[["pmat"]],
         pmatPlot = function() private$.items[["pmatPlot"]],
+        pmatPlotNote = function() private$.items[["pmatPlotNote"]],
         caGuide = function() private$.items[["caGuide"]],
         ca = function() private$.items[["ca"]],
         caW = function() private$.items[["caW"]],
         critPlot = function() private$.items[["critPlot"]],
+        critPlotNote = function() private$.items[["critPlotNote"]],
         interpretation = function() private$.items[["interpretation"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
@@ -824,6 +829,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotCI",
                     "plotAlpha",
                     "plotTransparency")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="monoPlotNote",
+                visible="(checkMono && monoPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="iioGuide",
@@ -1092,6 +1101,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotTransparency")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="iioPlotNote",
+                visible="(checkIIO && iioPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="restGuide",
                 title="How to read the rest-score method",
                 visible="(showGuides && checkRest)"))
@@ -1209,6 +1222,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotTransparency")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="restPlotNote",
+                visible="(checkRest && restPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="pmatGuide",
                 title="How to read the P-matrix method",
                 visible="(showGuides && checkPmatrix)"))
@@ -1321,6 +1338,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotCI",
                     "plotAlpha",
                     "plotTransparency")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="pmatPlotNote",
+                visible="(checkPmatrix && pmatPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="caGuide",
@@ -1468,6 +1489,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "caCovweight")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="critPlotNote",
+                visible="(critPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="interpretation",
                 title="Applied interpretation"))
             self$add(jmvcore::Html$new(
@@ -1578,21 +1603,26 @@ msacheckBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$monoGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$mono} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$monoPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$monoPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$iioGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$iio} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$iioClusters} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$iioHT} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$iioPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$iioPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$restGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$rest} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$restPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$restPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$pmatGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$pmat} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pmatPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$pmatPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$caGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$ca} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$caW} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$critPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$critPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr

@@ -44,6 +44,16 @@ renamed, so analyses saved with 1.0.5 open with the same results.
   flags by statistic, says how many respondents every statistic flags, lists
   their rows, explains why extreme total scores have no value, warns about
   low power on short scales and proposes a with/without comparison.
+* **Every plot is explained.** Under each of the 16 plots of the module a
+  "How to read this plot" block says how to read it and what this plot shows
+  (for example the weakest item, the pairs with negative Hij, the respondents
+  beyond the fence or the items with serious violations).
+* **LCRC is the same on every run.** The latent class model behind LCRC
+  starts from random values; MokkenLab now fixes its seed (restoring R's
+  random state afterwards) and reports it in the reproducibility record.
+* The interpretation of a low confirmatory DETECT no longer suggests that a
+  total score is better: it asks to weigh DETECT against the scalability
+  between subscales and to declare reversed items first.
 * A fence that lies outside the observed range (for example the
   skew-adjusted fence of O+) now carries a footnote saying it cannot flag
   anyone.
