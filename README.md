@@ -10,7 +10,7 @@
   <a href="https://github.com/ArchieJamDev/MokkenLab/releases"><img src="https://img.shields.io/github/v/release/ArchieJamDev/MokkenLab?label=release&color=4A86E0" alt="Release"></a>
   <a href="https://doi.org/10.5281/zenodo.23955263"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23955263.svg" alt="DOI (all versions, resolves to the latest)"></a>
   <img src="https://img.shields.io/badge/mokken-%E2%89%A5%203.1.2-E6AC40" alt="mokken ≥ 3.1.2">
-  <img src="https://img.shields.io/badge/jamovi-%E2%89%A5%201.0.8-4A86E0" alt="jamovi ≥ 1.0.8">
+  <img src="https://img.shields.io/badge/jamovi-%E2%89%A5%2028.14-4A86E0" alt="jamovi ≥ 28.14">
   <img src="https://img.shields.io/badge/jamovi%20Library-available-6B9DE8" alt="Available in the jamovi Library">
   <a href="https://github.com/ArchieJamDev/MokkenLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/MokkenLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-MokkenLab&label=views&color=lightgrey&style=flat" alt="Views">
@@ -80,6 +80,9 @@ the whole toolkit in jamovi's point-and-click interface:
 - **Configurable item response function plots.** Monotonicity, invariant item
   ordering, rest-score and P-matrix plots in jamovi's own colour palette, with
   control over items, confidence bands, size and layout.
+- **A reading under every plot.** Each plot carries a "How to read this
+  plot" block: how to read it and what it shows in your data (the weakest
+  item, the respondents beyond a fence, the items with serious violations).
 - **Native citations.** Every method-backed table cites its own source in
   jamovi's numbered reference format.
 
@@ -136,6 +139,8 @@ explanation.
 | **Reliability** | How reliable is the sum score (Molenaar-Sijtsma, alpha, lambda-2, LCRC)? | ✅ 0.1.0 (in Mokken Scale Analysis) |
 | **Guttman-error outliers** | Which respondents answer far less consistently than the scale predicts? | ✅ 0.1.0 (in Mokken Scale Analysis) |
 | **Bounds and norms** | What are the bounds of *H* for dichotomous items, and the norm statistics of the sum score with standard errors? | ✅ 0.1.0 (in Mokken Scale Analysis) |
+| **Theoretical Subscales** | Does the structure you define hold: *H*, reliability and monotonicity per subscale, the scalability of every item with every subscale (misassigned and possibly reversed items flagged), scalability between subscales, confirmatory DETECT with ASSI and RATIO, and agreement with AISP? Subscale totals can be saved as new variables. | ✅ 1.1.0 |
+| **Person fit** | Which respondents answer against the item ordering (normed Guttman errors, U3 and *H<sup>T</sup>*, with skew-adjusted fences)? The values, the total score, z, stanine and percentile rank can be saved as new variables. | ✅ 1.1.0 (in Mokken Scale Analysis) |
 | **Automated Item Selection** (AISP) | Into how many Mokken scales do the items split, with Mokken's procedure or a genetic algorithm, at one lower bound or across a sequence of them, and how stable is that partition over bootstrap resamples? | ✅ 0.1.0 |
 
 ### Model fit
@@ -192,7 +197,7 @@ cannot be typed in an option panel; mokken's default is used). See
 
 ## Graphics
 
-Fourteen plots, all rebuilt in ggplot from mokken's own result matrices so
+Sixteen plots, all rebuilt in ggplot from mokken's own result matrices so
 they follow jamovi's theme and survive export: item scalability with
 intervals, the *H<sub>ij</sub>* heat map, *H<sub>i</sub>* by group,
 Guttman-error distributions with their fences, the percentile-rank curve with
@@ -201,7 +206,12 @@ co-membership of item pairs, the partition across
 lower bounds, the violation profile (crit, with items that could not be
 evaluated marked as such, and the 40/80 zones), item response functions (IRF
 and ISRFs), item pairs for invariant item ordering and the rest-score method,
-the P-matrix, and within and between two-level scalability.
+the P-matrix, within and between two-level scalability, the distributions of
+the person-fit statistics and the scalability of every item with every
+subscale. Under each plot a "How to read this plot" block explains it and
+says what it shows in the data. The item scalability plot and the violation
+profile can highlight significant results in a colour chosen in the option
+panel (jamovi 28.14 colour picker).
 
 
 Every plot responds to one shared **Plot settings** box: width and height (or
@@ -252,7 +262,8 @@ deletion or two-way imputation) rather than silently.
 MokkenLab is in the official jamovi Library. In jamovi, open
 **Modules** (the **+** at the right of the Analyses ribbon) › **jamovi
 library**, find **MokkenLab** and click **Install**. The Library may carry
-an earlier version than the latest release on GitHub; the
+an earlier version than the latest release on GitHub (from 1.1.0 on, MokkenLab
+requires jamovi 28.14 or later; jamovi 2.7 users keep 1.0.5); the
 [release notes](NEWS.md) list what changed in each version.
 
 ### From source (any system)
@@ -270,7 +281,8 @@ The **Mokken Lab** menu then appears in jamovi's Analyses ribbon.
 
 ## Example Datasets
 
-MokkenLab ships four public datasets from the mokken package. Open them from
+MokkenLab ships four public datasets from the mokken package and two simulated
+datasets with a known answer. Open them from
 jamovi's **⋮** → **Open** → **Data Library** → **Mokken Lab**.
 
 | Dataset | What it lets you try |
@@ -279,6 +291,8 @@ jamovi's **⋮** → **Open** → **Data Library** → **Mokken Lab**.
 | **Transitive reasoning** (n = 425) | Twelve dichotomous tasks across five school grades: bounds for dichotomous items, monotonicity, IIO |
 | **Autonomy support** (259 students rating 14 teachers) | Seven 5-point items with students nested in teachers: two-level scalability |
 | **Test for Reception of Grammar TROG** (n = 210) | Eighty dichotomous items in 20 clusters of four: the ordering structure of a long test |
+| **Simulated subscales with one misassigned item** (n = 500) | Twelve 5-point items in three subscales, one item that belongs elsewhere, one reversed item, 20 random responders and a frequency weight: Theoretical Subscales and person fit, with the expected results in [data/README.md](data/README.md) |
+| **Simulated dichotomous person fit** (n = 400) | Ten dichotomous items and 15 reversed Guttman patterns: Gnormed, U3 and *H<sup>T</sup>* |
 
 ---
 
@@ -294,8 +308,10 @@ jamovi's **⋮** → **Open** → **Data Library** → **Mokken Lab**.
 - [`tests/testthat/`](tests/testthat) exercises every analysis on
   pathological input (constant, empty and non-integer items, accented names,
   missing values, tiny samples), every option and every plot setting, plus
-  regression tests for every confirmed finding of an independent audit: 151
-  expectations, all passing. The CI workflow runs them on Linux, Windows and
+  regression tests for every confirmed finding of an independent audit: more
+  than 850 expectations, all passing. The new person-fit statistics and
+  confirmatory DETECT are checked against brute-force definitions, mokken and
+  sirt. The CI workflow runs them on Linux, Windows and
   macOS.
 - Every analysis ends with a **reproducibility record**: software versions,
   seeds and the equivalent R code with the exact mokken calls, checked to
@@ -336,6 +352,7 @@ package.
 | 12 | Ribbon icon for the *Mokken Lab* menu (`jamovi/icons/mokkenlab.svg`), declared with `menuIcons:` in `jamovi/0000.yaml` | ✅ Done |
 | 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`), with Zenodo DOI [10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390) | ✅ Done |
 | 14 | Version 1.0.5 accepted for the jamovi Library (2026-11-29) | ✅ Done |
+| 15 | Version 1.1.0 (requires jamovi 28.14 or later): theoretical subscales with confirmatory DETECT, person fit (Gnormed, U3, Ht), scores and norms as new variables, colour for significant results, simulated example datasets and a reading under every plot, with Zenodo DOI [10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423) | ✅ Done |
 
 ---
 
@@ -345,11 +362,11 @@ If you use MokkenLab in your research, please cite the module and the mokken
 package. Every release is archived in Zenodo. The DOI
 [10.5281/zenodo.23955263](https://doi.org/10.5281/zenodo.23955263) covers all
 versions and always resolves to the latest one; each version also has its own
-DOI, listed on the Zenodo page. Version 1.0.5 is
-[10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390).
+DOI, listed on the Zenodo page. Version 1.1.0 is
+[10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423).
 
 > Chacón Chacón, A. D. L. (2026). *MokkenLab: A jamovi module for Mokken
-> scale analysis* (Version 1.0.5) [Computer software]. Zenodo.
+> scale analysis* (Version 1.1.0) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.23955263
 
 > van der Ark, L. A. (2012). New developments in Mokken scale analysis in R.
@@ -383,15 +400,21 @@ monotonicidad, el orden invariante de los ítems, la no intersección y la
 independencia local; y obtener la fiabilidad, los casos atípicos por errores
 de Guttman, los límites para ítems dicotómicos y las normas del puntaje
 total. También incluye el análisis de Mokken de dos niveles (evaluadores
-anidados en sujetos). Cada función del paquete mokken y cada uno de sus
+anidados en sujetos) y, desde la versión 1.1.0, el análisis de subescalas
+teóricas definidas por el usuario (con DETECT confirmatorio y comparación con
+AISP) y el ajuste de personas (Gnormed, U3 y H<sup>T</sup>), con la puntuación
+total, sus normas y los índices de ajuste guardables como variables nuevas.
+La versión 1.1.0 requiere jamovi 28.14 o posterior; quien siga en jamovi 2.7
+conserva la 1.0.5 de la biblioteca de jamovi. Cada función del paquete mokken y cada uno de sus
 argumentos está disponible, y cada número coincide con el que devuelve
 mokken (validation/).
 
 Trabaja con ítems dicotómicos y politómicos ordinales. Cada opción del menú
 incluye un párrafo que explica qué hace y cuándo conviene elegirla, y los
 resultados se acompañan de un resumen de hallazgos, guías e interpretaciones
-en español o inglés, según el idioma configurado en jamovi. Sus catorce
-gráficos se parametrizan desde una misma caja de ajustes (tamaño, puntos,
+en español o inglés, según el idioma configurado en jamovi. Sus dieciséis
+gráficos, cada uno con un bloque que explica cómo leerlo y qué muestra en los
+datos, se parametrizan desde una misma caja de ajustes (tamaño, puntos,
 líneas, paneles, leyenda, ejes, rango y etiquetas) y usan la paleta de
-jamovi. Incluye cuatro conjuntos de datos públicos del paquete mokken para
-practicar.
+jamovi. Incluye cuatro conjuntos de datos públicos del paquete mokken y dos
+simulados con resultados conocidos para practicar.

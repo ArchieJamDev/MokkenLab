@@ -1,4 +1,4 @@
-# MokkenLab 1.1.0 (released 2026-12-25)
+# MokkenLab 1.1.0 (released 2026-12-25, DOI 10.5281/zenodo.25642423)
 
 New analysis and new options. Requires jamovi 28.14 or later (`minApp:
 28.14.0`); jamovi 2.7 users keep MokkenLab 1.0.5. Existing options are not
