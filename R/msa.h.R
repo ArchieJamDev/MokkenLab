@@ -40,6 +40,11 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             errorsGplus = TRUE,
             errorsOplus = FALSE,
             errorsPlot = FALSE,
+            showFit = FALSE,
+            fitGnormed = TRUE,
+            fitU3 = TRUE,
+            fitHt = TRUE,
+            fitPlot = FALSE,
             showBounds = FALSE,
             boundsQuant = 0.9,
             boundsLower = TRUE,
@@ -60,7 +65,9 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             plotLegend = "bottom",
             plotAxisAngle = "a45",
             plotYRange = "full",
-            plotValueLabels = FALSE, ...) {
+            plotValueLabels = FALSE,
+            sigColorOn = FALSE,
+            sigColor = "#d95f02", ...) {
 
             super$initialize(
                 package="MokkenLab",
@@ -254,6 +261,32 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "gplusOV")
             private$..oplusOV <- jmvcore::OptionOutput$new(
                 "oplusOV")
+            private$..showFit <- jmvcore::OptionBool$new(
+                "showFit",
+                showFit,
+                default=FALSE)
+            private$..fitGnormed <- jmvcore::OptionBool$new(
+                "fitGnormed",
+                fitGnormed,
+                default=TRUE)
+            private$..fitU3 <- jmvcore::OptionBool$new(
+                "fitU3",
+                fitU3,
+                default=TRUE)
+            private$..fitHt <- jmvcore::OptionBool$new(
+                "fitHt",
+                fitHt,
+                default=TRUE)
+            private$..fitPlot <- jmvcore::OptionBool$new(
+                "fitPlot",
+                fitPlot,
+                default=FALSE)
+            private$..gnormedOV <- jmvcore::OptionOutput$new(
+                "gnormedOV")
+            private$..u3OV <- jmvcore::OptionOutput$new(
+                "u3OV")
+            private$..htOV <- jmvcore::OptionOutput$new(
+                "htOV")
             private$..showBounds <- jmvcore::OptionBool$new(
                 "showBounds",
                 showBounds,
@@ -288,6 +321,14 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "normsPercentiles",
                 normsPercentiles,
                 default=TRUE)
+            private$..totalOV <- jmvcore::OptionOutput$new(
+                "totalOV")
+            private$..zOV <- jmvcore::OptionOutput$new(
+                "zOV")
+            private$..sta9OV <- jmvcore::OptionOutput$new(
+                "sta9OV")
+            private$..percOV <- jmvcore::OptionOutput$new(
+                "percOV")
             private$..hiPlot <- jmvcore::OptionBool$new(
                 "hiPlot",
                 hiPlot,
@@ -362,6 +403,14 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "plotValueLabels",
                 plotValueLabels,
                 default=FALSE)
+            private$..sigColorOn <- jmvcore::OptionBool$new(
+                "sigColorOn",
+                sigColorOn,
+                default=FALSE)
+            private$..sigColor <- jmvcore::OptionColor$new(
+                "sigColor",
+                sigColor,
+                default="#d95f02")
 
             self$.addOption(private$..vars)
             self$.addOption(private$..groupVar)
@@ -399,6 +448,14 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..errorsPlot)
             self$.addOption(private$..gplusOV)
             self$.addOption(private$..oplusOV)
+            self$.addOption(private$..showFit)
+            self$.addOption(private$..fitGnormed)
+            self$.addOption(private$..fitU3)
+            self$.addOption(private$..fitHt)
+            self$.addOption(private$..fitPlot)
+            self$.addOption(private$..gnormedOV)
+            self$.addOption(private$..u3OV)
+            self$.addOption(private$..htOV)
             self$.addOption(private$..showBounds)
             self$.addOption(private$..boundsQuant)
             self$.addOption(private$..boundsLower)
@@ -407,6 +464,10 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..normsZ)
             self$.addOption(private$..normsStanines)
             self$.addOption(private$..normsPercentiles)
+            self$.addOption(private$..totalOV)
+            self$.addOption(private$..zOV)
+            self$.addOption(private$..sta9OV)
+            self$.addOption(private$..percOV)
             self$.addOption(private$..hiPlot)
             self$.addOption(private$..hijPlot)
             self$.addOption(private$..groupPlot)
@@ -420,6 +481,8 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..plotAxisAngle)
             self$.addOption(private$..plotYRange)
             self$.addOption(private$..plotValueLabels)
+            self$.addOption(private$..sigColorOn)
+            self$.addOption(private$..sigColor)
         }),
     active = list(
         vars = function() private$..vars$value,
@@ -458,6 +521,14 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         errorsPlot = function() private$..errorsPlot$value,
         gplusOV = function() private$..gplusOV$value,
         oplusOV = function() private$..oplusOV$value,
+        showFit = function() private$..showFit$value,
+        fitGnormed = function() private$..fitGnormed$value,
+        fitU3 = function() private$..fitU3$value,
+        fitHt = function() private$..fitHt$value,
+        fitPlot = function() private$..fitPlot$value,
+        gnormedOV = function() private$..gnormedOV$value,
+        u3OV = function() private$..u3OV$value,
+        htOV = function() private$..htOV$value,
         showBounds = function() private$..showBounds$value,
         boundsQuant = function() private$..boundsQuant$value,
         boundsLower = function() private$..boundsLower$value,
@@ -466,6 +537,10 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         normsZ = function() private$..normsZ$value,
         normsStanines = function() private$..normsStanines$value,
         normsPercentiles = function() private$..normsPercentiles$value,
+        totalOV = function() private$..totalOV$value,
+        zOV = function() private$..zOV$value,
+        sta9OV = function() private$..sta9OV$value,
+        percOV = function() private$..percOV$value,
         hiPlot = function() private$..hiPlot$value,
         hijPlot = function() private$..hijPlot$value,
         groupPlot = function() private$..groupPlot$value,
@@ -478,7 +553,9 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         plotLegend = function() private$..plotLegend$value,
         plotAxisAngle = function() private$..plotAxisAngle$value,
         plotYRange = function() private$..plotYRange$value,
-        plotValueLabels = function() private$..plotValueLabels$value),
+        plotValueLabels = function() private$..plotValueLabels$value,
+        sigColorOn = function() private$..sigColorOn$value,
+        sigColor = function() private$..sigColor$value),
     private = list(
         ..vars = NA,
         ..groupVar = NA,
@@ -516,6 +593,14 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..errorsPlot = NA,
         ..gplusOV = NA,
         ..oplusOV = NA,
+        ..showFit = NA,
+        ..fitGnormed = NA,
+        ..fitU3 = NA,
+        ..fitHt = NA,
+        ..fitPlot = NA,
+        ..gnormedOV = NA,
+        ..u3OV = NA,
+        ..htOV = NA,
         ..showBounds = NA,
         ..boundsQuant = NA,
         ..boundsLower = NA,
@@ -524,6 +609,10 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..normsZ = NA,
         ..normsStanines = NA,
         ..normsPercentiles = NA,
+        ..totalOV = NA,
+        ..zOV = NA,
+        ..sta9OV = NA,
+        ..percOV = NA,
         ..hiPlot = NA,
         ..hijPlot = NA,
         ..groupPlot = NA,
@@ -536,7 +625,9 @@ msaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..plotLegend = NA,
         ..plotAxisAngle = NA,
         ..plotYRange = NA,
-        ..plotValueLabels = NA)
+        ..plotValueLabels = NA,
+        ..sigColorOn = NA,
+        ..sigColor = NA)
 )
 
 msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -564,6 +655,15 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         errorsPlot = function() private$.items[["errorsPlot"]],
         gplusOV = function() private$.items[["gplusOV"]],
         oplusOV = function() private$.items[["oplusOV"]],
+        personFit = function() private$.items[["personFit"]],
+        fitPlot = function() private$.items[["fitPlot"]],
+        gnormedOV = function() private$.items[["gnormedOV"]],
+        u3OV = function() private$.items[["u3OV"]],
+        htOV = function() private$.items[["htOV"]],
+        totalOV = function() private$.items[["totalOV"]],
+        zOV = function() private$.items[["zOV"]],
+        sta9OV = function() private$.items[["sta9OV"]],
+        percOV = function() private$.items[["percOV"]],
         boundsGuide = function() private$.items[["boundsGuide"]],
         bounds = function() private$.items[["bounds"]],
         normsGuide = function() private$.items[["normsGuide"]],
@@ -1136,6 +1236,203 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "scoreRange",
                     "scoreMin",
                     "scoreMax")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="personFit",
+                title="Person fit",
+                rows=0,
+                visible="(showFit)",
+                refs=list(
+                    "meijer_sijtsma_2001",
+                    "emons_2008",
+                    "vanderflier_1982",
+                    "sijtsma_1986",
+                    "hubert_2008"),
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax",
+                    "showFit",
+                    "fitGnormed",
+                    "fitU3",
+                    "fitHt"),
+                columns=list(
+                    list(
+                        `name`="stat", 
+                        `title`="Statistic", 
+                        `type`="text"),
+                    list(
+                        `name`="n", 
+                        `title`="N", 
+                        `type`="integer"),
+                    list(
+                        `name`="mean", 
+                        `title`="Mean", 
+                        `type`="number"),
+                    list(
+                        `name`="median", 
+                        `title`="Median", 
+                        `type`="number"),
+                    list(
+                        `name`="side", 
+                        `title`="Misfit", 
+                        `type`="text"),
+                    list(
+                        `name`="f1", 
+                        `title`="Tukey fence", 
+                        `type`="number"),
+                    list(
+                        `name`="n1", 
+                        `title`="Beyond", 
+                        `type`="integer"),
+                    list(
+                        `name`="f2", 
+                        `title`="Adjusted fence", 
+                        `type`="number"),
+                    list(
+                        `name`="n2", 
+                        `title`="Beyond", 
+                        `type`="integer"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="fitPlot",
+                title="Distribution of the person-fit statistics",
+                width=550,
+                height=380,
+                renderFun=".plotFit",
+                visible="(showFit && fitPlot)",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax",
+                    "showFit",
+                    "fitGnormed",
+                    "fitU3",
+                    "fitHt",
+                    "plotValueLabels",
+                    "plotYRange",
+                    "plotAxisAngle",
+                    "plotLegend",
+                    "plotNcol",
+                    "plotLineWidth",
+                    "plotPointSize",
+                    "plotHeight",
+                    "plotWidth")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="gnormedOV",
+                title="Normed Guttman errors (Gnormed)",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="u3OV",
+                title="U3",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="htOV",
+                title="Ht",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="totalOV",
+                title="Total score",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="zOV",
+                title="Standard score (z)",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="sta9OV",
+                title="Stanine",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="percOV",
+                title="Percentile rank",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "vars",
+                    "negItems",
+                    "naHandling",
+                    "twowaySets",
+                    "twowaySeed",
+                    "scoreRange",
+                    "scoreMin",
+                    "scoreMax")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="boundsGuide",
@@ -1379,6 +1676,10 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".plotHi",
                 visible="(hiPlot)",
                 clearWith=list(
+                    "sigColorOn",
+                    "sigColor",
+                    "showZ",
+                    "typeZ",
                     "plotValueLabels",
                     "plotYRange",
                     "plotAxisAngle",
@@ -1523,7 +1824,7 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "msa",
-                version = c(1,0,5),
+                version = c(1,1,0),
                 options = options,
                 results = msaResults$new(options=options),
                 data = data,
@@ -1578,6 +1879,11 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param errorsGplus .
 #' @param errorsOplus .
 #' @param errorsPlot .
+#' @param showFit .
+#' @param fitGnormed .
+#' @param fitU3 .
+#' @param fitHt .
+#' @param fitPlot .
 #' @param showBounds .
 #' @param boundsQuant .
 #' @param boundsLower .
@@ -1599,6 +1905,8 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param plotAxisAngle .
 #' @param plotYRange .
 #' @param plotValueLabels .
+#' @param sigColorOn .
+#' @param sigColor .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$cacheStore} \tab \tab \tab \tab \tab a html \cr
@@ -1622,6 +1930,15 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$errorsPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$gplusOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$oplusOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$personFit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$fitPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$gnormedOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$u3OV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$htOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$totalOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$zOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$sta9OV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$percOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$boundsGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$bounds} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$normsGuide} \tab \tab \tab \tab \tab a html \cr
@@ -1681,6 +1998,11 @@ msa <- function(
     errorsGplus = TRUE,
     errorsOplus = FALSE,
     errorsPlot = FALSE,
+    showFit = FALSE,
+    fitGnormed = TRUE,
+    fitU3 = TRUE,
+    fitHt = TRUE,
+    fitPlot = FALSE,
     showBounds = FALSE,
     boundsQuant = 0.9,
     boundsLower = TRUE,
@@ -1701,7 +2023,9 @@ msa <- function(
     plotLegend = "bottom",
     plotAxisAngle = "a45",
     plotYRange = "full",
-    plotValueLabels = FALSE) {
+    plotValueLabels = FALSE,
+    sigColorOn = FALSE,
+    sigColor = "#d95f02") {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("msa requires jmvcore to be installed (restart may be required)")
@@ -1754,6 +2078,11 @@ msa <- function(
         errorsGplus = errorsGplus,
         errorsOplus = errorsOplus,
         errorsPlot = errorsPlot,
+        showFit = showFit,
+        fitGnormed = fitGnormed,
+        fitU3 = fitU3,
+        fitHt = fitHt,
+        fitPlot = fitPlot,
         showBounds = showBounds,
         boundsQuant = boundsQuant,
         boundsLower = boundsLower,
@@ -1774,7 +2103,9 @@ msa <- function(
         plotLegend = plotLegend,
         plotAxisAngle = plotAxisAngle,
         plotYRange = plotYRange,
-        plotValueLabels = plotValueLabels)
+        plotValueLabels = plotValueLabels,
+        sigColorOn = sigColorOn,
+        sigColor = sigColor)
 
     analysis <- msaClass$new(
         options = options,

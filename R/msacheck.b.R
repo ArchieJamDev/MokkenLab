@@ -268,7 +268,8 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     x = "Crit", none = .("No serious violation"),
                     doubtful = .("Doubtful"), serious = .("Serious"),
                     zone = .("Zone"), na = .("Not evaluable"),
-                    na_short = .("not evaluable"))))
+                    na_short = .("not evaluable"),
+                    sig = .("Outlined: items with at least one significant violation."))))
             }
 
             if (length(parts) == 0)
@@ -415,7 +416,7 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     private$.crit[[length(private$.crit) + 1]] <- data.frame(
                         check = if (is.null(level_label)) check else paste0(check, " (", level_label, ")"),
                         item = item, crit = if (!is.na(vi) && vi == 0 && is.na(crit)) 0 else crit,
-                        stringsAsFactors = FALSE)
+                        sig = isTRUE(pick(i, stat_sig) > 0), stringsAsFactors = FALSE)
                 if (is.na(vi) || (vi > 0 && is.na(crit))) not_evaluable <- c(not_evaluable, item)
                 if (!is.na(crit) && !is.na(vi) && vi > 0 && crit > 80) serious <- c(serious, item)
                 else if (!is.na(crit) && !is.na(vi) && vi > 0 && crit >= 40) doubtful <- c(doubtful, item)
@@ -1122,6 +1123,15 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 ggtheme + .mk_plot_theme(self$options)
             values <- c("#4C9F70", "#E69F00", "#C0392B", "grey70")
             plot <- plot + ggplot2::scale_fill_manual(values = values, drop = FALSE)
+            # Items with at least one significant violation, outlined in the
+            # color chosen for significant results.
+            # ES: Ítems con al menos una violación significativa, recuadrados
+            # con el color elegido para lo significativo.
+            sig_rows <- !missing & !is.na(df$sig) & df$sig
+            if (isTRUE(self$options$sigColorOn) && any(sig_rows))
+                plot <- plot + ggplot2::geom_col(data = df[sig_rows, , drop = FALSE], width = 0.7, fill = NA,
+                                                 color = .mk_sig_color(self$options), linewidth = 1.1) +
+                    ggplot2::labs(caption = state$labels$sig)
             print(plot)
             TRUE
         }

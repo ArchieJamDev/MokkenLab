@@ -253,6 +253,24 @@
 }
 
 # -----------------------------------------------------------------------------
+# .mk_sig_color()
+#
+# Input: options - the analysis options (sigColor; jamovi 28.14 Color option).
+# Output: the #rrggbb color the user chose for significant results, or the
+#   option's default when the value is not a #rrggbb string (PLSsemLab's
+#   .pl_sig_color()).
+# ES: Salida: el color #rrggbb que el usuario eligió para los resultados
+#   significativos, o el valor por defecto de la opción si el valor no es
+#   una cadena #rrggbb.
+# -----------------------------------------------------------------------------
+.mk_sig_color <- function(options) {
+    v <- tryCatch(options$sigColor, error = function(e) NULL)
+    if (!is.character(v) || length(v) != 1 || !grepl("^#[0-9a-fA-F]{6}$", v))
+        return("#d95f02")
+    v
+}
+
+# -----------------------------------------------------------------------------
 # .mk_prepare_items()
 #
 # Input: data - self$data; vars - the item names selected by the user;

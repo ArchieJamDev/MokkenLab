@@ -61,7 +61,9 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             plotLegend = "bottom",
             plotAxisAngle = "a45",
             plotYRange = "full",
-            plotValueLabels = FALSE, ...) {
+            plotValueLabels = FALSE,
+            sigColorOn = FALSE,
+            sigColor = "#d95f02", ...) {
 
             super$initialize(
                 package="MokkenLab",
@@ -395,6 +397,14 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "plotValueLabels",
                 plotValueLabels,
                 default=FALSE)
+            private$..sigColorOn <- jmvcore::OptionBool$new(
+                "sigColorOn",
+                sigColorOn,
+                default=FALSE)
+            private$..sigColor <- jmvcore::OptionColor$new(
+                "sigColor",
+                sigColor,
+                default="#d95f02")
 
             self$.addOption(private$..vars)
             self$.addOption(private$..clusterVar)
@@ -452,6 +462,8 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..plotAxisAngle)
             self$.addOption(private$..plotYRange)
             self$.addOption(private$..plotValueLabels)
+            self$.addOption(private$..sigColorOn)
+            self$.addOption(private$..sigColor)
         }),
     active = list(
         vars = function() private$..vars$value,
@@ -509,7 +521,9 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         plotLegend = function() private$..plotLegend$value,
         plotAxisAngle = function() private$..plotAxisAngle$value,
         plotYRange = function() private$..plotYRange$value,
-        plotValueLabels = function() private$..plotValueLabels$value),
+        plotValueLabels = function() private$..plotValueLabels$value,
+        sigColorOn = function() private$..sigColorOn$value,
+        sigColor = function() private$..sigColor$value),
     private = list(
         ..vars = NA,
         ..clusterVar = NA,
@@ -566,7 +580,9 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..plotLegend = NA,
         ..plotAxisAngle = NA,
         ..plotYRange = NA,
-        ..plotValueLabels = NA)
+        ..plotValueLabels = NA,
+        ..sigColorOn = NA,
+        ..sigColor = NA)
 )
 
 msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -1403,6 +1419,8 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".plotCrit",
                 visible="(critPlot)",
                 clearWith=list(
+                    "sigColorOn",
+                    "sigColor",
                     "vars",
                     "negItems",
                     "naHandling",
@@ -1471,7 +1489,7 @@ msacheckBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "msacheck",
-                version = c(1,0,5),
+                version = c(1,1,0),
                 options = options,
                 results = msacheckResults$new(options=options),
                 data = data,
@@ -1548,6 +1566,8 @@ msacheckBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param plotAxisAngle .
 #' @param plotYRange .
 #' @param plotValueLabels .
+#' @param sigColorOn .
+#' @param sigColor .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$cacheStore} \tab \tab \tab \tab \tab a html \cr
@@ -1642,7 +1662,9 @@ msacheck <- function(
     plotLegend = "bottom",
     plotAxisAngle = "a45",
     plotYRange = "full",
-    plotValueLabels = FALSE) {
+    plotValueLabels = FALSE,
+    sigColorOn = FALSE,
+    sigColor = "#d95f02") {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("msacheck requires jmvcore to be installed (restart may be required)")
@@ -1716,7 +1738,9 @@ msacheck <- function(
         plotLegend = plotLegend,
         plotAxisAngle = plotAxisAngle,
         plotYRange = plotYRange,
-        plotValueLabels = plotValueLabels)
+        plotValueLabels = plotValueLabels,
+        sigColorOn = sigColorOn,
+        sigColor = sigColor)
 
     analysis <- msacheckClass$new(
         options = options,

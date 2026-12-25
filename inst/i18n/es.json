@@ -2176,6 +2176,396 @@
             ],
             "test\u0004Range-preserving": [
                 "Preservadora de rango"
+            ],
+            "# Item scalability with each subscale, scalability between subscales and DETECT are computed by MokkenLab (R/nirt-helpers.R), not by mokken.": [
+                "# La escalabilidad de cada ítem con cada subescala, la escalabilidad entre subescalas y DETECT los calcula MokkenLab (R/nirt-helpers.R), no mokken."
+            ],
+            "%s; approximate simple structure": [
+                "%s; estructura simple aproximada"
+            ],
+            "Add New Subscale": [
+                "Agregar subescala"
+            ],
+            "Adjusted fence": [
+                "Valla ajustada"
+            ],
+            "Agreement with the automated item selection": [
+                "Acuerdo con la selección automática de ítems"
+            ],
+            "Agreement with the automated item selection: adjusted Rand index %s.": [
+                "Acuerdo con la selección automática de ítems: índice de Rand ajustado %s."
+            ],
+            "AISP scale": [
+                "Escala AISP"
+            ],
+            "ASSI": [
+                "ASSI"
+            ],
+            "Automated item selection (c = %s)": [
+                "Selección automática de ítems (c = %s)"
+            ],
+            "Automated item selection of all the items (Mokken's procedure, lower bound c = %s). Adjusted Rand index between both partitions: %s (1 = identical partitions, about 0 = agreement expected by chance; Hubert & Arabie, 1985; see references).": [
+                "Selección automática de todos los ítems (procedimiento de Mokken, cota inferior c = %s). Índice de Rand ajustado entre ambas particiones: %s (1 = particiones idénticas, cerca de 0 = acuerdo esperado por azar; Hubert y Arabie, 1985; ver referencias)."
+            ],
+            "Below c in its subscale": [
+                "Por debajo de c en su subescala"
+            ],
+            "Below c; scales better with %s": [
+                "Por debajo de c; escala mejor con %s"
+            ],
+            "Between subscales, the scalability of the item pairs ranges from %s to %s, while the subscales themselves reach %s to %s. The smaller the gap, the more the subscales behave as a single scale; a large gap supports keeping them apart.": [
+                "Entre subescalas, la escalabilidad de los pares de ítems va de %s a %s, mientras que las subescalas alcanzan de %s a %s. Cuanto menor es la diferencia, más se comportan las subescalas como una sola escala; una diferencia grande respalda mantenerlas separadas."
+            ],
+            "Beyond": [
+                "Más allá"
+            ],
+            "Color of significant results": [
+                "Color de los resultados significativos"
+            ],
+            "Confirmatory DETECT": [
+                "DETECT confirmatorio"
+            ],
+            "Confirmatory DETECT of the theoretical subscales is %s (%s), with ASSI = %s and RATIO = %s.": [
+                "El DETECT confirmatorio de las subescalas teóricas es %s (%s), con ASSI = %s y RATIO = %s."
+            ],
+            "Confirmatory DETECT: %s (%s).": [
+                "DETECT confirmatorio: %s (%s)."
+            ],
+            "Define at least two subscales, each with at least two items. To evaluate a single set of items, use Mokken Scale Analysis.": [
+                "Defina al menos dos subescalas, cada una con al menos dos ítems. Para evaluar un solo conjunto de ítems, use Análisis de escalamiento de Mokken."
+            ],
+            "DETECT": [
+                "DETECT"
+            ],
+            "DETECT (Zhang & Stout, 1999; see references) is 100 times the mean conditional covariance of the item pairs, counted positively within a set and negatively between sets; each conditional covariance averages the estimates given the rest score and given the total score. Reading of the value (Roussos & Ozbek, 2006; Jang & Roussos, 2007; see references): below 20 essentially unidimensional, 20 to 40 weak, 40 to 100 moderate and above 100 strong multidimensionality, captured by this partition. ASSI of at least .25 and RATIO of at least .36 indicate approximate simple structure. Unscalable items of the automated selection count as sets of one item.": [
+                "DETECT (Zhang y Stout, 1999; ver referencias) es 100 veces la covarianza condicional media de los pares de ítems, sumada en positivo dentro de un conjunto y en negativo entre conjuntos; cada covarianza condicional promedia las estimaciones dada la puntuación resto y dada la puntuación total. Lectura del valor (Roussos y Ozbek, 2006; Jang y Roussos, 2007; ver referencias): por debajo de 20, esencialmente unidimensional; de 20 a 40, multidimensionalidad débil; de 40 a 100, moderada; por encima de 100, fuerte, captada por esta partición. Un ASSI de al menos .25 y un RATIO de al menos .36 indican estructura simple aproximada. Los ítems no escalables de la selección automática cuentan como conjuntos de un ítem."
+            ],
+            "DETECT could not be computed: %s.": [
+                "No se pudo calcular DETECT: %s."
+            ],
+            "Distribution of the person-fit statistics": [
+                "Distribución de las estadísticas de ajuste de personas"
+            ],
+            "drag items here": [
+                "arrastre los ítems aquí"
+            ],
+            "Each cell is the scalability of the item with the items of that subscale (itself excluded): the covariances of the item with those items over their maximum given the marginal distributions, the same ratio that defines Hi (Mokken, 1971; see references). With its own subscale it equals the item's Hi in that subscale.": [
+                "Cada celda es la escalabilidad del ítem con los ítems de esa subescala (sin el propio ítem): las covarianzas del ítem con esos ítems sobre su máximo dadas las distribuciones marginales, la misma razón que define Hi (Mokken, 1971; ver referencias). Con su propia subescala equivale al Hi del ítem en esa subescala."
+            ],
+            "Essentially unidimensional": [
+                "Esencialmente unidimensional"
+            ],
+            "Every item scales with its own subscale at least as well as with any other, and none is below %s in its subscale, so the assignment of the items is consistent with the data.": [
+                "Cada ítem escala con su propia subescala al menos tan bien como con cualquier otra, y ninguno queda por debajo de %s en su subescala, así que la asignación de los ítems es coherente con los datos."
+            ],
+            "Every subscale reaches H of at least %s (from %s to %s): taken separately, the items of each subscale order respondents consistently.": [
+                "Todas las subescalas alcanzan un H de al menos %s (de %s a %s): por separado, los ítems de cada subescala ordenan a las personas de forma consistente."
+            ],
+            "Fits its subscale": [
+                "Se ajusta a su subescala"
+            ],
+            "For comparison, the partition of the automated item selection reaches DETECT = %s. A partition with clearly larger DETECT captures the multidimensionality of the items better.": [
+                "Como comparación, la partición de la selección automática alcanza DETECT = %s. Una partición con un DETECT claramente mayor capta mejor la multidimensionalidad de los ítems."
+            ],
+            "Gnormed is the number of Guttman errors over its maximum for the respondent's total score, and U3 compares the respondent's pattern with the Guttman pattern of the same total score using the log-odds of the item steps; both run from 0 (Guttman pattern) to 1 (reversed pattern), so high values signal misfit (Emons, 2008; see references). Ht is the respondent's scalability with the other respondents across the items (Sijtsma, 1986; see references); low values signal misfit. Respondents with the lowest or highest possible total score are left out, because every such pattern is a Guttman pattern.": [
+                "Gnormed es el número de errores de Guttman sobre su máximo para la puntuación total de la persona, y U3 compara el patrón de la persona con el patrón de Guttman de la misma puntuación total usando los log-odds de los pasos de ítem; ambos van de 0 (patrón de Guttman) a 1 (patrón invertido), así que los valores altos señalan desajuste (Emons, 2008; ver referencias). Ht es la escalabilidad de la persona con las demás personas a través de los ítems (Sijtsma, 1986; ver referencias); los valores bajos señalan desajuste. Las personas con la puntuación total mínima o máxima posible quedan fuera, porque todo patrón así es un patrón de Guttman."
+            ],
+            "H, its standard error and interval are computed within each subscale, as in Mokken Scale Analysis of its items alone. Lowest Hi is the weakest item of the subscale. MS is the Molenaar-Sijtsma reliability of its total score.": [
+                "H, su error estándar y su intervalo se calculan dentro de cada subescala, como en el Análisis de escalamiento de Mokken de sus ítems solos. Hi más bajo es el ítem más débil de la subescala. MS es la fiabilidad de Molenaar-Sijtsma de su puntuación total."
+            ],
+            "Hi significantly above %s (p < .05)": [
+                "Hi significativamente mayor que %s (p < .05)"
+            ],
+            "Hi significantly above 0 (p < .05)": [
+                "Hi significativamente mayor que 0 (p < .05)"
+            ],
+            "Hi with each subscale": [
+                "Hi con cada subescala"
+            ],
+            "High values": [
+                "Valores altos"
+            ],
+            "Highlight significant results": [
+                "Resaltar los resultados significativos"
+            ],
+            "Ht": [
+                "Ht"
+            ],
+            "HT": [
+                "HT"
+            ],
+            "Ht (dichotomous items)": [
+                "Ht (ítems dicotómicos)"
+            ],
+            "Ht is defined for dichotomous items only; these items have more than two score categories.": [
+                "Ht solo está definido para ítems dicotómicos; estos ítems tienen más de dos categorías de puntaje."
+            ],
+            "Ht person scalability: low values signal misfit (MokkenLab).": [
+                "Escalabilidad de la persona Ht: los valores bajos señalan desajuste (MokkenLab)."
+            ],
+            "Invariant item ordering could not be checked in this subscale: %s.": [
+                "No se pudo comprobar el orden invariante de los ítems en esta subescala: %s."
+            ],
+            "Invariant item ordering needs at least three items in a subscale.": [
+                "El orden invariante de los ítems necesita al menos tres ítems en una subescala."
+            ],
+            "Invariant item ordering within each subscale": [
+                "Orden invariante de los ítems dentro de cada subescala"
+            ],
+            "Invariant item ordering: method MIIO with backward item selection (mokken defaults); HT is computed for the items kept.": [
+                "Orden invariante de los ítems: método MIIO con selección de ítems hacia atrás (valores por defecto de mokken); HT se calcula para los ítems que quedan."
+            ],
+            "Item scalability with each subscale": [
+                "Escalabilidad de cada ítem con cada subescala"
+            ],
+            "Item scalability with each subscale: %d item(s) below c in their own subscale.": [
+                "Escalabilidad de cada ítem con cada subescala: %d ítem(s) por debajo de c en su propia subescala."
+            ],
+            "Item scalability with each subscale: %d item(s) scale better with another subscale.": [
+                "Escalabilidad de cada ítem con cada subescala: %d ítem(s) escalan mejor con otra subescala."
+            ],
+            "Item-by-subscale heat map": [
+                "Mapa de calor ítem por subescala"
+            ],
+            "Items removed": [
+                "Ítems eliminados"
+            ],
+            "Items that scale better with another subscale than with their own (%d): %s. They may be assigned to the wrong subscale, or tap content shared by two subscales; revise their content before moving them, and confirm any change in new data.": [
+                "Ítems que escalan mejor con otra subescala que con la suya (%d): %s. Puede que estén asignados a la subescala equivocada, o que recojan contenido compartido por dos subescalas; revise su contenido antes de moverlos y confirme cualquier cambio con datos nuevos."
+            ],
+            "Items with Hi below %s in their own subscale (%d): %s. In their subscale they order respondents less consistently than the criterion requires.": [
+                "Ítems con Hi por debajo de %s en su propia subescala (%d): %s. En su subescala ordenan a las personas de forma menos consistente de lo que exige el criterio."
+            ],
+            "Low values": [
+                "Valores bajos"
+            ],
+            "Misfit": [
+                "Desajuste"
+            ],
+            "Moderate multidimensionality": [
+                "Multidimensionalidad moderada"
+            ],
+            "Mokken scale analysis of subscales defined by the user: scalability of each subscale, of every item with its own subscale and with the others, and between subscales, monotonicity and invariant item ordering within each subscale, confirmatory DETECT and the agreement with the automated item selection, with plain-language interpretation.": [
+                "Análisis de escalamiento de Mokken de subescalas definidas por el usuario: escalabilidad de cada subescala, de cada ítem con su propia subescala y con las demás, y entre subescalas, monotonicidad y orden invariante de los ítems dentro de cada subescala, DETECT confirmatorio y acuerdo con la selección automática de ítems, con interpretación en lenguaje claro."
+            ],
+            "MokkenLab brings the capabilities of the mokken package to jamovi, with evidence-based guidance and interpretation for every result. It estimates scalability coefficients with confidence intervals, selects Mokken scales automatically, checks monotonicity, invariant item ordering and local independence, and reports reliability, Guttman-error outliers, norm statistics and two-level analysis for raters. Full manual and worked examples: https://imetric.es/index.php/en/mokkenlab": [
+                "MokkenLab lleva a jamovi las capacidades del paquete mokken, con orientación basada en la evidencia e interpretación de cada resultado. Estima coeficientes de escalabilidad con intervalos de confianza, selecciona escalas de Mokken automáticamente, comprueba la monotonicidad, el orden invariante de los ítems y la independencia local, e informa la fiabilidad, los atípicos por errores de Guttman, los estadísticos normativos y el análisis de dos niveles para evaluadores. Manual completo y ejemplos resueltos: https://imetric.es/index.php/en/mokkenlab"
+            ],
+            "Monotonicity could not be checked in this subscale: %s.": [
+                "No se pudo comprobar la monotonicidad en esta subescala: %s."
+            ],
+            "Monotonicity within each subscale": [
+                "Monotonicidad dentro de cada subescala"
+            ],
+            "Monotonicity: %d significant violation(s) in %s. The total score of those subscales may not order respondents on the attribute; inspect them in Model Assumptions with the items of each subscale.": [
+                "Monotonicidad: %d violación(es) significativa(s) en %s. La puntuación total de esas subescalas podría no ordenar a las personas en el atributo; revíselas en Supuestos del modelo con los ítems de cada subescala."
+            ],
+            "Monotonicity: %d significant violation(s) within the subscales.": [
+                "Monotonicidad: %d violación(es) significativa(s) dentro de las subescalas."
+            ],
+            "Monotonicity: no significant violations within any subscale.": [
+                "Monotonicidad: no hay violaciones significativas dentro de ninguna subescala."
+            ],
+            "Monotonicity: violations of a nondecreasing item response function in the subscale (mokken defaults), and how many are significant.": [
+                "Monotonicidad: violaciones de una función de respuesta no decreciente en la subescala (valores por defecto de mokken), y cuántas son significativas."
+            ],
+            "MS": [
+                "MS"
+            ],
+            "Next step: run Mokken Scale Analysis and Model Assumptions on the items of each subscale you keep, and report the subscales with their own H and reliability. A good result here does not make a confirmatory factor analysis unnecessary when the use of the scores requires one.": [
+                "Siguiente paso: ejecute el Análisis de escalamiento de Mokken y Supuestos del modelo con los ítems de cada subescala que conserve, e informe las subescalas con su propio H y su fiabilidad. Un buen resultado aquí no vuelve innecesario un análisis factorial confirmatorio cuando el uso de las puntuaciones lo requiere."
+            ],
+            "Normed Guttman errors (Gnormed)": [
+                "Errores de Guttman normados (Gnormed)"
+            ],
+            "Normed Guttman errors: 0 = Guttman pattern, 1 = reversed pattern (MokkenLab).": [
+                "Errores de Guttman normados: 0 = patrón de Guttman, 1 = patrón invertido (MokkenLab)."
+            ],
+            "Not significant": [
+                "No significativo"
+            ],
+            "Off the diagonal: the scalability of the item pairs formed by one item of each subscale. On the diagonal: H of each subscale. Values near those of the diagonal mean the subscales are hardly distinguishable as Mokken scales; values close to 0 mean they share little. Scalability alone does not establish separate dimensions (Smits et al., 2012; see references).": [
+                "Fuera de la diagonal: la escalabilidad de los pares de ítems formados por un ítem de cada subescala. En la diagonal: el H de cada subescala. Valores cercanos a los de la diagonal significan que las subescalas apenas se distinguen como escalas de Mokken; valores cercanos a 0 significan que comparten poco. La escalabilidad por sí sola no establece dimensiones separadas (Smits et al., 2012; ver referencias)."
+            ],
+            "Outliers and Person Fit": [
+                "Atípicos y ajuste de personas"
+            ],
+            "Outlined: items with at least one significant violation.": [
+                "Recuadrados: ítems con al menos una violación significativa."
+            ],
+            "Partition": [
+                "Partición"
+            ],
+            "Percentile rank of the total score in this sample (mokken check.norms).": [
+                "Rango percentil de la puntuación total en esta muestra (check.norms de mokken)."
+            ],
+            "Person fit": [
+                "Ajuste de personas"
+            ],
+            "Person fit: %d of %d respondents pass the skew-adjusted fence of at least one person-fit statistic (Gnormed, U3 or Ht). Their response patterns are unusually inconsistent with the order of the item steps: careless or random responding, misunderstanding of items, or a response process different from the rest of the sample. Inspect these patterns, and compare the results with and without them before removing anyone (Meijer & Sijtsma, 2001; see references).": [
+                "Ajuste de personas: %d de %d personas pasan la valla ajustada por asimetría de al menos una estadística de ajuste (Gnormed, U3 o Ht). Sus patrones de respuesta son inusualmente inconsistentes con el orden de los pasos de ítem: respuestas descuidadas o al azar, ítems mal entendidos o un proceso de respuesta distinto del resto de la muestra. Revise estos patrones y compare los resultados con y sin ellos antes de eliminar a nadie (Meijer y Sijtsma, 2001; ver referencias)."
+            ],
+            "Person fit: %d respondent(s) with patterns beyond the skew-adjusted fence.": [
+                "Ajuste de personas: %d persona(s) con patrones más allá de la valla ajustada por asimetría."
+            ],
+            "Person fit: no respondent passes the skew-adjusted fence of the person-fit statistics, so no response pattern stands apart from the rest of the sample.": [
+                "Ajuste de personas: ninguna persona pasa la valla ajustada por asimetría de las estadísticas de ajuste, así que ningún patrón de respuesta se aparta del resto de la muestra."
+            ],
+            "RATIO": [
+                "RATIO"
+            ],
+            "Reliability of each subscale (MS)": [
+                "Fiabilidad de cada subescala (MS)"
+            ],
+            "Save": [
+                "Guardar"
+            ],
+            "Save Gnormed": [
+                "Guardar Gnormed"
+            ],
+            "Save Ht": [
+                "Guardar Ht"
+            ],
+            "Save percentile rank": [
+                "Guardar rango percentil"
+            ],
+            "Save standard score (z)": [
+                "Guardar puntuación estándar (z)"
+            ],
+            "Save stanine": [
+                "Guardar estanino"
+            ],
+            "Save subscale scores": [
+                "Guardar puntuaciones de las subescalas"
+            ],
+            "Save total score": [
+                "Guardar puntuación total"
+            ],
+            "Save U3": [
+                "Guardar U3"
+            ],
+            "Scalability between subscales": [
+                "Escalabilidad entre subescalas"
+            ],
+            "Scalability of each subscale": [
+                "Escalabilidad de cada subescala"
+            ],
+            "Scalability of each subscale: %d subscale(s) below c (%s).": [
+                "Escalabilidad de cada subescala: %d subescala(s) por debajo de c (%s)."
+            ],
+            "Scalability of each subscale: H from %s to %s.": [
+                "Escalabilidad de cada subescala: H de %s a %s."
+            ],
+            "Scales better with %s": [
+                "Escala mejor con %s"
+            ],
+            "Select at least one person-fit statistic.": [
+                "Seleccione al menos una estadística de ajuste de personas."
+            ],
+            "Sets": [
+                "Conjuntos"
+            ],
+            "Significant": [
+                "Significativas"
+            ],
+            "Standard score (z)": [
+                "Puntuación estándar (z)"
+            ],
+            "Standard score of the total score in this sample (mokken check.norms).": [
+                "Puntuación estándar de la puntuación total en esta muestra (check.norms de mokken)."
+            ],
+            "Stanine": [
+                "Estanino"
+            ],
+            "Stanine of the total score, from the stanine boundaries of this sample (mokken check.norms).": [
+                "Estanino de la puntuación total, a partir de los límites de estaninos de esta muestra (check.norms de mokken)."
+            ],
+            "Strong multidimensionality": [
+                "Multidimensionalidad fuerte"
+            ],
+            "Structure Checks": [
+                "Comprobaciones de la estructura"
+            ],
+            "Subscale": [
+                "Subescala"
+            ],
+            "Subscale {0}": [
+                "Subescala {0}"
+            ],
+            "Subscale 1": [
+                "Subescala 1"
+            ],
+            "Subscale scores": [
+                "Puntuaciones de las subescalas"
+            ],
+            "Subscales": [
+                "Subescalas"
+            ],
+            "Subscales with H below %s (%d): %s. Their items do not order respondents consistently enough to be summed into one subscale score. Check whether some items need reversing, belong to another subscale (see the table of item scalability with each subscale) or measure something else.": [
+                "Subescalas con H por debajo de %s (%d): %s. Sus ítems no ordenan a las personas de forma suficientemente consistente para sumarse en una puntuación de subescala. Compruebe si algunos ítems deben invertirse, pertenecen a otra subescala (vea la tabla de escalabilidad de cada ítem con cada subescala) o miden otra cosa."
+            ],
+            "The automated item selection could not be run: %s.": [
+                "No se pudo ejecutar la selección automática de ítems: %s."
+            ],
+            "The automated item selection groups the items with an adjusted Rand index of %s with respect to your subscales. Agreement close to 1 means the data, explored without your structure, arrive at it; low agreement means the empirical grouping differs and deserves a look at the items that change place.": [
+                "La selección automática agrupa los ítems con un índice de Rand ajustado de %s respecto de sus subescalas. Un acuerdo cercano a 1 significa que los datos, explorados sin su estructura, llegan a ella; un acuerdo bajo significa que la agrupación empírica difiere y merece una mirada a los ítems que cambian de lugar."
+            ],
+            "The coefficients of this subscale could not be computed: %s.": [
+                "No se pudieron calcular los coeficientes de esta subescala: %s."
+            ],
+            "The fences are descriptive, not tests: Tukey's fence (quartile plus or minus 1.5 IQR) and the fence of the adjusted boxplot for skewed distributions (Hubert & Vandervieren, 2008; see references), above for Gnormed and U3, below for Ht. They flag the patterns that stand apart in this sample; a flagged pattern deserves inspection, not automatic removal.": [
+                "Las vallas son descriptivas, no pruebas: la valla de Tukey (cuartil más o menos 1.5 IQR) y la del diagrama de caja ajustado para distribuciones asimétricas (Hubert y Vandervieren, 2008; ver referencias), por arriba para Gnormed y U3, por abajo para Ht. Señalan los patrones que se apartan en esta muestra; un patrón señalado merece revisión, no eliminación automática."
+            ],
+            "The following items are assigned to more than one subscale: %s. In a partition each item belongs to exactly one subscale; keep each item in one box.": [
+                "Los siguientes ítems están asignados a más de una subescala: %s. En una partición cada ítem pertenece exactamente a una subescala; deje cada ítem en una sola caja."
+            ],
+            "The following subscales have fewer than two items: %s. A scalability coefficient needs at least one pair of items, so add items to them or remove them.": [
+                "Las siguientes subescalas tienen menos de dos ítems: %s. Un coeficiente de escalabilidad necesita al menos un par de ítems, así que agrégueles ítems o elimínelas."
+            ],
+            "The partition does not match the conditional covariances": [
+                "La partición no concuerda con las covarianzas condicionales"
+            ],
+            "The person-fit statistics could not be computed: %s.": [
+                "No se pudieron calcular las estadísticas de ajuste de personas: %s."
+            ],
+            "The reliability of this subscale could not be computed: %s.": [
+                "No se pudo calcular la fiabilidad de esta subescala: %s."
+            ],
+            "Theoretical subscale": [
+                "Subescala teórica"
+            ],
+            "Theoretical subscales": [
+                "Subescalas teóricas"
+            ],
+            "Theoretical Subscales": [
+                "Subescalas teóricas"
+            ],
+            "Theoretical Subscales evaluates a structure you define: assign the items of each subscale, as stated by the theory or the test manual, to its own box. The analysis reports the scalability of each subscale, how every item scales with its own subscale and with the others, how strongly the subscales hang together, monotonicity and invariant item ordering within each subscale, confirmatory DETECT, and how the automated item selection would group the same items. It is not a confirmatory factor analysis: it gives no fit indices and allows no cross-loadings.": [
+                "Subescalas teóricas evalúa una estructura que usted define: asigne los ítems de cada subescala, según la teoría o el manual de la prueba, a su propia caja. El análisis informa la escalabilidad de cada subescala, cómo escala cada ítem con su propia subescala y con las demás, cuánto se parecen las subescalas entre sí, la monotonicidad y el orden invariante de los ítems dentro de cada subescala, el DETECT confirmatorio y cómo agruparía la selección automática los mismos ítems. No es un análisis factorial confirmatorio: no da índices de ajuste ni admite cargas cruzadas."
+            ],
+            "Total score of each subscale (sum of its item scores, negatively worded items reversed).": [
+                "Puntuación total de cada subescala (suma de los puntajes de sus ítems, con los ítems redactados en negativo invertidos)."
+            ],
+            "Total score: sum of the item scores, negatively worded items reversed (MokkenLab).": [
+                "Puntuación total: suma de los puntajes de los ítems, con los ítems redactados en negativo invertidos (MokkenLab)."
+            ],
+            "Tukey fence": [
+                "Valla de Tukey"
+            ],
+            "Two or more subscales have the same name (%s). Give each subscale its own name so the tables can tell them apart.": [
+                "Dos o más subescalas tienen el mismo nombre (%s). Dé a cada subescala su propio nombre para que las tablas puedan distinguirlas."
+            ],
+            "U3": [
+                "U3"
+            ],
+            "U3 person-fit statistic for item steps: high values signal misfit (MokkenLab).": [
+                "Estadística de ajuste de personas U3 para pasos de ítem: los valores altos señalan desajuste (MokkenLab)."
+            ],
+            "Violations": [
+                "Violaciones"
+            ],
+            "Weak multidimensionality": [
+                "Multidimensionalidad débil"
             ]
         }
     }

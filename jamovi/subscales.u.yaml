@@ -1,0 +1,149 @@
+title: Theoretical Subscales
+name: subscales
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Subscales
+        children:
+          - type: ListBox
+            name: subscales
+            height: large
+            addButton: Add New Subscale
+            events:
+              listItemAdded: './subscales.events::onSubscalesChanged'
+              listItemRemoved: './subscales.events::onSubscalesChanged'
+            templateName: linreg-block-template
+            template:
+              type: LayoutBox
+              margin: normal
+              children:
+                - type: TextBox
+                  valueKey:
+                    - label
+                  borderless: true
+                  name: blockName
+                  stretchFactor: 1
+                  margin: normal
+                  events:
+                    change: './subscales.events::onSubscalesChanged'
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - vars
+                  name: blockList
+                  isTarget: true
+                  height: auto
+                  ghostText: drag items here
+      - type: TargetLayoutBox
+        label: Negatively Worded Items (Reversed)
+        children:
+          - type: VariablesListBox
+            name: negItems
+            isTarget: true
+            height: small
+  - type: CollapseBox
+    label: Report Content
+    collapsed: true
+    children:
+      - type: CheckBox
+        name: showKeySummary
+      - type: CheckBox
+        name: showChoicesGuide
+      - type: CheckBox
+        name: showRepro
+  - type: CollapseBox
+    label: Data
+    collapsed: true
+    children:
+      - type: ComboBox
+        name: naHandling
+      - type: TextBox
+        name: twowaySets
+        format: number
+        enable: (naHandling:twoway)
+      - type: TextBox
+        name: twowaySeed
+        format: number
+        enable: (naHandling:twoway)
+      - type: ComboBox
+        name: scoreRange
+      - type: TextBox
+        name: scoreMin
+        format: number
+        enable: (scoreRange:manual)
+      - type: TextBox
+        name: scoreMax
+        format: number
+        enable: (scoreRange:manual)
+  - type: CollapseBox
+    label: Scalability Coefficients
+    collapsed: true
+    children:
+      - type: TextBox
+        name: lowerbound
+        format: number
+      - type: CheckBox
+        name: se
+      - type: CheckBox
+        name: ci
+        children:
+          - type: TextBox
+            name: ciWidth
+            format: number
+            suffix: '%'
+            enable: (ci)
+          - type: ComboBox
+            name: typeCI
+            enable: (ci)
+      - type: CheckBox
+        name: showCrossHi
+      - type: CheckBox
+        name: showBetween
+      - type: CheckBox
+        name: showReliability
+  - type: CollapseBox
+    label: Structure Checks
+    collapsed: true
+    children:
+      - type: CheckBox
+        name: showMono
+      - type: CheckBox
+        name: showIIO
+      - type: CheckBox
+        name: showDetect
+      - type: CheckBox
+        name: showAisp
+  - type: CollapseBox
+    label: Save
+    collapsed: true
+    children:
+      - type: Output
+        name: scoresOV
+  - type: CollapseBox
+    label: Plots
+    collapsed: true
+    children:
+      - type: CheckBox
+        name: crossHiPlot
+  - type: CollapseBox
+    label: Plot Settings
+    collapsed: true
+    children:
+      - type: TextBox
+        name: plotWidth
+        format: number
+      - type: TextBox
+        name: plotHeight
+        format: number
+      - type: ComboBox
+        name: plotLegend
+      - type: ComboBox
+        name: plotAxisAngle
+      - type: CheckBox
+        name: plotValueLabels

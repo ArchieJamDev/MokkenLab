@@ -27,8 +27,15 @@ title: Mokken Scale Analysis
 menuGroup: Mokken Lab
 menuSubgroup: Scaling
 menuTitle: Mokken Scale Analysis
-version: '1.0.5'
+version: '1.1.0'
 jas: '1.2'
+
+# Person-level statistics and the columns written to the dataset would be
+# computed on duplicated rows if jamovi expanded frequency weights, and mokken
+# has no weights: the analysis runs unweighted and jamovi says so.
+# ES: mokken no admite pesos y las estadisticas por persona se calcularian
+# sobre filas duplicadas: el analisis corre sin ponderar y jamovi lo avisa.
+weightsSupport: none
 
 description:
     main: >
@@ -329,6 +336,47 @@ options:
     title: Save O+
     type: Output
 
+  # Nonparametric person fit: normed Guttman errors, U3 and Ht
+  # (R/nirt-helpers.R), with descriptive fences and dataset columns.
+  # ES: Ajuste de personas no paramétrico: errores de Guttman normados, U3 y
+  # Ht, con vallas descriptivas y columnas del conjunto de datos.
+  - name: showFit
+    title: Person fit
+    type: Bool
+    default: false
+
+  - name: fitGnormed
+    title: Normed Guttman errors (Gnormed)
+    type: Bool
+    default: true
+
+  - name: fitU3
+    title: U3
+    type: Bool
+    default: true
+
+  - name: fitHt
+    title: Ht (dichotomous items)
+    type: Bool
+    default: true
+
+  - name: fitPlot
+    title: Distribution plot
+    type: Bool
+    default: false
+
+  - name: gnormedOV
+    title: Save Gnormed
+    type: Output
+
+  - name: u3OV
+    title: Save U3
+    type: Output
+
+  - name: htOV
+    title: Save Ht
+    type: Output
+
   # ---------------------------------------------------------------------------
   # Relative bounds for dichotomous items: check.bounds(quant =, lower =,
   # upper =) (Ellis, 2014).
@@ -381,6 +429,26 @@ options:
     title: Percentile ranks
     type: Bool
     default: true
+
+  # Each respondent's total score and its norm scores, written to the
+  # dataset (check.norms() of this sample).
+  # ES: La puntuación total de cada persona y sus puntuaciones normativas,
+  # guardadas en el conjunto de datos.
+  - name: totalOV
+    title: Save total score
+    type: Output
+
+  - name: zOV
+    title: Save standard score (z)
+    type: Output
+
+  - name: sta9OV
+    title: Save stanine
+    type: Output
+
+  - name: percOV
+    title: Save percentile rank
+    type: Output
 
   # ---------------------------------------------------------------------------
   # Plots.
@@ -489,5 +557,19 @@ options:
     title: Value labels
     type: Bool
     default: false
+
+  # Color of what is statistically significant in the plots (jamovi 28.14
+  # Color option, as PLSsemLab). Off: every element keeps the theme color.
+  # ES: Color de lo estadísticamente significativo en los gráficos (opción
+  # Color de jamovi 28.14, como PLSsemLab). Apagado: el color del tema.
+  - name: sigColorOn
+    title: Highlight significant results
+    type: Bool
+    default: false
+
+  - name: sigColor
+    title: Color of significant results
+    type: Color
+    default: '#d95f02'
 
 ...

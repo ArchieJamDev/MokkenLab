@@ -27,8 +27,14 @@ title: Model Assumptions
 menuGroup: Mokken Lab
 menuSubgroup: Model fit
 menuTitle: Model Assumptions
-version: '1.0.5'
+version: '1.1.0'
 jas: '1.2'
+
+# mokken counts respondents and has no weights; jamovi replicates each row by
+# its frequency weight (rounded), which is what a frequency weight means here.
+# ES: mokken cuenta personas y no admite pesos; jamovi replica cada fila segun
+# su peso de frecuencia (redondeado), que es lo que significa aqui.
+weightsSupport: auto
 
 description:
     main: >
@@ -536,5 +542,19 @@ options:
     title: Value labels
     type: Bool
     default: false
+
+  # Color of what is statistically significant in the plots (jamovi 28.14
+  # Color option, as PLSsemLab). Off: every element keeps the theme color.
+  # ES: Color de lo estadísticamente significativo en los gráficos (opción
+  # Color de jamovi 28.14, como PLSsemLab). Apagado: el color del tema.
+  - name: sigColorOn
+    title: Highlight significant results
+    type: Bool
+    default: false
+
+  - name: sigColor
+    title: Color of significant results
+    type: Color
+    default: '#d95f02'
 
 ...

@@ -1,0 +1,287 @@
+# -----------------------------------------------------------------------------
+# MokkenLab
+# A jamovi module for Mokken scale analysis and evidence-based methodological
+# decision support on nonparametric item response theory.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of MokkenLab.
+#
+# MokkenLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# MokkenLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with MokkenLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# Theoretical Subscales: Mokken scale analysis of a partition of the items
+# into subscales defined by the user (the theory or the test manual), with
+# the scalability of each subscale, the scalability of every item with its
+# own subscale and with the others, the scalability between subscales,
+# monotonicity and invariant item ordering within each subscale,
+# confirmatory DETECT and the agreement with the automated item selection.
+# ES: Subescalas teóricas: análisis de Mokken de una partición de los ítems
+# en subescalas definidas por el usuario (la teoría o el manual de la
+# prueba), con la escalabilidad de cada subescala, la de cada ítem con su
+# subescala y con las demás, la escalabilidad entre subescalas,
+# monotonicidad y orden invariante dentro de cada subescala, DETECT
+# confirmatorio y el acuerdo con la selección automática.
+# -----------------------------------------------------------------------------
+
+name: subscales
+title: Theoretical Subscales
+menuGroup: Mokken Lab
+menuSubgroup: Scaling
+menuTitle: Theoretical Subscales
+version: '1.1.0'
+jas: '1.2'
+
+# Mokken coefficients and checks count respondents; mokken has no weights.
+# Frequency weights would duplicate rows and the subscale scores written to
+# the dataset would no longer match its rows, so the analysis runs
+# unweighted and jamovi says so.
+# ES: mokken no admite pesos; las puntuaciones guardadas no coincidirían con
+# las filas, así que el análisis corre sin ponderar y jamovi lo avisa.
+weightsSupport: none
+
+description:
+    main: >
+      Mokken scale analysis of subscales defined by the user: scalability of
+      each subscale, of every item with its own subscale and with the others,
+      and between subscales, monotonicity and invariant item ordering within
+      each subscale, confirmatory DETECT and the agreement with the automated
+      item selection, with plain-language interpretation.
+
+options:
+  - name: data
+    type: Data
+
+  # One entry per subscale: its name and its items (jamovi's CFA layout).
+  # ES: Una entrada por subescala: su nombre y sus ítems.
+  - name: subscales
+    title: Subscales
+    type: Array
+    default:
+      - label: Subscale 1
+        vars: []
+    template:
+      type: Group
+      elements:
+        - name: label
+          type: String
+        - name: vars
+          type: Variables
+          suggested:
+            - ordinal
+            - continuous
+          permitted:
+            - numeric
+
+  - name: negItems
+    title: Negatively worded items
+    type: Variables
+    suggested:
+      - ordinal
+      - continuous
+    permitted:
+      - numeric
+    default: []
+
+  - name: showKeySummary
+    title: Key findings
+    type: Bool
+    default: true
+
+  - name: showChoicesGuide
+    title: About your choices
+    type: Bool
+    default: false
+
+  - name: showRepro
+    title: Reproducibility record
+    type: Bool
+    default: true
+
+  - name: naHandling
+    title: Missing values
+    type: List
+    options:
+      - title: Listwise deletion
+        name: listwise
+      - title: Two-way imputation
+        name: twoway
+    default: listwise
+
+  - name: twowaySets
+    title: Completed data sets
+    type: Integer
+    min: 1
+    max: 50
+    default: 1
+
+  - name: twowaySeed
+    title: Imputation seed
+    type: Integer
+    min: 1
+    max: 999999999
+    default: 2026
+
+  - name: scoreRange
+    title: Score range
+    type: List
+    options:
+      - title: Observed in the data
+        name: observed
+      - title: Declared
+        name: manual
+    default: observed
+
+  - name: scoreMin
+    title: Lowest possible score
+    type: Integer
+    default: 0
+
+  - name: scoreMax
+    title: Highest possible score
+    type: Integer
+    default: 4
+
+  # Lower bound c of the verdicts (Hi of an item with its subscale, H of a
+  # subscale) and of the automated item selection used for comparison.
+  # ES: Cota inferior c de los veredictos y de la selección automática que se
+  # usa para comparar.
+  - name: lowerbound
+    title: Lower bound c
+    type: Number
+    min: 0
+    max: 0.95
+    default: 0.3
+
+  - name: se
+    title: Standard errors
+    type: Bool
+    default: true
+
+  - name: ci
+    title: Confidence intervals
+    type: Bool
+    default: true
+
+  - name: ciWidth
+    title: Confidence level
+    type: Number
+    min: 50
+    max: 99.9
+    default: 95
+
+  - name: typeCI
+    title: Interval type
+    type: List
+    options:
+      - title: Wald-based
+        name: WB
+      - title: Range-preserving
+        name: RP
+    default: WB
+
+  - name: showCrossHi
+    title: Item scalability with each subscale
+    type: Bool
+    default: true
+
+  - name: showBetween
+    title: Scalability between subscales
+    type: Bool
+    default: true
+
+  - name: showReliability
+    title: Reliability of each subscale (MS)
+    type: Bool
+    default: true
+
+  - name: showMono
+    title: Monotonicity within each subscale
+    type: Bool
+    default: true
+
+  - name: showIIO
+    title: Invariant item ordering within each subscale
+    type: Bool
+    default: false
+
+  - name: showDetect
+    title: Confirmatory DETECT
+    type: Bool
+    default: true
+
+  - name: showAisp
+    title: Agreement with the automated item selection
+    type: Bool
+    default: true
+
+  # Total score of each subscale written to the dataset.
+  # ES: Puntuación total de cada subescala guardada en el conjunto de datos.
+  - name: scoresOV
+    title: Save subscale scores
+    type: Output
+
+  - name: crossHiPlot
+    title: Item-by-subscale heat map
+    type: Bool
+    default: true
+
+  - name: plotWidth
+    title: Width (0 = automatic)
+    type: Integer
+    min: 0
+    max: 3000
+    default: 0
+
+  - name: plotHeight
+    title: Height (0 = automatic)
+    type: Integer
+    min: 0
+    max: 3000
+    default: 0
+
+  - name: plotLegend
+    title: Legend
+    type: List
+    options:
+      - title: Bottom
+        name: bottom
+      - title: Right
+        name: right
+      - title: Top
+        name: top
+      - title: Hidden
+        name: none
+    default: bottom
+
+  - name: plotAxisAngle
+    title: X-axis label angle
+    type: List
+    options:
+      - title: Horizontal
+        name: a0
+      - title: 45 degrees
+        name: a45
+      - title: Vertical
+        name: a90
+    default: a45
+
+  - name: plotValueLabels
+    title: Value labels
+    type: Bool
+    default: true
+
+...

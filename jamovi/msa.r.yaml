@@ -545,6 +545,194 @@ items:
       - scoreMin
       - scoreMax
 
+  - name: personFit
+    title: Person fit
+    type: Table
+    rows: 0
+    visible: (showFit)
+    refs:
+      - meijer_sijtsma_2001
+      - emons_2008
+      - vanderflier_1982
+      - sijtsma_1986
+      - hubert_2008
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - showFit
+      - fitGnormed
+      - fitU3
+      - fitHt
+    columns:
+      - name: stat
+        title: "Statistic"
+        type: text
+      - name: n
+        title: "N"
+        type: integer
+      - name: mean
+        title: "Mean"
+        type: number
+      - name: median
+        title: "Median"
+        type: number
+      - name: side
+        title: "Misfit"
+        type: text
+      - name: f1
+        title: "Tukey fence"
+        type: number
+      - name: n1
+        title: "Beyond"
+        type: integer
+      - name: f2
+        title: "Adjusted fence"
+        type: number
+      - name: n2
+        title: "Beyond"
+        type: integer
+
+  - name: fitPlot
+    title: Distribution of the person-fit statistics
+    type: Image
+    width: 550
+    height: 380
+    renderFun: .plotFit
+    visible: (showFit && fitPlot)
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - showFit
+      - fitGnormed
+      - fitU3
+      - fitHt
+      - plotValueLabels
+      - plotYRange
+      - plotAxisAngle
+      - plotLegend
+      - plotNcol
+      - plotLineWidth
+      - plotPointSize
+      - plotHeight
+      - plotWidth
+
+  - name: gnormedOV
+    title: Normed Guttman errors (Gnormed)
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: u3OV
+    title: U3
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: htOV
+    title: Ht
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: totalOV
+    title: Total score
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: zOV
+    title: Standard score (z)
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: sta9OV
+    title: Stanine
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: percOV
+    title: Percentile rank
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - vars
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
   - name: boundsGuide
     title: How to read correlation bounds
     type: Html
@@ -759,6 +947,10 @@ items:
     renderFun: .plotHi
     visible: (hiPlot)
     clearWith:
+      - sigColorOn
+      - sigColor
+      - showZ
+      - typeZ
       - plotValueLabels
       - plotYRange
       - plotAxisAngle

@@ -4063,3 +4063,667 @@ msgid ""
 "With Items to plot empty, the plot shows the pairs among the first six "
 "items; move items there to choose others."
 msgstr ""
+
+#: R/texts.R
+msgid ""
+"# Item scalability with each subscale, scalability between subscales and "
+"DETECT are computed by MokkenLab (R/nirt-helpers.R), not by mokken."
+msgstr ""
+
+#: R/texts.R
+msgid "%s; approximate simple structure"
+msgstr ""
+
+#: subscales/ui[0][0]/subscales.addButton
+msgid "Add New Subscale"
+msgstr ""
+
+#: R/msa.b.R msa/results/personFit.columns.title
+msgid "Adjusted fence"
+msgstr ""
+
+#: subscales/options/showAisp.title subscales/results/aisp.title
+msgid "Agreement with the automated item selection"
+msgstr ""
+
+#: R/texts.R
+msgid "Agreement with the automated item selection: adjusted Rand index %s."
+msgstr ""
+
+#: subscales/results/aisp.columns.title
+msgid "AISP scale"
+msgstr ""
+
+#: subscales/results/detect.columns.title
+msgid "ASSI"
+msgstr ""
+
+#: R/subscales.b.R R/texts.R
+msgid "Automated item selection (c = %s)"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Automated item selection of all the items (Mokken's procedure, lower bound c"
+" = %s). Adjusted Rand index between both partitions: %s (1 = identical "
+"partitions, about 0 = agreement expected by chance; Hubert & Arabie, 1985; "
+"see references)."
+msgstr ""
+
+#: R/texts.R
+msgid "Below c in its subscale"
+msgstr ""
+
+#: R/texts.R
+msgid "Below c; scales better with %s"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Between subscales, the scalability of the item pairs ranges from %s to %s, "
+"while the subscales themselves reach %s to %s. The smaller the gap, the more"
+" the subscales behave as a single scale; a large gap supports keeping them "
+"apart."
+msgstr ""
+
+#: msa/results/personFit.columns.title
+msgid "Beyond"
+msgstr ""
+
+#: msa/options/sigColor.title msacheck/options/sigColor.title
+msgid "Color of significant results"
+msgstr ""
+
+#: subscales/options/showDetect.title subscales/results/detect.title
+msgid "Confirmatory DETECT"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Confirmatory DETECT of the theoretical subscales is %s (%s), with ASSI = %s "
+"and RATIO = %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Confirmatory DETECT: %s (%s)."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Define at least two subscales, each with at least two items. To evaluate a "
+"single set of items, use Mokken Scale Analysis."
+msgstr ""
+
+#: subscales/results/detect.columns.title
+msgid "DETECT"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"DETECT (Zhang & Stout, 1999; see references) is 100 times the mean "
+"conditional covariance of the item pairs, counted positively within a set "
+"and negatively between sets; each conditional covariance averages the "
+"estimates given the rest score and given the total score. Reading of the "
+"value (Roussos & Ozbek, 2006; Jang & Roussos, 2007; see references): below "
+"20 essentially unidimensional, 20 to 40 weak, 40 to 100 moderate and above "
+"100 strong multidimensionality, captured by this partition. ASSI of at least"
+" .25 and RATIO of at least .36 indicate approximate simple structure. "
+"Unscalable items of the automated selection count as sets of one item."
+msgstr ""
+
+#: R/texts.R
+msgid "DETECT could not be computed: %s."
+msgstr ""
+
+#: msa/results/fitPlot.title
+msgid "Distribution of the person-fit statistics"
+msgstr ""
+
+#: subscales/ui[0][0]/subscales.template/blockList.ghostText
+msgid "drag items here"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Each cell is the scalability of the item with the items of that subscale "
+"(itself excluded): the covariances of the item with those items over their "
+"maximum given the marginal distributions, the same ratio that defines Hi "
+"(Mokken, 1971; see references). With its own subscale it equals the item's "
+"Hi in that subscale."
+msgstr ""
+
+#: R/texts.R
+msgid "Essentially unidimensional"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Every item scales with its own subscale at least as well as with any other, "
+"and none is below %s in its subscale, so the assignment of the items is "
+"consistent with the data."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Every subscale reaches H of at least %s (from %s to %s): taken separately, "
+"the items of each subscale order respondents consistently."
+msgstr ""
+
+#: R/texts.R
+msgid "Fits its subscale"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"For comparison, the partition of the automated item selection reaches DETECT"
+" = %s. A partition with clearly larger DETECT captures the "
+"multidimensionality of the items better."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Gnormed is the number of Guttman errors over its maximum for the "
+"respondent's total score, and U3 compares the respondent's pattern with the "
+"Guttman pattern of the same total score using the log-odds of the item "
+"steps; both run from 0 (Guttman pattern) to 1 (reversed pattern), so high "
+"values signal misfit (Emons, 2008; see references). Ht is the respondent's "
+"scalability with the other respondents across the items (Sijtsma, 1986; see "
+"references); low values signal misfit. Respondents with the lowest or "
+"highest possible total score are left out, because every such pattern is a "
+"Guttman pattern."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"H, its standard error and interval are computed within each subscale, as in "
+"Mokken Scale Analysis of its items alone. Lowest Hi is the weakest item of "
+"the subscale. MS is the Molenaar-Sijtsma reliability of its total score."
+msgstr ""
+
+#: R/msa.b.R
+msgid "Hi significantly above %s (p < .05)"
+msgstr ""
+
+#: R/msa.b.R
+msgid "Hi significantly above 0 (p < .05)"
+msgstr ""
+
+#: R/subscales.b.R R/texts.R
+msgid "Hi with each subscale"
+msgstr ""
+
+#: R/msa.b.R
+msgid "High values"
+msgstr ""
+
+#: msa/options/sigColorOn.title msacheck/options/sigColorOn.title
+msgid "Highlight significant results"
+msgstr ""
+
+#: msa/results/htOV.title
+msgid "Ht"
+msgstr ""
+
+#: subscales/results/scales.columns.title
+msgid "HT"
+msgstr ""
+
+#: msa/options/fitHt.title
+msgid "Ht (dichotomous items)"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Ht is defined for dichotomous items only; these items have more than two "
+"score categories."
+msgstr ""
+
+#: R/texts.R
+msgid "Ht person scalability: low values signal misfit (MokkenLab)."
+msgstr ""
+
+#: R/texts.R
+msgid "Invariant item ordering could not be checked in this subscale: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Invariant item ordering needs at least three items in a subscale."
+msgstr ""
+
+#: subscales/options/showIIO.title
+msgid "Invariant item ordering within each subscale"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Invariant item ordering: method MIIO with backward item selection (mokken "
+"defaults); HT is computed for the items kept."
+msgstr ""
+
+#: subscales/options/showCrossHi.title subscales/results/crossHi.title
+#: subscales/results/crossHiPlot.title
+msgid "Item scalability with each subscale"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Item scalability with each subscale: %d item(s) below c in their own "
+"subscale."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Item scalability with each subscale: %d item(s) scale better with another "
+"subscale."
+msgstr ""
+
+#: subscales/options/crossHiPlot.title
+msgid "Item-by-subscale heat map"
+msgstr ""
+
+#: subscales/results/scales.columns.title
+msgid "Items removed"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Items that scale better with another subscale than with their own (%d): %s. "
+"They may be assigned to the wrong subscale, or tap content shared by two "
+"subscales; revise their content before moving them, and confirm any change "
+"in new data."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Items with Hi below %s in their own subscale (%d): %s. In their subscale "
+"they order respondents less consistently than the criterion requires."
+msgstr ""
+
+#: R/msa.b.R
+msgid "Low values"
+msgstr ""
+
+#: msa/results/personFit.columns.title
+msgid "Misfit"
+msgstr ""
+
+#: R/texts.R
+msgid "Moderate multidimensionality"
+msgstr ""
+
+#: package/analyses/subscales.description subscales/options.description.main
+msgid ""
+"Mokken scale analysis of subscales defined by the user: scalability of each "
+"subscale, of every item with its own subscale and with the others, and "
+"between subscales, monotonicity and invariant item ordering within each "
+"subscale, confirmatory DETECT and the agreement with the automated item "
+"selection, with plain-language interpretation."
+msgstr ""
+
+#: package.description
+msgid ""
+"MokkenLab brings the capabilities of the mokken package to jamovi, with "
+"evidence-based guidance and interpretation for every result. It estimates "
+"scalability coefficients with confidence intervals, selects Mokken scales "
+"automatically, checks monotonicity, invariant item ordering and local "
+"independence, and reports reliability, Guttman-error outliers, norm "
+"statistics and two-level analysis for raters. Full manual and worked "
+"examples: https://imetric.es/index.php/en/mokkenlab"
+msgstr ""
+
+#: R/texts.R
+msgid "Monotonicity could not be checked in this subscale: %s."
+msgstr ""
+
+#: subscales/options/showMono.title
+msgid "Monotonicity within each subscale"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Monotonicity: %d significant violation(s) in %s. The total score of those "
+"subscales may not order respondents on the attribute; inspect them in Model "
+"Assumptions with the items of each subscale."
+msgstr ""
+
+#: R/texts.R
+msgid "Monotonicity: %d significant violation(s) within the subscales."
+msgstr ""
+
+#: R/texts.R
+msgid "Monotonicity: no significant violations within any subscale."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Monotonicity: violations of a nondecreasing item response function in the "
+"subscale (mokken defaults), and how many are significant."
+msgstr ""
+
+#: subscales/results/scales.columns.title
+msgid "MS"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Next step: run Mokken Scale Analysis and Model Assumptions on the items of "
+"each subscale you keep, and report the subscales with their own H and "
+"reliability. A good result here does not make a confirmatory factor analysis"
+" unnecessary when the use of the scores requires one."
+msgstr ""
+
+#: R/msa.b.R msa/options/fitGnormed.title msa/results/gnormedOV.title
+msgid "Normed Guttman errors (Gnormed)"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Normed Guttman errors: 0 = Guttman pattern, 1 = reversed pattern "
+"(MokkenLab)."
+msgstr ""
+
+#: R/msa.b.R
+msgid "Not significant"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Off the diagonal: the scalability of the item pairs formed by one item of "
+"each subscale. On the diagonal: H of each subscale. Values near those of the"
+" diagonal mean the subscales are hardly distinguishable as Mokken scales; "
+"values close to 0 mean they share little. Scalability alone does not "
+"establish separate dimensions (Smits et al., 2012; see references)."
+msgstr ""
+
+#: msa/ui[5].label
+msgid "Outliers and Person Fit"
+msgstr ""
+
+#: R/msacheck.b.R
+msgid "Outlined: items with at least one significant violation."
+msgstr ""
+
+#: subscales/results/detect.columns.title
+msgid "Partition"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Percentile rank of the total score in this sample (mokken check.norms)."
+msgstr ""
+
+#: msa/options/showFit.title msa/results/personFit.title
+msgid "Person fit"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Person fit: %d of %d respondents pass the skew-adjusted fence of at least "
+"one person-fit statistic (Gnormed, U3 or Ht). Their response patterns are "
+"unusually inconsistent with the order of the item steps: careless or random "
+"responding, misunderstanding of items, or a response process different from "
+"the rest of the sample. Inspect these patterns, and compare the results with"
+" and without them before removing anyone (Meijer & Sijtsma, 2001; see "
+"references)."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Person fit: %d respondent(s) with patterns beyond the skew-adjusted fence."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Person fit: no respondent passes the skew-adjusted fence of the person-fit "
+"statistics, so no response pattern stands apart from the rest of the sample."
+msgstr ""
+
+#: subscales/results/detect.columns.title
+msgid "RATIO"
+msgstr ""
+
+#: subscales/options/showReliability.title
+msgid "Reliability of each subscale (MS)"
+msgstr ""
+
+#: subscales/ui[5].label
+msgid "Save"
+msgstr ""
+
+#: msa/options/gnormedOV.title
+msgid "Save Gnormed"
+msgstr ""
+
+#: msa/options/htOV.title
+msgid "Save Ht"
+msgstr ""
+
+#: msa/options/percOV.title
+msgid "Save percentile rank"
+msgstr ""
+
+#: msa/options/zOV.title
+msgid "Save standard score (z)"
+msgstr ""
+
+#: msa/options/sta9OV.title
+msgid "Save stanine"
+msgstr ""
+
+#: subscales/options/scoresOV.title
+msgid "Save subscale scores"
+msgstr ""
+
+#: msa/options/totalOV.title
+msgid "Save total score"
+msgstr ""
+
+#: msa/options/u3OV.title
+msgid "Save U3"
+msgstr ""
+
+#: subscales/options/showBetween.title subscales/results/between.title
+msgid "Scalability between subscales"
+msgstr ""
+
+#: subscales/results/scales.title
+msgid "Scalability of each subscale"
+msgstr ""
+
+#: R/texts.R
+msgid "Scalability of each subscale: %d subscale(s) below c (%s)."
+msgstr ""
+
+#: R/texts.R
+msgid "Scalability of each subscale: H from %s to %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Scales better with %s"
+msgstr ""
+
+#: R/texts.R
+msgid "Select at least one person-fit statistic."
+msgstr ""
+
+#: subscales/results/detect.columns.title
+msgid "Sets"
+msgstr ""
+
+#: subscales/results/scales.columns.title
+msgid "Significant"
+msgstr ""
+
+#: R/msa.b.R msa/results/zOV.title
+msgid "Standard score (z)"
+msgstr ""
+
+#: R/texts.R
+msgid "Standard score of the total score in this sample (mokken check.norms)."
+msgstr ""
+
+#: R/msa.b.R msa/results/sta9OV.title
+msgid "Stanine"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Stanine of the total score, from the stanine boundaries of this sample "
+"(mokken check.norms)."
+msgstr ""
+
+#: R/texts.R
+msgid "Strong multidimensionality"
+msgstr ""
+
+#: subscales/ui[4].label
+msgid "Structure Checks"
+msgstr ""
+
+#: subscales/results/scales.columns.title
+#: subscales/results/crossHi.columns.title
+#: subscales/results/between.columns.title
+msgid "Subscale"
+msgstr ""
+
+#: jamovi/js/subscales.events.js:23
+msgid "Subscale {0}"
+msgstr ""
+
+#: subscales/options/subscales.default[0].label
+msgid "Subscale 1"
+msgstr ""
+
+#: subscales/results/scoresOV.title
+msgid "Subscale scores"
+msgstr ""
+
+#: R/subscales.b.R subscales/options/subscales.title subscales/ui[0][0].label
+msgid "Subscales"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Subscales with H below %s (%d): %s. Their items do not order respondents "
+"consistently enough to be summed into one subscale score. Check whether some"
+" items need reversing, belong to another subscale (see the table of item "
+"scalability with each subscale) or measure something else."
+msgstr ""
+
+#: R/texts.R
+msgid "The automated item selection could not be run: %s."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"The automated item selection groups the items with an adjusted Rand index of"
+" %s with respect to your subscales. Agreement close to 1 means the data, "
+"explored without your structure, arrive at it; low agreement means the "
+"empirical grouping differs and deserves a look at the items that change "
+"place."
+msgstr ""
+
+#: R/texts.R
+msgid "The coefficients of this subscale could not be computed: %s."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"The fences are descriptive, not tests: Tukey's fence (quartile plus or minus"
+" 1.5 IQR) and the fence of the adjusted boxplot for skewed distributions "
+"(Hubert & Vandervieren, 2008; see references), above for Gnormed and U3, "
+"below for Ht. They flag the patterns that stand apart in this sample; a "
+"flagged pattern deserves inspection, not automatic removal."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"The following items are assigned to more than one subscale: %s. In a "
+"partition each item belongs to exactly one subscale; keep each item in one "
+"box."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"The following subscales have fewer than two items: %s. A scalability "
+"coefficient needs at least one pair of items, so add items to them or remove"
+" them."
+msgstr ""
+
+#: R/texts.R
+msgid "The partition does not match the conditional covariances"
+msgstr ""
+
+#: R/texts.R
+msgid "The person-fit statistics could not be computed: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "The reliability of this subscale could not be computed: %s."
+msgstr ""
+
+#: subscales/results/aisp.columns.title
+msgid "Theoretical subscale"
+msgstr ""
+
+#: R/subscales.b.R R/texts.R
+msgid "Theoretical subscales"
+msgstr ""
+
+#: package/analyses/subscales.title package/analyses/subscales.menuTitle
+#: subscales/options.title subscales/options.menuTitle subscales/ui.title
+#: subscales/results.title
+msgid "Theoretical Subscales"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Theoretical Subscales evaluates a structure you define: assign the items of "
+"each subscale, as stated by the theory or the test manual, to its own box. "
+"The analysis reports the scalability of each subscale, how every item scales"
+" with its own subscale and with the others, how strongly the subscales hang "
+"together, monotonicity and invariant item ordering within each subscale, "
+"confirmatory DETECT, and how the automated item selection would group the "
+"same items. It is not a confirmatory factor analysis: it gives no fit "
+"indices and allows no cross-loadings."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Total score of each subscale (sum of its item scores, negatively worded "
+"items reversed)."
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Total score: sum of the item scores, negatively worded items reversed "
+"(MokkenLab)."
+msgstr ""
+
+#: R/msa.b.R msa/results/personFit.columns.title
+msgid "Tukey fence"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"Two or more subscales have the same name (%s). Give each subscale its own "
+"name so the tables can tell them apart."
+msgstr ""
+
+#: msa/options/fitU3.title msa/results/u3OV.title
+msgid "U3"
+msgstr ""
+
+#: R/texts.R
+msgid ""
+"U3 person-fit statistic for item steps: high values signal misfit "
+"(MokkenLab)."
+msgstr ""
+
+#: subscales/results/scales.columns.title
+msgid "Violations"
+msgstr ""
+
+#: R/texts.R
+msgid "Weak multidimensionality"
+msgstr ""

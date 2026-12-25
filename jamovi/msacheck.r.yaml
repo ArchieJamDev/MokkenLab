@@ -755,6 +755,8 @@ items:
     renderFun: .plotCrit
     visible: (critPlot)
     clearWith:
+      - sigColorOn
+      - sigColor
       - vars
       - negItems
       - naHandling

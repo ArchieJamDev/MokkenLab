@@ -1,0 +1,356 @@
+# -----------------------------------------------------------------------------
+# MokkenLab
+# A jamovi module for Mokken scale analysis and evidence-based methodological
+# decision support on nonparametric item response theory.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of MokkenLab.
+#
+# MokkenLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# MokkenLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with MokkenLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# Results of Theoretical Subscales. Rows that depend only on the options
+# (subscales, items) are laid out in .init(); every table declares the
+# options its contents and notes depend on in clearWith.
+# ES: Resultados de Subescalas teóricas. Las filas que dependen solo de las
+# opciones (subescalas, ítems) se disponen en .init(); cada tabla declara en
+# clearWith las opciones de las que dependen su contenido y sus notas.
+# -----------------------------------------------------------------------------
+
+name: subscales
+title: Theoretical Subscales
+jrs: '1.1'
+
+items:
+  - name: cacheStore
+    type: Html
+    visible: false
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: intro
+    title: Introduction
+    type: Html
+
+  - name: keySummary
+    title: Key findings
+    type: Html
+    visible: (showKeySummary)
+
+  - name: choicesGuide
+    title: About your choices
+    type: Html
+    visible: (showChoicesGuide)
+
+  - name: summary
+    title: Analysis summary
+    type: Table
+    rows: 0
+    refs:
+      - mokken_pkg
+      - sijtsma_vanderark_2017
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - lowerbound
+    columns:
+      - name: element
+        title: "Element"
+        type: text
+      - name: value
+        title: "Value"
+        type: text
+
+  - name: scales
+    title: Scalability of each subscale
+    type: Table
+    rows: 0
+    refs:
+      - mokken_1971
+      - kuijpers_2013
+      - koopman_2021_rp
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - se
+      - ci
+      - ciWidth
+      - typeCI
+      - lowerbound
+      - showReliability
+      - showMono
+      - showIIO
+    columns:
+      - name: subscale
+        title: "Subscale"
+        type: text
+      - name: nitems
+        title: "Items"
+        type: integer
+      - name: est
+        title: "H"
+        type: number
+        format: zto
+      - name: se
+        title: "SE"
+        type: number
+        format: zto
+        visible: (se)
+      - name: lower
+        title: "Lower"
+        type: number
+        format: zto
+        superTitle: "Confidence interval"
+        visible: (ci)
+      - name: upper
+        title: "Upper"
+        type: number
+        format: zto
+        superTitle: "Confidence interval"
+        visible: (ci)
+      - name: minHi
+        title: "Lowest Hi"
+        type: number
+        format: zto
+      - name: ms
+        title: "MS"
+        type: number
+        format: zto
+        visible: (showReliability)
+      - name: monoVi
+        title: "Violations"
+        type: integer
+        superTitle: "Monotonicity"
+        visible: (showMono)
+      - name: monoSig
+        title: "Significant"
+        type: integer
+        superTitle: "Monotonicity"
+        visible: (showMono)
+      - name: iioRemoved
+        title: "Items removed"
+        type: integer
+        superTitle: "Invariant item ordering"
+        visible: (showIIO)
+      - name: ht
+        title: "HT"
+        type: number
+        format: zto
+        superTitle: "Invariant item ordering"
+        visible: (showIIO)
+      - name: strength
+        title: "Strength"
+        type: text
+
+  - name: crossHi
+    title: Item scalability with each subscale
+    type: Table
+    rows: 0
+    visible: (showCrossHi)
+    refs:
+      - mokken_1971
+      - sijtsma_vanderark_2017
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - lowerbound
+      - showCrossHi
+    columns:
+      - name: item
+        title: "Item"
+        type: text
+      - name: own
+        title: "Subscale"
+        type: text
+      - name: verdict
+        title: "Reading"
+        type: text
+
+  - name: between
+    title: Scalability between subscales
+    type: Table
+    rows: 0
+    visible: (showBetween)
+    refs:
+      - mokken_1971
+      - smits_2012
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - showBetween
+    columns:
+      - name: subscale
+        title: "Subscale"
+        type: text
+
+  - name: detect
+    title: Confirmatory DETECT
+    type: Table
+    rows: 0
+    visible: (showDetect)
+    refs:
+      - zhang_stout_1999
+      - roussos_ozbek_2006
+      - jang_roussos_2007
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - lowerbound
+      - showDetect
+      - showAisp
+    columns:
+      - name: partition
+        title: "Partition"
+        type: text
+      - name: k
+        title: "Sets"
+        type: integer
+      - name: detect
+        title: "DETECT"
+        type: number
+      - name: assi
+        title: "ASSI"
+        type: number
+        format: zto
+      - name: ratio
+        title: "RATIO"
+        type: number
+        format: zto
+      - name: reading
+        title: "Reading"
+        type: text
+
+  - name: aisp
+    title: Agreement with the automated item selection
+    type: Table
+    rows: 0
+    visible: (showAisp)
+    refs:
+      - mokken_1971
+      - hemker_1995
+      - hubert_arabie_1985
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - lowerbound
+      - showAisp
+    columns:
+      - name: item
+        title: "Item"
+        type: text
+      - name: own
+        title: "Theoretical subscale"
+        type: text
+      - name: scale
+        title: "AISP scale"
+        type: text
+
+  - name: scoresOV
+    title: Subscale scores
+    type: Output
+    initInRun: true
+    measureType: continuous
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+
+  - name: crossHiPlot
+    title: Item scalability with each subscale
+    type: Image
+    width: 550
+    height: 420
+    renderFun: .plotCrossHi
+    visible: (crossHiPlot)
+    clearWith:
+      - subscales
+      - negItems
+      - naHandling
+      - twowaySets
+      - twowaySeed
+      - scoreRange
+      - scoreMin
+      - scoreMax
+      - plotWidth
+      - plotHeight
+      - plotLegend
+      - plotAxisAngle
+      - plotValueLabels
+
+  - name: interpretation
+    title: Applied interpretation
+    type: Html
+
+  - name: reproducibility
+    title: Reproducibility
+    type: Html
+    visible: (showRepro)
+
+  - name: reproducibilityCode
+    title: Equivalent R code
+    type: Preformatted
+    visible: (showRepro)
+
+...

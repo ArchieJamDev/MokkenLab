@@ -1,3 +1,46 @@
+# MokkenLab 1.1.0 (unreleased)
+
+New analysis and new options. Requires jamovi 28.14 or later (`minApp:
+28.14.0`); jamovi 2.7 users keep MokkenLab 1.0.5. Existing options are not
+renamed, so analyses saved with 1.0.5 open with the same results.
+
+## New analysis
+
+* **Theoretical Subscales** (Mokken Lab > Scaling). The user assigns items to
+  named subscales (same list pattern as EGAnetLab's theoretical structure)
+  and gets, per subscale, H with standard error and confidence interval, the
+  minimum Hi, reliability (MS), a monotonicity summary and, optionally, the
+  IIO check. Structure checks: Hi of every item with its own and with every
+  other subscale (flags items that fit another subscale better), H between
+  subscales, confirmatory DETECT with ASSI and RATIO (Zhang & Stout, 1999),
+  and agreement with the AISP partition (adjusted Rand index). Subscale
+  totals can be saved as new data columns, and a heat map shows the cross Hi
+  matrix.
+
+## Changes visible to users
+
+* **Person fit in Mokken Scale Analysis.** Normed Guttman errors (Gnormed),
+  U3 and Ht, computed inside the module, with adjusted boxplot cut-offs, a
+  summary table, a distribution plot and optional output variables.
+* **Scores and norms as output variables.** The total score, z score,
+  stanine and percentile rank can be saved to the data set.
+* **Colour for significant results.** The Hi plot of Mokken Scale Analysis
+  and the criterion plot of the scale check can highlight significant results
+  with a colour picked by the user (jamovi 28.14 ColorPicker).
+* **Weights are declared.** AISP and the scale check accept jamovi
+  frequency weights by replicating cases (`weightsSupport: auto`); Mokken
+  Scale Analysis, Multilevel MSA and Theoretical Subscales declare that they
+  do not use them (`weightsSupport: none`), because person-level outputs and
+  multilevel structure cannot be replicated safely.
+
+## Internal changes
+
+* New `R/nirt-helpers.R` (Hi by subscale, H between subscales, confirmatory
+  DETECT, adjusted Rand index, person fit, medcouple and adjusted boxplot
+  fences), checked against mokken and sirt in `tests/testthat`.
+* The CI installs jmvcore from jamovi's repository (OptionColor) and sirt for
+  the DETECT check.
+
 # MokkenLab 1.0.5 (released 2026-11-29, DOI 10.5281/zenodo.24648390)
 
 Cleanup from the jamovi module audit of 1.0.4 (2026-11-28). No option is

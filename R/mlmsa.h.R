@@ -865,7 +865,7 @@ mlmsaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "mlmsa",
-                version = c(1,0,5),
+                version = c(1,1,0),
                 options = options,
                 results = mlmsaResults$new(options=options),
                 data = data,
@@ -875,7 +875,7 @@ mlmsaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 pause = NULL,
                 completeWhenFilled = FALSE,
                 requiresMissings = FALSE,
-                weightsSupport = 'auto')
+                weightsSupport = 'none')
         }))
 
 #' Two-Level Mokken Scale Analysis
