@@ -106,5 +106,18 @@ datasets:
       items (a1-a4 ... t1-t4), the clustered-item example of Koopman and Braeken
       for investigating the ordering structure of a test, from the mokken
       package - see data/README.md
+  - name: Simulated subscales with one misassigned item (n=500)
+    path: mokkenlab_sim_subscales.csv
+    description: >-
+      Simulated data for Theoretical Subscales and person fit: twelve 5-point
+      items in three subscales (A, B, C), item B4 actually measures A, item C2
+      is negatively worded, 20 random responders flagged in 'aberrant' and a
+      frequency weight - see data/README.md
+  - name: Simulated dichotomous person fit (n=400)
+    path: mokkenlab_sim_personfit.csv
+    description: >-
+      Simulated data for Gnormed, U3 and Ht: ten dichotomous items of rising
+      difficulty, 15 respondents with reversed Guttman patterns flagged in
+      'aberrant' - see data/README.md
 
 ...

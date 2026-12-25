@@ -66,6 +66,22 @@ test_that("bundled datasets run end to end", {
     expect_equal(nrow(c3$results$iioClusters$asDF), 6)
 })
 
+test_that("simulated datasets give the answers documented in data/README.md", {
+    dir <- file.path(testthat::test_path("..", ".."), "data")
+    skip_if_not(file.exists(file.path(dir, "mokkenlab_sim_subscales.csv")))
+    sim <- utils::read.csv(file.path(dir, "mokkenlab_sim_subscales.csv"))
+    s <- list(list(label = "A", vars = paste0("A", 1:4)), list(label = "B", vars = paste0("B", 1:4)),
+              list(label = "C", vars = paste0("C", 1:4)))
+    a <- runAnalysis("subscales", sim, subscales = s, negItems = "C2", showDetect = TRUE)
+    cross <- a$results$crossHi$asDF
+    expect_equal(cross$item[cross$verdict != cross$verdict[1]], "B4")
+    expect_gt(a$results$detect$asDF$detect[2], a$results$detect$asDF$detect[1])
+    pf <- utils::read.csv(file.path(dir, "mokkenlab_sim_personfit.csv"))
+    fit <- .mk_person_fit(as.matrix(pf[, -(1:2)]), 0)
+    fences <- .mk_fences(fit$Ht)
+    expect_true(all(fit$Ht[pf$aberrant == 1] < fences$lower2))
+})
+
 test_that("an entirely empty dataset stops with a MokkenLab message", {
     empty <- edgeScaleData()[0, ]
     for (name in c("msa", "aisp", "msacheck"))

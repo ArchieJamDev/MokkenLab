@@ -33,6 +33,10 @@ renamed, so analyses saved with 1.0.5 open with the same results.
   do not use them (`weightsSupport: none`), because person-level outputs and
   multilevel structure cannot be replicated safely.
 
+* **Two simulated example datasets** in the Data Library: subscales with a
+  misassigned item and random responders, and dichotomous items with reversed
+  Guttman patterns. `data/README.md` lists what each analysis should find.
+
 ## Internal changes
 
 * New `R/nirt-helpers.R` (Hi by subscale, H between subscales, confirmatory
