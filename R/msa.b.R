@@ -268,22 +268,45 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 errors <- private$.runErrors(prep, X, lang, tr, txt)
             if (isTRUE(self$options$showBounds))
                 private$.runBounds(X, dichotomous, lang, tr, txt)
-            if (isTRUE(self$options$showNorms))
-                private$.runNorms(X, lang, tr, txt)
+            if (isTRUE(self$options$showNorms) || private$.wantsNormOutputs())
+                private$.runNorms(X, lang, tr, txt, prep)
+            fit_res <- NULL
+            if (isTRUE(self$options$showFit) || isTRUE(self$results$gnormedOV$enabled) ||
+                isTRUE(self$results$u3OV$enabled) || isTRUE(self$results$htOV$enabled))
+                fit_res <- private$.runFit(prep, X, lang, tr, txt)
 
             # -----------------------------------------------------------------
             # Item scalability plot: only what it draws goes into its state.
             # ES: Gráfico de escalabilidad de los ítems: en su estado va solo
             # lo que dibuja.
             # -----------------------------------------------------------------
-            if (isTRUE(self$options$hiPlot))
+            if (isTRUE(self$options$hiPlot)) {
                 .mk_set_size(self$results$hiPlot, self$options, 550, max(320, 24 * length(items) + 140))
+                bound <- if (lb > 0) lb else 0.3
+                h_items <- as.numeric(hi)
+                weakest <- which.min(h_items)
+                below <- items[is.finite(h_items) & h_items < bound]
+                facts <- if (length(below) > 0)
+                    sprintf(txt("plots", "hi_low"), length(below), length(items), paste(below, collapse = ", "),
+                            items[weakest], .mk_fmt_num(h_items[weakest], 2))
+                else sprintf(txt("plots", "hi_ok"), items[weakest], .mk_fmt_num(h_items[weakest], 2))
+                if (isTRUE(self$options$showZ) && !is.null(zfit))
+                    facts <- c(facts, sprintf(txt("plots", "hi_sig"), as.integer(sum(is.finite(z_items) &
+                        stats::pnorm(z_items, lower.tail = FALSE) < 0.05))))
+                self$results$hiPlotNote$setContent(.mk_plot_note(lang, "hi", facts))
+            }
             if (isTRUE(self$options$hiPlot))
                 self$results$hiPlot$setState(list(
                     data = data.frame(item = items, est = as.numeric(hi),
                                       lower = as.numeric(ci_items$lower), upper = as.numeric(ci_items$upper),
                                       stringsAsFactors = FALSE),
                     ci = isTRUE(self$options$ci),
+                    sig = if (isTRUE(self$options$showZ) && !is.null(zfit))
+                              is.finite(z_items) & stats::pnorm(z_items, lower.tail = FALSE) < 0.05
+                          else rep(FALSE, length(items)),
+                    sig_label = if (identical(type_z, "Z")) .("Hi significantly above 0 (p < .05)")
+                                else sprintf(.("Hi significantly above %s (p < .05)"), .mk_fmt_num(lb, 2)),
+                    other_label = .("Not significant"),
                     lowerbound = if (lb > 0) lb else 0.3,
                     labels = list(x = .("Item scalability (Hi)"),
                                   bound = .("Lower bound"))))
@@ -293,7 +316,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # ES: Interpretación, hallazgos clave y notas.
             # -----------------------------------------------------------------
             private$.interpret(lang, tr, txt, h_scale, ci_scale, hi, z_items, type_z, lb, negative_pairs,
-                               rel, errors, set_range, prep)
+                               rel, errors, set_range, prep, fit_res)
 
             for (section in .mk_failed_sections(self$results, lang))
                 private$.addKey("warnings", sprintf(txt("common", "key_failed"), section))
@@ -372,6 +395,15 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       h = ifelse(grid$i == grid$j, NA_real_, hij[cbind(grid$i, grid$j)]),
                                       stringsAsFactors = FALSE),
                     items = items, labels = list(fill = "Hij")))
+                up <- which(upper.tri(hij) & is.finite(hij), arr.ind = TRUE)
+                if (nrow(up) > 0) {
+                    m <- up[which.min(hij[up]), ]
+                    pair <- paste(items[m[1]], items[m[2]], sep = " – ")
+                    n_neg <- sum(hij[up] < 0)
+                    fact <- if (n_neg > 0) sprintf(txt("plots", "hij_neg"), as.integer(n_neg), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
+                            else sprintf(txt("plots", "hij_min"), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
+                    self$results$hijPlotNote$setContent(.mk_plot_note(lang, "hij", fact))
+                }
             }
             if (isTRUE(self$options$showHij)) {
                 table <- self$results$hij
@@ -446,6 +478,8 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (length(group_name) > 0 && !is.null(group_name))
                 code <- c(code, .mk_r_call("coefH", "X", list(group.var = paste0("@as.integer(factor(extra[[",
                     encodeString(group_name, quote = "\""), "]]))"))))
+            if (isTRUE(opts$showReliability) && isTRUE(opts$relLCRC))
+                code <- c(code, sprintf("set.seed(%d) # LCRC uses random starts", .mk_lcrc_seed))
             if (isTRUE(opts$showReliability))
                 code <- c(code, .mk_r_call("check.reliability", "X", list(MS = isTRUE(opts$relMS),
                     alpha = isTRUE(opts$relAlpha), lambda.2 = isTRUE(opts$relLambda2), LCRC = isTRUE(opts$relLCRC),
@@ -461,6 +495,8 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 code <- c(code, "check.norms(rowSums(X))")
             seeds <- if (!is.null(prep$completed)) sprintf(.("Two-way imputation seed: %d."),
                                                           as.integer(opts$twowaySeed)) else character(0)
+            if (isTRUE(opts$showReliability) && isTRUE(opts$relLCRC))
+                seeds <- c(seeds, sprintf(.("Seed of the latent class model for LCRC: %d."), .mk_lcrc_seed))
             repro <- .mk_repro_block(lang, code, seeds)
             self$results$reproducibility$setContent(repro$html)
             self$results$reproducibilityCode$setContent(repro$code)
@@ -500,7 +536,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .fillGuides = function(lang) {
             guides <- c(scaleGuide = "scale", hijGuide = "hij", reliabilityGuide = "reliability",
-                        errorsGuide = "errors", boundsGuide = "bounds", normsGuide = "norms")
+                        errorsGuide = "errors", fitGuide = "fit", boundsGuide = "bounds", normsGuide = "norms")
             for (name in names(guides))
                 self$results[[name]]$setContent(.mk_guide_block(lang, guides[[name]]))
         },
@@ -570,6 +606,14 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 .mk_set_size(self$results$groupPlotImg, self$options, 600, max(340, 24 * length(items) + 160))
                 self$results$groupPlotImg$setState(list(data = long, items = items, labels = list(
                     x = .("Item scalability (Hi)"), color = .("Group"))))
+                rng <- vapply(items, function(it) { v <- long$est[long$item == it & is.finite(long$est)]
+                    if (length(v) < 2) NA_real_ else diff(range(v)) }, numeric(1))
+                if (any(is.finite(rng))) {
+                    it <- items[which.max(rng)]
+                    v <- long$est[long$item == it & is.finite(long$est)]
+                    self$results$groupPlotNote$setContent(.mk_plot_note(lang, "group",
+                        sprintf(txt("plots", "group_gap"), it, .mk_fmt_num(min(v), 2), .mk_fmt_num(max(v), 2))))
+                }
             }
             hs <- vapply(seq_along(labels), function(g) .mk_clean_num(res$value$Groups[[g]]$H), numeric(1))
             if (all(is.finite(hs)) && length(hs) > 1)
@@ -595,7 +639,12 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             nclass <- if (identical(opts$lcrcClassesMode, "manual")) as.integer(opts$lcrcClasses) else ncol(X) - 1
             res <- .mk_cached_capture(self$results$cacheStore, "check.reliability", list(
                 X, MS = isTRUE(opts$relMS), alpha = isTRUE(opts$relAlpha), lambda.2 = isTRUE(opts$relLambda2),
-                LCRC = isTRUE(opts$relLCRC), nclass = nclass, irc = isTRUE(opts$relIRC)), mokken::check.reliability,
+                LCRC = isTRUE(opts$relLCRC), nclass = nclass, irc = isTRUE(opts$relIRC)),
+                # LCRC fits a latent class model from random starts: a fixed
+                # seed makes it the same on every run.
+                # ES: LCRC ajusta un modelo de clases latentes desde inicios
+                # aleatorios: una semilla fija lo hace igual en cada ejecución.
+                function(...) .mk_with_seed(.mk_lcrc_seed, mokken::check.reliability(...)),
                 extract = .mk_keep(c("MS", "alpha", "lambda.2", "LCRC", "irc")))
 
             if (is.null(res$value)) {
@@ -663,6 +712,9 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         stat = label, mean = .mk_clean_num(mean(values)), median = .mk_clean_num(stats::median(values)),
                         max = .mk_clean_num(max(values)), u1 = u1, n1 = as.integer(sum(values > u1, na.rm = TRUE)),
                         u2 = u2, n2 = as.integer(sum(values > u2, na.rm = TRUE))))
+                if (isTRUE(self$options$showErrors) && is.finite(u2) && u2 > max(values, na.rm = TRUE))
+                    table$addFootnote(rowKey = key, col = "u2", sprintf(txt("msa", "fence_beyond_high"),
+                                                                       .mk_fmt_num(max(values, na.rm = TRUE), 2)))
                 list(values = values, u1 = u1, u2 = u2, label = label)
             }
             if (!is.null(err$Gplus) && isTRUE(self$options$errorsGplus))
@@ -695,6 +747,11 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     labels = list(x = .("Score"), y = .("Respondents"),
                                   u1 = .("Tukey fence (U1)"),
                                   u2 = .("Skew-adjusted fence (U2)"))))
+            if (isTRUE(self$options$showErrors) && isTRUE(self$options$errorsPlot) && length(out) > 0)
+                self$results$errorsPlotNote$setContent(.mk_plot_note(lang, "errors", sprintf(txt("plots", "errors_n"),
+                    paste(vapply(out, function(s) sprintf("%s %d", s$label,
+                        if (is.finite(s$u2)) as.integer(sum(s$values > s$u2, na.rm = TRUE)) else 0L), ""),
+                        collapse = "; "))))
             out
         },
 
@@ -781,18 +838,41 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ES: Estadísticos normativos de la puntuación total con errores
         # estándar (check.norms(), Oosterhuis et al., 2017).
         # ---------------------------------------------------------------------
-        .runNorms = function(X, lang, tr, txt) {
+        .wantsNormOutputs = function() {
+            any(vapply(c("totalOV", "zOV", "sta9OV", "percOV"),
+                       function(n) isTRUE(self$results[[n]]$enabled), logical(1)))
+        },
+
+        .runNorms = function(X, lang, tr, txt, prep) {
             . <- tr
             y <- rowSums(X)
+            private$.saveColumn(self$results$totalOV, prep, y, .("Total score"), txt("msa", "ov_total"))
             res <- .mk_cached_capture(self$results$cacheStore, "check.norms", list(y, nice.output = FALSE), mokken::check.norms,
                                       extract = .mk_keep(c("mean", "sd", "z", "sta9", "perc")))
             table <- self$results$normsSummary
             if (is.null(res$value)) {
+                if (!isTRUE(self$options$showNorms))
+                    return(invisible(NULL))
                 .mk_add_row(table, 1, list(stat = txt("common", "not_computable")))
                 table$addFootnote(rowKey = 1, col = "stat", sprintf(txt("msa", "norms_failed"), res$error))
                 return(invisible(NULL))
             }
             nr <- res$value
+
+            # Each respondent's norm scores, looked up by total score: z and
+            # percentile rank as check.norms() gives them for that score; the
+            # stanine from check.norms()' stanine boundaries.
+            # ES: Las puntuaciones normativas de cada persona, buscadas por su
+            # puntuación total; el estanino a partir de los límites de
+            # check.norms().
+            at <- match(as.character(y), rownames(nr$z))
+            private$.saveColumn(self$results$zOV, prep, nr$z[at, 1], .("Standard score (z)"), txt("msa", "ov_z"))
+            private$.saveColumn(self$results$percOV, prep, nr$perc[match(as.character(y), rownames(nr$perc)), 1],
+                                .("Percentile rank"), txt("msa", "ov_perc"))
+            private$.saveColumn(self$results$sta9OV, prep, findInterval(y, nr$sta9[, 1]) + 1,
+                                .("Stanine"), txt("msa", "ov_sta9"), measure = "ordinal")
+            if (!isTRUE(self$options$showNorms))
+                return(invisible(NULL))
             row4 <- function(m, i) list(est = .mk_clean_num(m[i, 1]), se = .mk_clean_num(m[i, 2]),
                                         lower = .mk_clean_num(m[i, 3]), upper = .mk_clean_num(m[i, 4]))
             .mk_add_row(table, "mean", c(list(stat = .("Mean")), row4(nr$mean, 1)))
@@ -813,6 +893,15 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       upper = nr$perc[, 4]),
                     labels = list(x = .("Total score"),
                                   y = .("Percentile rank"))))
+            if (isTRUE(self$options$normsPlot) && nrow(nr$perc) > 0) {
+                sc <- scores(nr$perc)
+                med <- sc[which.min(abs(nr$perc[, 1] - 50))]
+                width <- nr$perc[, 4] - nr$perc[, 3]
+                w <- which.max(width)
+                self$results$normsPlotNote$setContent(.mk_plot_note(lang, "norms", if (length(w) == 1)
+                    sprintf(txt("plots", "norms_fact"), as.character(med), as.character(sc[w]),
+                            .mk_fmt_num(nr$perc[w, 3], 1), .mk_fmt_num(nr$perc[w, 4], 1)) else character(0)))
+            }
             if (isTRUE(self$options$normsPercentiles)) {
                 for (i in seq_len(nrow(nr$perc)))
                     .mk_add_row(self$results$normsPerc, i, c(list(score = scores(nr$perc)[i]), row4(nr$perc, i)))
@@ -823,13 +912,149 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         },
 
         # ---------------------------------------------------------------------
+        # One dataset column, aligned on jamovi's own row numbers.
+        # ES: Una columna del conjunto de datos, alineada con los números de
+        # fila de jamovi.
+        # ---------------------------------------------------------------------
+        .saveColumn = function(output, prep, values, title, description, measure = "continuous") {
+            if (isTRUE(output$enabled) && output$isNotFilled()) {
+                output$set(keys = 1, titles = title, descriptions = description, measureTypes = measure)
+                output$setRowNums(rownames(prep$data))
+                output$setValues(index = 1, if (identical(measure, "ordinal")) as.integer(values) else as.numeric(values))
+            }
+        },
+
+        # ---------------------------------------------------------------------
+        # Nonparametric person fit (R/nirt-helpers.R): Gnormed and U3 (high =
+        # misfit), Ht for dichotomous items (low = misfit), with Tukey's and
+        # the adjusted-boxplot fences on the side of misfit, the dataset
+        # columns and the distribution plot. Returns, per respondent, whether
+        # any selected statistic passes its adjusted fence.
+        # ES: Ajuste de personas no paramétrico: Gnormed y U3 (alto =
+        # desajuste), Ht para ítems dicotómicos (bajo = desajuste), con las
+        # vallas de Tukey y del diagrama de caja ajustado del lado del
+        # desajuste, las columnas del conjunto y el gráfico. Devuelve, por
+        # persona, si alguna estadística elegida pasa su valla ajustada.
+        # ---------------------------------------------------------------------
+        .runFit = function(prep, X, lang, tr, txt) {
+            . <- tr
+            table <- self$results$personFit
+            show <- isTRUE(self$options$showFit)
+            res <- .mk_capture(.mk_person_fit(X, prep$range[1]))
+            if (is.null(res$value)) {
+                if (show) {
+                    .mk_add_row(table, 1, list(stat = txt("common", "not_computable")))
+                    table$addFootnote(rowKey = 1, col = "stat", sprintf(txt("msa", "fit_failed"), res$error))
+                }
+                return(NULL)
+            }
+            pf <- res$value
+            dichotomous <- all(vapply(seq_len(ncol(X)), function(j) length(unique(X[, j])) <= 2, logical(1)))
+            private$.saveColumn(self$results$gnormedOV, prep, pf$Gnormed, "Gnormed", txt("msa", "ov_gnormed"))
+            private$.saveColumn(self$results$u3OV, prep, pf$U3, "U3", txt("msa", "ov_u3"))
+            if (dichotomous)
+                private$.saveColumn(self$results$htOV, prep, pf$Ht, "Ht", txt("msa", "ov_ht"))
+            if (!show)
+                return(NULL)
+            stats <- list(
+                Gnormed = list(on = isTRUE(self$options$fitGnormed), label = .("Normed Guttman errors (Gnormed)"),
+                               values = pf$Gnormed, high = TRUE),
+                U3 = list(on = isTRUE(self$options$fitU3), label = "U3", values = pf$U3, high = TRUE),
+                Ht = list(on = isTRUE(self$options$fitHt), label = "Ht", values = pf$Ht, high = FALSE))
+            if (!any(vapply(stats, function(s) s$on, logical(1)))) {
+                .mk_add_row(table, 1, list(stat = txt("common", "not_computable")))
+                table$addFootnote(rowKey = 1, col = "stat", txt("msa", "fit_none"))
+                return(NULL)
+            }
+            flagged <- rep(FALSE, nrow(X))
+            n_flags <- rep(0L, nrow(X))
+            counts <- character(0)
+            series <- list()
+            for (key in names(stats)) {
+                s <- stats[[key]]
+                if (!s$on) next
+                if (identical(key, "Ht") && !dichotomous) {
+                    .mk_add_row(table, key, list(stat = s$label))
+                    table$addFootnote(rowKey = key, col = "stat", txt("msa", "fit_ht_polytomous"))
+                    next
+                }
+                v <- s$values
+                f <- .mk_fences(v)
+                f1 <- if (s$high) f$upper1 else f$lower1
+                f2 <- if (s$high) f$upper2 else f$lower2
+                beyond <- function(fence) if (s$high) is.finite(v) & v > fence else is.finite(v) & v < fence
+                if (is.finite(f2)) {
+                    flagged <- flagged | beyond(f2)
+                    n_flags <- n_flags + as.integer(beyond(f2))
+                }
+                counts <- c(counts, sprintf("%s %d", key, if (is.finite(f2)) as.integer(sum(beyond(f2))) else 0L))
+                .mk_add_row(table, key, list(
+                    stat = s$label, n = as.integer(sum(is.finite(v))),
+                    mean = .mk_clean_num(mean(v, na.rm = TRUE)), median = .mk_clean_num(stats::median(v, na.rm = TRUE)),
+                    side = if (s$high) .("High values") else .("Low values"),
+                    f1 = .mk_clean_num(f1), n1 = as.integer(sum(beyond(f1))),
+                    f2 = .mk_clean_num(f2), n2 = as.integer(sum(beyond(f2)))))
+                # A fence outside the observed range cannot flag anyone; say so.
+                # ES: Una valla fuera del rango observado no puede señalar a
+                # nadie; se dice.
+                if (is.finite(f2) && s$high && f2 > max(v, na.rm = TRUE))
+                    table$addFootnote(rowKey = key, col = "f2", sprintf(txt("msa", "fence_beyond_high"),
+                                                                       .mk_fmt_num(max(v, na.rm = TRUE), 2)))
+                if (is.finite(f2) && !s$high && f2 < min(v, na.rm = TRUE))
+                    table$addFootnote(rowKey = key, col = "f2", sprintf(txt("msa", "fence_beyond_low"),
+                                                                       .mk_fmt_num(min(v, na.rm = TRUE), 2)))
+                series[[key]] <- list(values = v[is.finite(v)], f1 = f1, f2 = f2, label = s$label)
+            }
+            table$setNote("fit", txt("msa", "fit_note"))
+            table$setNote("fences", txt("msa", "fit_fence_note"))
+            if (isTRUE(self$options$fitPlot) && length(series) > 0) {
+                style <- .mk_plot_style(self$options, length(series))
+                size <- .mk_panel_size(length(series), style$ncol)
+                .mk_set_size(self$results$fitPlot, self$options, size[1], size[2])
+                self$results$fitPlot$setState(list(series = series, labels = list(
+                    x = .("Value"), y = .("Respondents"),
+                    f1 = .("Tukey fence"), f2 = .("Adjusted fence"))))
+                self$results$fitPlotNote$setContent(.mk_plot_note(lang, "fit",
+                    sprintf(txt("plots", "fit_n"), paste(counts, collapse = ", "))))
+            }
+            valid <- !is.na(pf$Gnormed) | !is.na(pf$U3)
+            list(flagged = flagged[valid], counts = counts, n_stats = length(counts),
+                 n_all = as.integer(sum(n_flags[valid] == length(counts) & flagged[valid])),
+                 rows = rownames(prep$data)[flagged & valid], excluded = as.integer(sum(!valid)),
+                 n_items = ncol(X))
+        },
+
+        .plotFit = function(image, ggtheme, theme, ...) {
+            state <- image$state
+            if (is.null(state) || length(state$series) == 0)
+                return(FALSE)
+            df <- do.call(rbind, lapply(state$series, function(s)
+                data.frame(stat = s$label, value = s$values, stringsAsFactors = FALSE)))
+            fences <- do.call(rbind, lapply(state$series, function(s)
+                data.frame(stat = s$label, fence = c(state$labels$f1, state$labels$f2),
+                           value = c(s$f1, s$f2), stringsAsFactors = FALSE)))
+            fences <- fences[is.finite(fences$value), , drop = FALSE]
+            style <- .mk_plot_style(self$options, length(state$series))
+            colors <- .mk_plot_colors(theme)
+            plot <- ggplot2::ggplot(df, ggplot2::aes(x = value)) +
+                ggplot2::geom_histogram(bins = 30, fill = colors$fill, color = colors$line, linewidth = 0.2) +
+                ggplot2::geom_vline(data = fences, ggplot2::aes(xintercept = value, linetype = fence),
+                                    color = colors$alert, linewidth = style$line) +
+                ggplot2::facet_wrap(~ stat, scales = "free", ncol = style$ncol) +
+                ggplot2::labs(x = state$labels$x, y = state$labels$y, linetype = NULL) +
+                ggtheme + .mk_plot_theme(self$options)
+            print(plot)
+            TRUE
+        },
+
+        # ---------------------------------------------------------------------
         # Applied interpretation: what happened, why, what it means, what to
         # do next (texts.R, section "msa").
         # ES: Interpretación aplicada: qué ocurrió, por qué, qué significa,
         # qué hacer ahora (texts.R, sección "msa").
         # ---------------------------------------------------------------------
         .interpret = function(lang, tr, txt, h_scale, ci_scale, hi, z_items, type_z, lb, negative_pairs,
-                              rel, errors, set_range, prep) {
+                              rel, errors, set_range, prep, fit_res = NULL) {
             parts <- character(0)
             label <- .mk_h_label(lang, h_scale)
 
@@ -897,6 +1122,31 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 }
             }
 
+            if (!is.null(fit_res) && isTRUE(self$options$showFit) && length(fit_res$flagged) > 0) {
+                n_flag <- sum(fit_res$flagged, na.rm = TRUE)
+                if (n_flag > 0) {
+                    parts <- c(parts, sprintf(txt("msa", "interp_fit"), as.integer(n_flag), length(fit_res$flagged)))
+                    detail <- sprintf(txt("msa", "interp_fit_stats"), paste(fit_res$counts, collapse = ", "))
+                    if (fit_res$n_stats > 1)
+                        detail <- paste(detail, sprintf(txt("msa", "interp_fit_agree"), fit_res$n_all))
+                    shown <- utils::head(fit_res$rows, 10)
+                    detail <- paste(detail, if (length(fit_res$rows) > 10)
+                        sprintf(txt("msa", "interp_fit_rows_more"), paste(shown, collapse = ", "), length(fit_res$rows) - 10L)
+                    else
+                        sprintf(txt("msa", "interp_fit_rows"), paste(shown, collapse = ", ")))
+                    parts <- c(parts, detail, txt("msa", "interp_fit_next"))
+                    private$.addKey("warnings", sprintf(txt("msa", "key_fit"), as.integer(n_flag)))
+                } else {
+                    parts <- c(parts, txt("msa", "interp_fit_none"))
+                }
+                if (fit_res$excluded > 0)
+                    parts <- c(parts, sprintf(txt("msa", "interp_fit_excluded"), fit_res$excluded))
+                if (fit_res$n_items < 10) {
+                    parts <- c(parts, sprintf(txt("msa", "interp_fit_short"), as.integer(fit_res$n_items)))
+                    private$.addKey("uncertain", sprintf(txt("msa", "key_fit_short"), as.integer(fit_res$n_items)))
+                }
+            }
+
             next_key <- if (!is.na(h_scale) && h_scale >= 0.3 && length(low_items) == 0) "interp_next_ok" else "interp_next_aisp"
             parts <- c(parts, txt("msa", next_key))
             if (!is.null(prep$completed))
@@ -930,13 +1180,33 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (isTRUE(state$ci))
                 plot <- plot + ggplot2::geom_errorbar(ggplot2::aes(ymin = lower, ymax = upper),
                                                       width = 0.25, color = colors$line, linewidth = style$line)
-            plot <- plot + ggplot2::geom_point(size = style$point * 1.4, color = colors$line)
+            sig_on <- isTRUE(self$options$sigColorOn) && !is.null(state$sig) && any(state$sig)
+            if (sig_on) {
+                df$sig <- factor(ifelse(state$sig[match(as.character(df$item), state$data$item)],
+                                        state$sig_label, state$other_label),
+                                 levels = c(state$sig_label, state$other_label))
+                plot$data <- df
+                plot <- plot + ggplot2::geom_point(ggplot2::aes(color = sig), size = style$point * 1.4)
+            } else {
+                plot <- plot + ggplot2::geom_point(size = style$point * 1.4, color = colors$line)
+            }
             if (style$labels)
                 plot <- plot + ggplot2::geom_text(ggplot2::aes(label = formatC(est, format = "f", digits = 2)),
                                                   vjust = -0.9, size = 3)
             plot <- plot + ggplot2::coord_flip(ylim = if (style$full) c(min(0, min(df$lower, na.rm = TRUE)), 1) else NULL) +
                 ggplot2::labs(x = NULL, y = state$labels$x) +
-                ggtheme + .mk_plot_theme(self$options) + ggplot2::theme(legend.position = "none")
+                ggtheme + .mk_plot_theme(self$options)
+            # The color scale goes after jamovi's theme, which brings its own
+            # palette.
+            # ES: La escala de color va después del tema de jamovi, que trae
+            # su propia paleta.
+            if (sig_on)
+                plot <- plot + ggplot2::scale_color_manual(
+                    values = stats::setNames(c(.mk_sig_color(self$options), colors$line),
+                                             c(state$sig_label, state$other_label)),
+                    name = NULL, drop = FALSE)
+            else
+                plot <- plot + ggplot2::theme(legend.position = "none")
             print(plot)
             TRUE
         },

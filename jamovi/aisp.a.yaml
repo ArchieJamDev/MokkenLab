@@ -27,8 +27,14 @@ title: Automated Item Selection
 menuGroup: Mokken Lab
 menuSubgroup: Scaling
 menuTitle: Automated Item Selection (AISP)
-version: '1.0.5'
+version: '1.1.0'
 jas: '1.2'
+
+# mokken counts respondents and has no weights; jamovi replicates each row by
+# its frequency weight (rounded), which is what a frequency weight means here.
+# ES: mokken cuenta personas y no admite pesos; jamovi replica cada fila segun
+# su peso de frecuencia (redondeado), que es lo que significa aqui.
+weightsSupport: auto
 
 description:
     main: >

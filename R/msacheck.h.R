@@ -61,7 +61,9 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             plotLegend = "bottom",
             plotAxisAngle = "a45",
             plotYRange = "full",
-            plotValueLabels = FALSE, ...) {
+            plotValueLabels = FALSE,
+            sigColorOn = FALSE,
+            sigColor = "#d95f02", ...) {
 
             super$initialize(
                 package="MokkenLab",
@@ -395,6 +397,14 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "plotValueLabels",
                 plotValueLabels,
                 default=FALSE)
+            private$..sigColorOn <- jmvcore::OptionBool$new(
+                "sigColorOn",
+                sigColorOn,
+                default=FALSE)
+            private$..sigColor <- jmvcore::OptionColor$new(
+                "sigColor",
+                sigColor,
+                default="#d95f02")
 
             self$.addOption(private$..vars)
             self$.addOption(private$..clusterVar)
@@ -452,6 +462,8 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..plotAxisAngle)
             self$.addOption(private$..plotYRange)
             self$.addOption(private$..plotValueLabels)
+            self$.addOption(private$..sigColorOn)
+            self$.addOption(private$..sigColor)
         }),
     active = list(
         vars = function() private$..vars$value,
@@ -509,7 +521,9 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         plotLegend = function() private$..plotLegend$value,
         plotAxisAngle = function() private$..plotAxisAngle$value,
         plotYRange = function() private$..plotYRange$value,
-        plotValueLabels = function() private$..plotValueLabels$value),
+        plotValueLabels = function() private$..plotValueLabels$value,
+        sigColorOn = function() private$..sigColorOn$value,
+        sigColor = function() private$..sigColor$value),
     private = list(
         ..vars = NA,
         ..clusterVar = NA,
@@ -566,7 +580,9 @@ msacheckOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..plotLegend = NA,
         ..plotAxisAngle = NA,
         ..plotYRange = NA,
-        ..plotValueLabels = NA)
+        ..plotValueLabels = NA,
+        ..sigColorOn = NA,
+        ..sigColor = NA)
 )
 
 msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -581,21 +597,26 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         monoGuide = function() private$.items[["monoGuide"]],
         mono = function() private$.items[["mono"]],
         monoPlot = function() private$.items[["monoPlot"]],
+        monoPlotNote = function() private$.items[["monoPlotNote"]],
         iioGuide = function() private$.items[["iioGuide"]],
         iio = function() private$.items[["iio"]],
         iioClusters = function() private$.items[["iioClusters"]],
         iioHT = function() private$.items[["iioHT"]],
         iioPlot = function() private$.items[["iioPlot"]],
+        iioPlotNote = function() private$.items[["iioPlotNote"]],
         restGuide = function() private$.items[["restGuide"]],
         rest = function() private$.items[["rest"]],
         restPlot = function() private$.items[["restPlot"]],
+        restPlotNote = function() private$.items[["restPlotNote"]],
         pmatGuide = function() private$.items[["pmatGuide"]],
         pmat = function() private$.items[["pmat"]],
         pmatPlot = function() private$.items[["pmatPlot"]],
+        pmatPlotNote = function() private$.items[["pmatPlotNote"]],
         caGuide = function() private$.items[["caGuide"]],
         ca = function() private$.items[["ca"]],
         caW = function() private$.items[["caW"]],
         critPlot = function() private$.items[["critPlot"]],
+        critPlotNote = function() private$.items[["critPlotNote"]],
         interpretation = function() private$.items[["interpretation"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
@@ -808,6 +829,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotCI",
                     "plotAlpha",
                     "plotTransparency")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="monoPlotNote",
+                visible="(checkMono && monoPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="iioGuide",
@@ -1076,6 +1101,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotTransparency")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="iioPlotNote",
+                visible="(checkIIO && iioPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="restGuide",
                 title="How to read the rest-score method",
                 visible="(showGuides && checkRest)"))
@@ -1193,6 +1222,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotTransparency")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="restPlotNote",
+                visible="(checkRest && restPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="pmatGuide",
                 title="How to read the P-matrix method",
                 visible="(showGuides && checkPmatrix)"))
@@ -1307,6 +1340,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotTransparency")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="pmatPlotNote",
+                visible="(checkPmatrix && pmatPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="caGuide",
                 title="How to read conditional association",
                 visible="(showGuides && checkCA)"))
@@ -1403,6 +1440,8 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".plotCrit",
                 visible="(critPlot)",
                 clearWith=list(
+                    "sigColorOn",
+                    "sigColor",
                     "vars",
                     "negItems",
                     "naHandling",
@@ -1450,6 +1489,10 @@ msacheckResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "caCovweight")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="critPlotNote",
+                visible="(critPlot)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="interpretation",
                 title="Applied interpretation"))
             self$add(jmvcore::Html$new(
@@ -1471,7 +1514,7 @@ msacheckBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "msacheck",
-                version = c(1,0,5),
+                version = c(1,1,0),
                 options = options,
                 results = msacheckResults$new(options=options),
                 data = data,
@@ -1548,6 +1591,8 @@ msacheckBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param plotAxisAngle .
 #' @param plotYRange .
 #' @param plotValueLabels .
+#' @param sigColorOn .
+#' @param sigColor .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$cacheStore} \tab \tab \tab \tab \tab a html \cr
@@ -1558,21 +1603,26 @@ msacheckBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$monoGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$mono} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$monoPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$monoPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$iioGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$iio} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$iioClusters} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$iioHT} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$iioPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$iioPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$restGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$rest} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$restPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$restPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$pmatGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$pmat} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pmatPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$pmatPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$caGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$ca} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$caW} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$critPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$critPlotNote} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
@@ -1642,7 +1692,9 @@ msacheck <- function(
     plotLegend = "bottom",
     plotAxisAngle = "a45",
     plotYRange = "full",
-    plotValueLabels = FALSE) {
+    plotValueLabels = FALSE,
+    sigColorOn = FALSE,
+    sigColor = "#d95f02") {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("msacheck requires jmvcore to be installed (restart may be required)")
@@ -1716,7 +1768,9 @@ msacheck <- function(
         plotLegend = plotLegend,
         plotAxisAngle = plotAxisAngle,
         plotYRange = plotYRange,
-        plotValueLabels = plotValueLabels)
+        plotValueLabels = plotValueLabels,
+        sigColorOn = sigColorOn,
+        sigColor = sigColor)
 
     analysis <- msacheckClass$new(
         options = options,

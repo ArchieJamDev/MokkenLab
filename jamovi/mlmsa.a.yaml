@@ -27,8 +27,14 @@ title: Two-Level Mokken Scale Analysis
 menuGroup: Mokken Lab
 menuSubgroup: Two-level data
 menuTitle: Two-Level Mokken Scale Analysis
-version: '1.0.5'
+version: '1.1.0'
 jas: '1.2'
+
+# Rows are ratings nested in subjects: replicating rows would invent raters,
+# so the analysis runs unweighted and jamovi says so.
+# ES: Las filas son calificaciones anidadas en sujetos: replicarlas
+# inventaria evaluadores, asi que el analisis corre sin ponderar.
+weightsSupport: none
 
 description:
     main: >

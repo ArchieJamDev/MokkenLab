@@ -1,3 +1,76 @@
+# MokkenLab 1.1.0 (released 2026-12-25)
+
+New analysis and new options. Requires jamovi 28.14 or later (`minApp:
+28.14.0`); jamovi 2.7 users keep MokkenLab 1.0.5. Existing options are not
+renamed, so analyses saved with 1.0.5 open with the same results.
+
+## New analysis
+
+* **Theoretical Subscales** (Mokken Lab > Scaling). The user assigns items to
+  named subscales (same list pattern as EGAnetLab's theoretical structure)
+  and gets, per subscale, H with standard error and confidence interval, the
+  minimum Hi, reliability (MS), a monotonicity summary and, optionally, the
+  IIO check. Structure checks: Hi of every item with its own and with every
+  other subscale (flags items that fit another subscale better), H between
+  subscales, confirmatory DETECT with ASSI and RATIO (Zhang & Stout, 1999),
+  and agreement with the AISP partition (adjusted Rand index). Subscale
+  totals can be saved as new data columns, and a heat map shows the cross Hi
+  matrix. An item is pointed to another subscale only when it reaches c
+  there, and an item with negative Hi in its own subscale is flagged as
+  possibly reversed (also listed under Points of uncertainty).
+
+## Changes visible to users
+
+* **Person fit in Mokken Scale Analysis.** Normed Guttman errors (Gnormed),
+  U3 and Ht, computed inside the module, with adjusted boxplot cut-offs, a
+  summary table, a distribution plot and optional output variables.
+* **Scores and norms as output variables.** The total score, z score,
+  stanine and percentile rank can be saved to the data set.
+* **Colour for significant results.** The Hi plot of Mokken Scale Analysis
+  and the criterion plot of the scale check can highlight significant results
+  with a colour picked by the user (jamovi 28.14 ColorPicker).
+* **Weights are declared.** AISP and the scale check accept jamovi
+  frequency weights by replicating cases (`weightsSupport: auto`); Mokken
+  Scale Analysis, Multilevel MSA and Theoretical Subscales declare that they
+  do not use them (`weightsSupport: none`), because person-level outputs and
+  multilevel structure cannot be replicated safely.
+
+* **Deeper report texts for the new sections.** Theoretical Subscales gains
+  "How to read each table" blocks (subscale table, item scalability with each
+  subscale, scalability between subscales, confirmatory DETECT, comparison
+  with AISP) and an interpretation with one sentence per subscale, the Hi
+  values behind each suggested move and the reading bands of DETECT. Person
+  fit gains its own "How to read" block and an interpretation that counts the
+  flags by statistic, says how many respondents every statistic flags, lists
+  their rows, explains why extreme total scores have no value, warns about
+  low power on short scales and proposes a with/without comparison.
+* **Every plot is explained.** Under each of the 16 plots of the module a
+  "How to read this plot" block says how to read it and what this plot shows
+  (for example the weakest item, the pairs with negative Hij, the respondents
+  beyond the fence or the items with serious violations).
+* **LCRC is the same on every run.** The latent class model behind LCRC
+  starts from random values; MokkenLab now fixes its seed (restoring R's
+  random state afterwards) and reports it in the reproducibility record.
+* The interpretation of a low confirmatory DETECT no longer suggests that a
+  total score is better: it asks to weigh DETECT against the scalability
+  between subscales and to declare reversed items first.
+* A fence that lies outside the observed range (for example the
+  skew-adjusted fence of O+) now carries a footnote saying it cannot flag
+  anyone.
+* Numbers that round to zero are printed as 0.00 instead of -0.00 in the
+  summaries and interpretations.
+* **Two simulated example datasets** in the Data Library: subscales with a
+  misassigned item and random responders, and dichotomous items with reversed
+  Guttman patterns. `data/README.md` lists what each analysis should find.
+
+## Internal changes
+
+* New `R/nirt-helpers.R` (Hi by subscale, H between subscales, confirmatory
+  DETECT, adjusted Rand index, person fit, medcouple and adjusted boxplot
+  fences), checked against mokken and sirt in `tests/testthat`.
+* The CI installs jmvcore from jamovi's repository (OptionColor) and sirt for
+  the DETECT check.
+
 # MokkenLab 1.0.5 (released 2026-11-29, DOI 10.5281/zenodo.24648390)
 
 Cleanup from the jamovi module audit of 1.0.4 (2026-11-28). No option is

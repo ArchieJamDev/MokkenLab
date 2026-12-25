@@ -332,6 +332,10 @@ items:
       - plotYRange
       - plotValueLabels
 
+  - name: bootPlotNote
+    type: Html
+    visible: (lbMode:single && bootStability && bootPlot)
+
   - name: sequenceGuide
     title: How to read the sequence of lower bounds
     type: Html
@@ -468,6 +472,10 @@ items:
       - testHi
       - startSet
 
+  - name: scalePlotNote
+    type: Html
+    visible: (lbMode:single && scalePlot)
+
   - name: sequencePlot
     title: Scale membership across lower bounds
     type: Image
@@ -510,6 +518,10 @@ items:
       - typeZ
       - testHi
       - startSet
+
+  - name: sequencePlotNote
+    type: Html
+    visible: (lbMode:sequence && sequencePlot)
 
   - name: interpretation
     title: Applied interpretation

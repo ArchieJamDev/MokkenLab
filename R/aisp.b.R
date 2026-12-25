@@ -401,6 +401,9 @@ aispClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         sprintf(.("Unscalable: %s"), paste(unscalable, collapse = ", ")) else NULL,
                     labels = list(x = .("Item scalability within its scale (Hi)"),
                                   color = .("Scale"), bound = .("Lower bound c"))))
+                w <- scaled[which.min(as.numeric(hi_in_scale[scaled]))]
+                self$results$scalePlotNote$setContent(.mk_plot_note(lang, "scale", sprintf(txt("plots", "scale_fact"),
+                    length(scale_ids), w, as.character(scale_of[w]), .mk_fmt_num(hi_in_scale[w], 2))))
             }
 
             # Interpretation.
@@ -468,6 +471,10 @@ aispClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     data = long, items = items,
                     labels = list(x = .("Lower bound c"), fill = .("Scale"),
                                   unscalable = .("Unscalable"))))
+                first <- 1L; last <- length(lbs)
+                self$results$sequencePlotNote$setContent(.mk_plot_note(lang, "sequence", sprintf(txt("plots", "sequence_fact"),
+                    .mk_fmt_num(lbs[first], 2), n_scales[first], as.integer(sum(partition[, first] == 0)),
+                    .mk_fmt_num(lbs[last], 2), n_scales[last], as.integer(sum(partition[, last] == 0)))))
             }
 
             # Reading the pattern: one scale whose items drop out as c rises
@@ -551,6 +558,9 @@ aispClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       p = ifelse(grid$i == grid$j, NA_real_, boot$co[cbind(grid$i, grid$j)]),
                                       stringsAsFactors = FALSE),
                     items = order_items, labels = list(fill = .("Same scale"))))
+                up <- boot$co[upper.tri(boot$co)]
+                self$results$bootPlotNote$setContent(.mk_plot_note(lang, "boot", sprintf(txt("plots", "boot_fact"),
+                    as.integer(sum(up > 0.2 & up < 0.8, na.rm = TRUE)), length(up))))
             }
             res$warnings
         },

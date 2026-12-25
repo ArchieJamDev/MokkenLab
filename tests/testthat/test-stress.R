@@ -66,6 +66,41 @@ test_that("bundled datasets run end to end", {
     expect_equal(nrow(c3$results$iioClusters$asDF), 6)
 })
 
+test_that("simulated datasets give the answers documented in data/README.md", {
+    dir <- file.path(testthat::test_path("..", ".."), "data")
+    skip_if_not(file.exists(file.path(dir, "mokkenlab_sim_subscales.csv")))
+    sim <- utils::read.csv(file.path(dir, "mokkenlab_sim_subscales.csv"))
+    s <- list(list(label = "A", vars = paste0("A", 1:4)), list(label = "B", vars = paste0("B", 1:4)),
+              list(label = "C", vars = paste0("C", 1:4)))
+    a <- runAnalysis("subscales", sim, subscales = s, negItems = "C2", showDetect = TRUE)
+    cross <- a$results$crossHi$asDF
+    expect_equal(cross$item[cross$verdict != cross$verdict[1]], "B4")
+    expect_gt(a$results$detect$asDF$detect[2], a$results$detect$asDF$detect[1])
+    # Without declaring C2 as reversed, C2 is the only item flagged as
+    # possibly reversed, and C3/C4 are not sent to a subscale where they also
+    # stay below c; only B4 reaches c elsewhere.
+    b <- runAnalysis("subscales", sim, subscales = s, showDetect = FALSE)
+    cross <- b$results$crossHi$asDF
+    expect_match(cross$verdict[cross$item == "C2"], "reversed")
+    expect_equal(cross$item[grepl("better", cross$verdict)], "B4")
+    expect_false(any(grepl("-0.00", b$results$keySummary$content, fixed = TRUE)))
+    expect_match(b$results$keySummary$content, "C2")
+    g <- runAnalysis("subscales", sim, subscales = s, negItems = "C2", showGuides = TRUE, showDetect = TRUE,
+                     showAisp = TRUE)
+    for (name in c("scalesGuide", "crossGuide", "betweenGuide", "detectGuide", "aispGuide"))
+        expect_true(nzchar(g$results[[name]]$content), info = name)
+    expect_match(g$results$interpretation$content, "weakest item is B4")
+    pf <- utils::read.csv(file.path(dir, "mokkenlab_sim_personfit.csv"))
+    fit <- MokkenLab:::.mk_person_fit(as.matrix(pf[, -(1:2)]), 0)
+    fences <- MokkenLab:::.mk_fences(fit$Ht)
+    expect_true(all(fit$Ht[pf$aberrant == 1] < fences$lower2))
+    m <- runAnalysis("msa", pf, vars = names(pf)[-(1:2)], showFit = TRUE, fitHt = TRUE, showGuides = TRUE,
+                     showErrors = TRUE, errorsOplus = TRUE)
+    expect_true(nzchar(m$results$fitGuide$content))
+    expect_match(m$results$interpretation$content, "flagged by every statistic")
+    expect_match(m$results$interpretation$content, "no person-fit value")
+})
+
 test_that("an entirely empty dataset stops with a MokkenLab message", {
     empty <- edgeScaleData()[0, ]
     for (name in c("msa", "aisp", "msacheck"))

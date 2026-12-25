@@ -131,7 +131,7 @@ children:
             name: relIRC
             enable: (showReliability)
   - type: CollapseBox
-    label: Outliers
+    label: Outliers and Person Fit
     collapsed: true
     children:
       - type: CheckBox
@@ -150,6 +150,27 @@ children:
         name: gplusOV
       - type: Output
         name: oplusOV
+      - type: CheckBox
+        name: showFit
+        children:
+          - type: CheckBox
+            name: fitGnormed
+            enable: (showFit)
+          - type: CheckBox
+            name: fitU3
+            enable: (showFit)
+          - type: CheckBox
+            name: fitHt
+            enable: (showFit)
+          - type: CheckBox
+            name: fitPlot
+            enable: (showFit)
+      - type: Output
+        name: gnormedOV
+      - type: Output
+        name: u3OV
+      - type: Output
+        name: htOV
   - type: CollapseBox
     label: Bounds and Norms
     collapsed: true
@@ -179,6 +200,14 @@ children:
           - type: CheckBox
             name: normsPercentiles
             enable: (showNorms)
+      - type: Output
+        name: totalOV
+      - type: Output
+        name: zOV
+      - type: Output
+        name: sta9OV
+      - type: Output
+        name: percOV
   - type: CollapseBox
     label: Plots
     collapsed: true
@@ -220,3 +249,9 @@ children:
         name: plotYRange
       - type: CheckBox
         name: plotValueLabels
+      - type: CheckBox
+        name: sigColorOn
+        children:
+          - type: ColorPicker
+            name: sigColor
+            enable: (sigColorOn)

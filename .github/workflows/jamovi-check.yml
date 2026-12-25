@@ -38,6 +38,8 @@ jobs:
         run: |
           Rscript -e "install.packages(c('remotes', 'rcmdcheck'), repos = 'https://cloud.r-project.org')"
           Rscript -e "install.packages('jmvtools', repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'))"
+          # ColorPicker needs OptionColor (jamovi 28.14), absent from CRAN jmvcore.
+          Rscript -e "remotes::install_github('jamovi/jamovi', subdir = 'jmvcore', upgrade = 'never')"
           Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
           Rscript -e "jmvtools::check()"
 
@@ -50,6 +52,9 @@ jobs:
       # de casos límite. Una marca verde prueba así que cada análisis degrada
       # con elegancia ante las entradas patológicas cubiertas allí (mismo
       # diseño que AssumptionsLab).
+      - name: Install sirt for the DETECT check
+        run: Rscript -e "install.packages('sirt', repos = 'https://cloud.r-project.org')"
+
       - name: Install MokkenLab and run the edge-case test suite
         # Failures are also emitted as workflow annotations (::error::), so
         # they can be read from the PR's Checks tab and the API without
@@ -100,6 +105,8 @@ jobs:
       - name: Install dependencies
         run: |
           Rscript -e "install.packages('remotes', repos = 'https://cloud.r-project.org')"
+          # ColorPicker needs OptionColor (jamovi 28.14), absent from CRAN jmvcore.
+          Rscript -e "remotes::install_github('jamovi/jamovi', subdir = 'jmvcore', upgrade = 'never')"
           Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
 
       - name: Install MokkenLab and run the edge-case test suite

@@ -458,6 +458,10 @@ items:
       - plotYRange
       - plotValueLabels
 
+  - name: levelPlotNote
+    type: Html
+    visible: (levelPlot)
+
   - name: interpretation
     title: Applied interpretation
     type: Html

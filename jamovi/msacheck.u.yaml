@@ -239,3 +239,9 @@ children:
         name: plotYRange
       - type: CheckBox
         name: plotValueLabels
+      - type: CheckBox
+        name: sigColorOn
+        children:
+          - type: ColorPicker
+            name: sigColor
+            enable: (sigColorOn)

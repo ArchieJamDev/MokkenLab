@@ -1,16 +1,22 @@
 # MokkenLab example datasets
 
-Four datasets ship with the module. In jamovi they appear under
+Six datasets ship with the module. In jamovi they appear under
 **File › Open › Data Library › Mokken Lab** once the module is installed.
-All four come from the mokken R package (version 3.1.2, GPL ≥ 2, compatible
+Four come from the mokken R package (version 3.1.2, GPL ≥ 2, compatible
 with MokkenLab's GPL-3); [`data-raw/prepare_dataset.R`](../data-raw/prepare_dataset.R)
-rebuilds every file from it. Nothing is recoded, imputed or removed.
+rebuilds every file from it. Nothing is recoded, imputed or removed. The two
+`mokkenlab_sim_*` files are simulated with a known answer, so the new
+analyses of version 1.1.0 can be checked;
+[`data-raw/simulate_datasets.R`](../data-raw/simulate_datasets.R) rebuilds
+them (seed 20261225).
 
 | File | Rows × columns | Use it for |
 |---|---|---|
 | `mokkenlab_ds14.csv` | 541 × 16 | Polytomous items (0-4), real missing data (two-way imputation), negatively worded items (Si1, Si3), two subscales (automated item selection), groups by sex |
 | `mokkenlab_transreas.csv` | 425 × 13 | Dichotomous items (correlation bounds), groups by school grade |
 | `mokkenlab_autonomy.csv` | 259 × 8 | Two-level data: students (raters) nested in 14 teachers (subjects) |
+| `mokkenlab_sim_subscales.csv` | 500 × 16 | Theoretical subscales with a misassigned item, confirmatory DETECT, person fit, frequency weights, saved scores and norms |
+| `mokkenlab_sim_personfit.csv` | 400 × 12 | Person fit on dichotomous items (Gnormed, U3, Ht) |
 | `mokkenlab_trog.csv` | 210 × 80 | Clustered items: 20 clusters of four (a1-a4 ... t1-t4); invariant ordering of item clusters |
 
 ## `mokkenlab_ds14.csv`
@@ -42,6 +48,46 @@ clustered-item example of Koopman and Braeken for investigating the ordering
 structure of a test: in **Model Assumptions**, tick Invariant item ordering,
 untick Backward item selection and choose Item order **Fixed, clusters of
 consecutive items** with 4 items per cluster.
+
+## `mokkenlab_sim_subscales.csv`
+
+Simulated from three correlated latent traits (r = .30) with a graded
+logistic model: items `A1`-`A4`, `B1`-`B4` and `C1`-`C4`, scored 0-4. Two
+traps are built in: **`B4` is generated from trait A**, not B, and **`C2` is
+reversed** (declare it under Negatively worded items). Twenty respondents
+answer at random; `aberrant` = 1 marks them. `weight` (1-3) is a frequency
+weight and `sex` a grouping variable.
+
+What to expect in **Theoretical Subscales** with A = A1-A4, B = B1-B4,
+C = C1-C4 and C2 reversed (values from the 1.1.0 code):
+
+- H: A ≈ .62 and C ≈ .59 (strong), B ≈ .42 (moderate), with minimum Hi in B
+  of .18, which is item B4.
+- Cross Hi: every item fits its subscale except `B4`, flagged "Below c;
+  scales better with A" (Hi .64 with A, .18 with B).
+- DETECT: theoretical partition ≈ 15.9 (ASSI .79, RATIO .77); the AISP
+  partition reaches ≈ 20.5 with ASSI = RATIO = 1. AISP puts B4 in scale 1
+  with the A items.
+- Moving `B4` to subscale A makes the theoretical partition match AISP
+  (DETECT ≈ 20.5, ASSI = RATIO = 1).
+- Person fit in Mokken Scale Analysis on A1-A4 and B4: Gnormed flags about
+  half of the 20 random responders. With five items some random patterns look
+  consistent by chance, which is the honest limit of person fit on short
+  scales.
+
+## `mokkenlab_sim_personfit.csv`
+
+Simulated from one trait with ten dichotomous items `D01`-`D10` of rising
+difficulty. Fifteen respondents (`aberrant` = 1) keep their number-correct
+score but pass the hardest items and fail the easiest ones (a reversed
+Guttman pattern).
+
+What to expect in **Mokken Scale Analysis** with all ten items and person fit
+on: Gnormed, U3 and Ht each flag all 15 reversed patterns beyond the extreme
+cut-off (Gnormed 15, U3 15, Ht 15 below −0.18), plus a few ordinary
+respondents beyond the mild cut-off. Ht of the reversed patterns is about
+−0.8, against a median of about 0.71 for the rest. Respondents with all
+items wrong or all right have no person-fit value.
 
 ## References
 

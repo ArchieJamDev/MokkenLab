@@ -215,6 +215,10 @@
     x <- .mk_clean_num(x)
     if (is.na(x))
         return(missing)
+    # Values that round to zero print as 0, never as "-0.00".
+    # ES: Los valores que redondean a cero se muestran como 0, nunca "-0.00".
+    if (round(x, digits) == 0)
+        x <- 0
     formatC(x, format = "f", digits = digits)
 }
 
@@ -250,6 +254,24 @@
     base <- if (!is.null(theme$color) && length(theme$color) >= 1) theme$color[1] else "#333333"
     accent <- if (!is.null(theme$fill) && length(theme$fill) >= 2) theme$fill[2] else "#6B9DE8"
     list(line = base, fill = accent, alert = "#C0392B")
+}
+
+# -----------------------------------------------------------------------------
+# .mk_sig_color()
+#
+# Input: options - the analysis options (sigColor; jamovi 28.14 Color option).
+# Output: the #rrggbb color the user chose for significant results, or the
+#   option's default when the value is not a #rrggbb string (PLSsemLab's
+#   .pl_sig_color()).
+# ES: Salida: el color #rrggbb que el usuario eligió para los resultados
+#   significativos, o el valor por defecto de la opción si el valor no es
+#   una cadena #rrggbb.
+# -----------------------------------------------------------------------------
+.mk_sig_color <- function(options) {
+    v <- tryCatch(options$sigColor, error = function(e) NULL)
+    if (!is.character(v) || length(v) != 1 || !grepl("^#[0-9a-fA-F]{6}$", v))
+        return("#d95f02")
+    v
 }
 
 # -----------------------------------------------------------------------------
@@ -595,6 +617,27 @@
 # -----------------------------------------------------------------------------
 .mk_guide_block <- function(lang, key) {
     .mk_html_block(.mk_text(lang, "guide_titles", key), .mk_html_list(.mk_text(lang, "guide", key)), raw = TRUE)
+}
+
+# Runs `expr` with a fixed random seed and restores R's random state after,
+# so a result that depends on random starts is the same on every run.
+# ES: Ejecuta `expr` con una semilla fija y restaura después el estado
+# aleatorio de R, para que un resultado que depende de inicios aleatorios sea
+# el mismo en cada ejecución.
+.mk_with_seed <- function(seed, expr) {
+    had_seed <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
+    old_seed <- if (had_seed) get(".Random.seed", envir = globalenv()) else NULL
+    on.exit(if (had_seed) assign(".Random.seed", old_seed, envir = globalenv())
+            else if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+                rm(".Random.seed", envir = globalenv()))
+    set.seed(seed)
+    expr
+}
+
+.mk_plot_note <- function(lang, key, facts = character(0)) {
+    # Reading of one plot: how to read it, then what this plot shows.
+    # ES: Lectura de un gráfico: cómo leerlo y luego qué muestra este.
+    .mk_html_block(.mk_text(lang, "common", "plot_note_title"), c(.mk_text(lang, "plot_read", key), facts))
 }
 
 .mk_interpretation <- function(lang, parts) {
@@ -1228,3 +1271,7 @@
     list(together = together, same = same / done, unscalable = unscalable / done, co = co,
          exact = exact / done, failed = failed, done = done, reps = reps)
 }
+
+# Fixed seed of the latent class model behind LCRC (see .mk_with_seed()).
+# ES: Semilla fija del modelo de clases latentes de LCRC.
+.mk_lcrc_seed <- 20240618L
