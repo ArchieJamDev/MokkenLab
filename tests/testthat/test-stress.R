@@ -77,8 +77,8 @@ test_that("simulated datasets give the answers documented in data/README.md", {
     expect_equal(cross$item[cross$verdict != cross$verdict[1]], "B4")
     expect_gt(a$results$detect$asDF$detect[2], a$results$detect$asDF$detect[1])
     pf <- utils::read.csv(file.path(dir, "mokkenlab_sim_personfit.csv"))
-    fit <- .mk_person_fit(as.matrix(pf[, -(1:2)]), 0)
-    fences <- .mk_fences(fit$Ht)
+    fit <- MokkenLab:::.mk_person_fit(as.matrix(pf[, -(1:2)]), 0)
+    fences <- MokkenLab:::.mk_fences(fit$Ht)
     expect_true(all(fit$Ht[pf$aberrant == 1] < fences$lower2))
 })
 
