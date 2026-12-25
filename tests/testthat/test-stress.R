@@ -76,6 +76,15 @@ test_that("simulated datasets give the answers documented in data/README.md", {
     cross <- a$results$crossHi$asDF
     expect_equal(cross$item[cross$verdict != cross$verdict[1]], "B4")
     expect_gt(a$results$detect$asDF$detect[2], a$results$detect$asDF$detect[1])
+    # Without declaring C2 as reversed, C2 is the only item flagged as
+    # possibly reversed, and C3/C4 are not sent to a subscale where they also
+    # stay below c; only B4 reaches c elsewhere.
+    b <- runAnalysis("subscales", sim, subscales = s, showDetect = FALSE)
+    cross <- b$results$crossHi$asDF
+    expect_match(cross$verdict[cross$item == "C2"], "reversed")
+    expect_equal(cross$item[grepl("better", cross$verdict)], "B4")
+    expect_false(any(grepl("-0.00", b$results$keySummary$content, fixed = TRUE)))
+    expect_match(b$results$keySummary$content, "C2")
     pf <- utils::read.csv(file.path(dir, "mokkenlab_sim_personfit.csv"))
     fit <- MokkenLab:::.mk_person_fit(as.matrix(pf[, -(1:2)]), 0)
     fences <- MokkenLab:::.mk_fences(fit$Ht)

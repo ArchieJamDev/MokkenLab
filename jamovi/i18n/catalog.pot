@@ -4727,3 +4727,15 @@ msgstr ""
 #: R/texts.R
 msgid "Weak multidimensionality"
 msgstr ""
+
+#: R/texts.R
+msgid "Negative Hi in its subscale; check whether it is reversed"
+msgstr ""
+
+#: R/texts.R
+msgid "Items with negative Hi in their own subscale (%d): %s. A negative Hi means the item orders respondents against the rest of its subscale; the most common cause is a negatively worded item not declared under Negatively worded items."
+msgstr ""
+
+#: R/texts.R
+msgid "Negative Hi in the own subscale (%s): check whether these items are negatively worded and should be declared as such."
+msgstr ""

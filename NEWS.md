@@ -15,7 +15,9 @@ renamed, so analyses saved with 1.0.5 open with the same results.
   subscales, confirmatory DETECT with ASSI and RATIO (Zhang & Stout, 1999),
   and agreement with the AISP partition (adjusted Rand index). Subscale
   totals can be saved as new data columns, and a heat map shows the cross Hi
-  matrix.
+  matrix. An item is pointed to another subscale only when it reaches c
+  there, and an item with negative Hi in its own subscale is flagged as
+  possibly reversed (also listed under Points of uncertainty).
 
 ## Changes visible to users
 
@@ -33,6 +35,8 @@ renamed, so analyses saved with 1.0.5 open with the same results.
   do not use them (`weightsSupport: none`), because person-level outputs and
   multilevel structure cannot be replicated safely.
 
+* Numbers that round to zero are printed as 0.00 instead of -0.00 in the
+  summaries and interpretations.
 * **Two simulated example datasets** in the Data Library: subscales with a
   misassigned item and random responders, and dichotomous items with reversed
   Guttman patterns. `data/README.md` lists what each analysis should find.

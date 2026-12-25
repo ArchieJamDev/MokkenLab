@@ -215,6 +215,10 @@
     x <- .mk_clean_num(x)
     if (is.na(x))
         return(missing)
+    # Values that round to zero print as 0, never as "-0.00".
+    # ES: Los valores que redondean a cero se muestran como 0, nunca "-0.00".
+    if (round(x, digits) == 0)
+        x <- 0
     formatC(x, format = "f", digits = digits)
 }
 

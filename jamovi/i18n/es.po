@@ -5683,3 +5683,15 @@ msgstr "Violaciones"
 #: R/texts.R
 msgid "Weak multidimensionality"
 msgstr "Multidimensionalidad débil"
+
+#: R/texts.R
+msgid "Negative Hi in its subscale; check whether it is reversed"
+msgstr "Hi negativo en su subescala; compruebe si es un ítem inverso"
+
+#: R/texts.R
+msgid "Items with negative Hi in their own subscale (%d): %s. A negative Hi means the item orders respondents against the rest of its subscale; the most common cause is a negatively worded item not declared under Negatively worded items."
+msgstr "Ítems con Hi negativo en su propia subescala (%d): %s. Un Hi negativo significa que el ítem ordena a los encuestados en sentido contrario al resto de su subescala; la causa más común es un ítem redactado en negativo que no se declaró en Ítems redactados en negativo."
+
+#: R/texts.R
+msgid "Negative Hi in the own subscale (%s): check whether these items are negatively worded and should be declared as such."
+msgstr "Hi negativo en la propia subescala (%s): compruebe si estos ítems están redactados en negativo y deben declararse como tales."

@@ -406,17 +406,26 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .fillCross = function(lang, tr, txt, items, membership, cross, st, c_bound) {
             low <- character(0)
             other <- character(0)
+            negative <- character(0)
             for (i in seq_along(items)) {
                 own_k <- match(membership[i], st$labels)
                 own_h <- cross[i, own_k]
                 rest <- cross[i, -own_k]
                 best_k <- if (length(rest) > 0 && any(is.finite(rest))) setdiff(seq_along(st$labels), own_k)[which.max(rest)] else NA
-                better <- !is.na(best_k) && is.finite(own_h) && cross[i, best_k] > own_h
+                # Another subscale is suggested only when the item reaches c
+                # there; a higher Hi that is still below c is no reason to move it.
+                # ES: Solo se sugiere otra subescala si el ítem alcanza c en
+                # ella; un Hi mayor pero aún bajo c no justifica moverlo.
+                better <- !is.na(best_k) && is.finite(own_h) && cross[i, best_k] > own_h &&
+                    cross[i, best_k] >= c_bound
                 is_low <- is.finite(own_h) && own_h < c_bound
+                is_negative <- is.finite(own_h) && own_h < 0
                 if (is_low) low <- c(low, items[i])
                 if (better) other <- c(other, items[i])
+                if (is_negative) negative <- c(negative, items[i])
                 verdict <- if (is_low && better) sprintf(txt("subscales", "fit_low_other"), st$labels[best_k])
                            else if (better) sprintf(txt("subscales", "fit_other"), st$labels[best_k])
+                           else if (is_negative) txt("subscales", "fit_negative")
                            else if (is_low) txt("subscales", "fit_low")
                            else txt("subscales", "fit_ok")
                 if (isTRUE(self$options$showCrossHi)) {
@@ -428,7 +437,7 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             if (isTRUE(self$options$showCrossHi))
                 self$results$crossHi$setNote("cross", txt("subscales", "cross_note"))
-            list(low = low, other = other)
+            list(low = low, other = other, negative = negative)
         },
 
         # ---------------------------------------------------------------------
@@ -495,6 +504,12 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 parts <- c(parts, sprintf(txt("subscales", "interp_items_other"), length(items_eval$other),
                                           paste(items_eval$other, collapse = ", ")))
                 private$.addKey("warnings", sprintf(txt("subscales", "key_items_other"), length(items_eval$other)))
+            }
+            if (length(items_eval$negative) > 0) {
+                parts <- c(parts, sprintf(txt("subscales", "interp_items_negative"), length(items_eval$negative),
+                                          paste(items_eval$negative, collapse = ", ")))
+                private$.addKey("uncertain", sprintf(txt("subscales", "key_items_negative"),
+                                                     paste(items_eval$negative, collapse = ", ")))
             }
             if (length(items_eval$low) == 0 && length(items_eval$other) == 0)
                 parts <- c(parts, sprintf(txt("subscales", "interp_items_ok"), f2(c_bound)))
