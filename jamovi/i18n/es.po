@@ -1404,8 +1404,8 @@ msgstr "Cómo leer las cotas de correlación"
 #: mlmsa/options/showGuides.title
 #: msa/options/showGuides.title
 #: msacheck/options/showGuides.title
-msgid "How to read each table"
-msgstr "Cómo leer cada tabla"
+msgid "Help texts"
+msgstr "Ayudas"
 
 #: R/texts.R
 #: msa/results/errorsGuide.title
@@ -3184,7 +3184,7 @@ msgstr ""
 #: msa/ui[1].label
 #: msacheck/ui[1].label
 msgid "Report Content"
-msgstr "Contenido del informe"
+msgstr "Contenido del reporte"
 
 #: R/shared-helpers.R
 #: aisp/results/reproducibility.title
@@ -5875,6 +5875,10 @@ msgstr "Un DETECT tan bajo significa que las covarianzas condicionales entre sub
 #: R/texts.R
 msgid "How to read this plot"
 msgstr "Cómo leer este gráfico"
+
+#: R/texts.R
+msgid "What this plot shows"
+msgstr "Qué muestra este gráfico"
 
 #: R/texts.R
 msgid "Each point is the Hi of one item, ordered from lowest to highest, with its confidence interval when intervals are shown. The dashed line marks the lower bound and the shaded zone below it holds the items that do not reach the criterion. Highlighted points, when the colour option is on, are the items whose Hi is significantly above the tested value."

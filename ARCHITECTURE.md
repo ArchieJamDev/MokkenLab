@@ -610,9 +610,9 @@ están expuestos, y `color` lo cubre la paleta de jamovi.
 # 11. Methodological Library
 
 Teaching lives inside every analysis rather than in a separate library
-analysis: each table is preceded by a "How to read" block (option "How to
-read each table" in the Report Content box, off by default so the output
-stays compact) that says what the statistic measures, how
+analysis: each table is preceded by a "How to read" block (option "Help texts" in the Report Content box, which also shows the fixed
+"How to read this plot" paragraph under each plot; off by default so the
+output stays compact) that says what the statistic measures, how
 it works, what values to expect and the most common misreading; an "About
 your choices" block explains every decision currently selected and when an
 alternative fits better; and the interpretation answers the four questions

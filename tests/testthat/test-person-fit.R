@@ -85,9 +85,22 @@ test_that("every plot carries its reading, and LCRC is the same on every run", {
     items <- names(D)[-(1:2)]
     m <- runAnalysis("msa", D, vars = items, hiPlot = TRUE, hijPlot = TRUE, showErrors = TRUE, errorsPlot = TRUE,
                      showFit = TRUE, fitPlot = TRUE, showNorms = TRUE, normsPlot = TRUE)
+    # Without "Help texts" each plot keeps only what it shows in these data;
+    # with it, the fixed reading comes first.
+    # ES: Sin "Ayudas" cada gráfico conserva solo lo que muestra con estos
+    # datos; con ella, primero va la lectura fija.
+    for (name in c("hiPlotNote", "hijPlotNote", "errorsPlotNote", "fitPlotNote", "normsPlotNote")) {
+        expect_match(m$results[[name]]$content, "What this plot shows", info = name)
+        expect_no_match(m$results[[name]]$content, "How to read this plot", info = name)
+    }
+    expect_no_match(m$results$hiPlotNote$content, "Each point is the Hi of one item")
+    mh <- runAnalysis("msa", D, vars = items, hiPlot = TRUE, hijPlot = TRUE, showErrors = TRUE, errorsPlot = TRUE,
+                      showFit = TRUE, fitPlot = TRUE, showNorms = TRUE, normsPlot = TRUE, showGuides = TRUE)
     for (name in c("hiPlotNote", "hijPlotNote", "errorsPlotNote", "fitPlotNote", "normsPlotNote"))
-        expect_match(m$results[[name]]$content, "How to read this plot", info = name)
-    ck <- runAnalysis("msacheck", D, vars = items, checkMono = TRUE, monoPlot = TRUE, critPlot = TRUE)
+        expect_match(mh$results[[name]]$content, "How to read this plot", info = name)
+    expect_match(mh$results$hiPlotNote$content, "Each point is the Hi of one item")
+    ck <- runAnalysis("msacheck", D, vars = items, checkMono = TRUE, monoPlot = TRUE, critPlot = TRUE,
+                      showGuides = TRUE)
     expect_match(ck$results$monoPlotNote$content, "response function")
     expect_match(ck$results$critPlotNote$content, "highest Crit")
     r1 <- runAnalysis("msa", D, vars = items, showReliability = TRUE, relLCRC = TRUE)$results$reliability$asDF

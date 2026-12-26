@@ -76,6 +76,7 @@
         warnings_title = .("Messages from MokkenLab"),
         interp_title = .("Applied interpretation"),
         plot_note_title = .("How to read this plot"),
+        plot_facts_title = .("What this plot shows"),
         key_failed = .("%s: could not be computed, see the footnote of that table. Results that could not be computed are not evidence in favor of the scale."),
         not_computable = .("Not computable"),
         h_unscalable = .("unscalable (H < .30)"),

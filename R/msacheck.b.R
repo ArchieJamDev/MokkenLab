@@ -277,7 +277,7 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     facts <- sprintf(txt("plots", "crit_top"), top$item, top$check, .mk_fmt_num(top$crit, 0))
                     if (length(serious) > 0)
                         facts <- c(facts, sprintf(txt("plots", "check_serious"), paste(serious, collapse = ", ")))
-                    self$results$critPlotNote$setContent(.mk_plot_note(lang, "crit", facts))
+                    self$results$critPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "crit", facts))
                 }
             }
 
@@ -404,7 +404,7 @@ msacheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             if (is.finite(n_plot) && is.finite(n_items) && n_plot < n_items)
                 facts <- c(facts, sprintf(txt("plots", "check_subset"), as.integer(n_plot), as.integer(n_items)))
-            self$results[[paste0(name, "Note")]]$setContent(.mk_plot_note(lang, key, facts))
+            self$results[[paste0(name, "Note")]]$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, key, facts))
         },
 
         .fillViolations = function(table, summ, lang, level_label = NULL, prefix = "", check = NULL) {

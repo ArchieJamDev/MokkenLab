@@ -293,7 +293,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (isTRUE(self$options$showZ) && !is.null(zfit))
                     facts <- c(facts, sprintf(txt("plots", "hi_sig"), as.integer(sum(is.finite(z_items) &
                         stats::pnorm(z_items, lower.tail = FALSE) < 0.05))))
-                self$results$hiPlotNote$setContent(.mk_plot_note(lang, "hi", facts))
+                self$results$hiPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "hi", facts))
             }
             if (isTRUE(self$options$hiPlot))
                 self$results$hiPlot$setState(list(
@@ -402,7 +402,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     n_neg <- sum(hij[up] < 0)
                     fact <- if (n_neg > 0) sprintf(txt("plots", "hij_neg"), as.integer(n_neg), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
                             else sprintf(txt("plots", "hij_min"), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
-                    self$results$hijPlotNote$setContent(.mk_plot_note(lang, "hij", fact))
+                    self$results$hijPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "hij", fact))
                 }
             }
             if (isTRUE(self$options$showHij)) {
@@ -611,7 +611,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (any(is.finite(rng))) {
                     it <- items[which.max(rng)]
                     v <- long$est[long$item == it & is.finite(long$est)]
-                    self$results$groupPlotNote$setContent(.mk_plot_note(lang, "group",
+                    self$results$groupPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "group",
                         sprintf(txt("plots", "group_gap"), it, .mk_fmt_num(min(v), 2), .mk_fmt_num(max(v), 2))))
                 }
             }
@@ -748,7 +748,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                   u1 = .("Tukey fence (U1)"),
                                   u2 = .("Skew-adjusted fence (U2)"))))
             if (isTRUE(self$options$showErrors) && isTRUE(self$options$errorsPlot) && length(out) > 0)
-                self$results$errorsPlotNote$setContent(.mk_plot_note(lang, "errors", sprintf(txt("plots", "errors_n"),
+                self$results$errorsPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "errors", sprintf(txt("plots", "errors_n"),
                     paste(vapply(out, function(s) sprintf("%s %d", s$label,
                         if (is.finite(s$u2)) as.integer(sum(s$values > s$u2, na.rm = TRUE)) else 0L), ""),
                         collapse = "; "))))
@@ -898,7 +898,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 med <- sc[which.min(abs(nr$perc[, 1] - 50))]
                 width <- nr$perc[, 4] - nr$perc[, 3]
                 w <- which.max(width)
-                self$results$normsPlotNote$setContent(.mk_plot_note(lang, "norms", if (length(w) == 1)
+                self$results$normsPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "norms", if (length(w) == 1)
                     sprintf(txt("plots", "norms_fact"), as.character(med), as.character(sc[w]),
                             .mk_fmt_num(nr$perc[w, 3], 1), .mk_fmt_num(nr$perc[w, 4], 1)) else character(0)))
             }
@@ -1014,7 +1014,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$fitPlot$setState(list(series = series, labels = list(
                     x = .("Value"), y = .("Respondents"),
                     f1 = .("Tukey fence"), f2 = .("Adjusted fence"))))
-                self$results$fitPlotNote$setContent(.mk_plot_note(lang, "fit",
+                self$results$fitPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "fit",
                     sprintf(txt("plots", "fit_n"), paste(counts, collapse = ", "))))
             }
             valid <- !is.na(pf$Gnormed) | !is.na(pf$U3)

@@ -1,3 +1,14 @@
+# MokkenLab (development version)
+
+* **Report Content › Help texts.** The option that showed the "How to read"
+  blocks is now called **Help texts** (*Ayudas* in Spanish) and holds every
+  fixed text of the report: the block before each table and, new, the "How to
+  read this plot" paragraph under each plot. With it off (the default), each
+  plot keeps only what it shows in these data, under the heading "What this
+  plot shows". The option keeps its internal name (`showGuides`), so saved
+  analyses open unchanged. In Spanish the box is now **Contenido del
+  reporte**.
+
 # MokkenLab 1.1.0 (released 2026-12-25, DOI 10.5281/zenodo.25642423)
 
 New analysis and new options. Requires jamovi 28.14 or later (`minApp:

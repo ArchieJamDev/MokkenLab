@@ -1167,7 +1167,7 @@ msgstr ""
 #: mlmsa/options/showGuides.title
 #: msa/options/showGuides.title
 #: msacheck/options/showGuides.title
-msgid "How to read each table"
+msgid "Help texts"
 msgstr ""
 
 #: R/texts.R
@@ -4918,6 +4918,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "How to read this plot"
+msgstr ""
+
+#: R/texts.R
+msgid "What this plot shows"
 msgstr ""
 
 #: R/texts.R

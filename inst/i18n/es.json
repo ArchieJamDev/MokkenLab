@@ -617,8 +617,8 @@
             "How to read correlation bounds": [
                 "Cómo leer las cotas de correlación"
             ],
-            "How to read each table": [
-                "Cómo leer cada tabla"
+            "Help texts": [
+                "Ayudas"
             ],
             "How to read Guttman errors": [
                 "Cómo leer los errores de Guttman"
@@ -1437,7 +1437,7 @@
                 "Los ítems eliminados son candidatos a dependencia local, no ítems malos automáticamente: examine su contenido antes de borrarlos."
             ],
             "Report Content": [
-                "Contenido del informe"
+                "Contenido del reporte"
             ],
             "Reproducibility": [
                 "Reproducibilidad"
@@ -2710,6 +2710,9 @@
             ],
             "How to read this plot": [
                 "Cómo leer este gráfico"
+            ],
+            "What this plot shows": [
+                "Qué muestra este gráfico"
             ],
             "Each point is the Hi of one item, ordered from lowest to highest, with its confidence interval when intervals are shown. The dashed line marks the lower bound and the shaded zone below it holds the items that do not reach the criterion. Highlighted points, when the colour option is on, are the items whose Hi is significantly above the tested value.": [
                 "Cada punto es el Hi de un ítem, ordenados del más bajo al más alto, con su intervalo de confianza cuando se muestran intervalos. La línea discontinua marca la cota inferior y la zona sombreada bajo ella reúne los ítems que no alcanzan el criterio. Los puntos resaltados, cuando la opción de color está activa, son los ítems cuyo Hi es significativamente mayor que el valor contrastado."

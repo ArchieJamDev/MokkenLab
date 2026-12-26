@@ -634,10 +634,14 @@
     expr
 }
 
-.mk_plot_note <- function(lang, key, facts = character(0)) {
-    # Reading of one plot: how to read it, then what this plot shows.
-    # ES: Lectura de un gráfico: cómo leerlo y luego qué muestra este.
-    .mk_html_block(.mk_text(lang, "common", "plot_note_title"), c(.mk_text(lang, "plot_read", key), facts))
+.mk_plot_note <- function(lang, key, facts = character(0), help = TRUE) {
+    # Reading of one plot: how to read it (fixed text, shown only with the
+    # "Help texts" option), then what this plot shows (from the data, always).
+    # ES: Lectura de un gráfico: cómo leerlo (texto fijo, solo con la opción
+    # "Ayudas") y luego qué muestra este (de los datos, siempre).
+    if (isTRUE(help))
+        return(.mk_html_block(.mk_text(lang, "common", "plot_note_title"), c(.mk_text(lang, "plot_read", key), facts)))
+    .mk_html_block(.mk_text(lang, "common", "plot_facts_title"), facts)
 }
 
 .mk_interpretation <- function(lang, parts) {

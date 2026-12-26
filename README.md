@@ -74,8 +74,8 @@ the whole toolkit in jamovi's point-and-click interface:
   intervals, selection algorithms, minimum group sizes and every other choice
   is an explicit option, each with an explanatory paragraph.
 - **Guidance with every table.** A key-findings summary at the top, a short
-  guide before each result (shown with **Report Content › How to read each
-  table**) and an interpretation after it, in English or Spanish, following
+  guide before each result and a reading under each plot (shown with
+  **Report Content › Help texts**) and an interpretation after it, in English or Spanish, following
   jamovi's own language setting.
 - **Configurable item response function plots.** Monotonicity, invariant item
   ordering, rest-score and P-matrix plots in jamovi's own colour palette, with

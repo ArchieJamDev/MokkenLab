@@ -409,7 +409,7 @@ mlmsaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 labels = list(x = .("Item scalability"), color = .("Level"))))
             if (any(is.finite(hb))) {
                 w <- which.min(hb)
-                self$results$levelPlotNote$setContent(.mk_plot_note(lang, "level", sprintf(txt("plots", "level_fact"),
+                self$results$levelPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "level", sprintf(txt("plots", "level_fact"),
                     items[w], .mk_fmt_num(hb[w], 2), .mk_fmt_num(hw[w], 2))))
             }
         },

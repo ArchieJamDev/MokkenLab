@@ -298,7 +298,7 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     r <- cross[i, ]
                     any(is.finite(r)) && is.finite(r[own_k[i]]) && which.max(r) != own_k[i]
                 }, logical(1))]
-                self$results$crossHiPlotNote$setContent(.mk_plot_note(lang, "cross", if (length(elsewhere) > 0)
+                self$results$crossHiPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "cross", if (length(elsewhere) > 0)
                     sprintf(txt("plots", "cross_moves"), paste(elsewhere, collapse = ", "))
                     else txt("plots", "cross_ok")))
             }
