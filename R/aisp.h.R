@@ -1035,7 +1035,7 @@ aispBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "aisp",
-                version = c(1,1,0),
+                version = c(1,1,1),
                 options = options,
                 results = aispResults$new(options=options),
                 data = data,

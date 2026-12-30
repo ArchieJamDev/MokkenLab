@@ -42,7 +42,7 @@ title: Theoretical Subscales
 menuGroup: Mokken Lab
 menuSubgroup: Scaling
 menuTitle: Theoretical Subscales
-version: '1.1.0'
+version: '1.1.1'
 jas: '1.2'
 
 # Mokken coefficients and checks count respondents; mokken has no weights.
@@ -106,12 +106,19 @@ options:
     type: Bool
     default: false
 
-  # Teaching blocks before each table, off by default as in Mokken Scale
-  # Analysis.
-  # ES: Bloques didácticos antes de cada tabla, desactivados por defecto como
-  # en el Análisis de escalamiento de Mokken.
+  # "Help texts" (Ayudas): every fixed text of the report, the ones that do
+  # not change with the data: the "How to read" block before each table and
+  # the "How to read this plot" paragraph under each plot. What each plot
+  # shows in these data is always printed. Off by default, to keep the output
+  # short; these texts will move to jamovi's help panel when it is available.
+  # ES: "Ayudas": todos los textos fijos del informe, los que no cambian con
+  # los datos: el bloque "Cómo leer" antes de cada tabla y el párrafo "Cómo
+  # leer este gráfico" bajo cada gráfico. Lo que muestra cada gráfico con
+  # estos datos se imprime siempre. Desactivado por defecto, para que la
+  # salida sea breve; estos textos pasarán al panel de ayuda de jamovi cuando
+  # esté disponible.
   - name: showGuides
-    title: How to read each table
+    title: Help texts
     type: Bool
     default: false
 

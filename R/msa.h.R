@@ -1860,7 +1860,7 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "msa",
-                version = c(1,1,0),
+                version = c(1,1,1),
                 options = options,
                 results = msaResults$new(options=options),
                 data = data,

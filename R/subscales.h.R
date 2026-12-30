@@ -731,7 +731,7 @@ subscalesBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "subscales",
-                version = c(1,1,0),
+                version = c(1,1,1),
                 options = options,
                 results = subscalesResults$new(options=options),
                 data = data,

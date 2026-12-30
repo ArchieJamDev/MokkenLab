@@ -27,7 +27,7 @@ title: Two-Level Mokken Scale Analysis
 menuGroup: Mokken Lab
 menuSubgroup: Two-level data
 menuTitle: Two-Level Mokken Scale Analysis
-version: '1.1.0'
+version: '1.1.1'
 jas: '1.2'
 
 # Rows are ratings nested in subjects: replicating rows would invent raters,
@@ -81,14 +81,19 @@ options:
     type: Bool
     default: false
 
-  # Teaching blocks before each table: what the statistic measures, why it
-  # matters and how to read it. Off by default, to keep the output short;
-  # the user turns them on to read the methodology.
-  # ES: Bloques didácticos antes de cada tabla: qué mide el estadístico, por
-  # qué importa y cómo leerlo. Desactivados por defecto, para que la salida
-  # sea breve; el usuario los activa para leer la metodología.
+  # "Help texts" (Ayudas): every fixed text of the report, the ones that do
+  # not change with the data: the "How to read" block before each table and
+  # the "How to read this plot" paragraph under each plot. What each plot
+  # shows in these data is always printed. Off by default, to keep the output
+  # short; these texts will move to jamovi's help panel when it is available.
+  # ES: "Ayudas": todos los textos fijos del informe, los que no cambian con
+  # los datos: el bloque "Cómo leer" antes de cada tabla y el párrafo "Cómo
+  # leer este gráfico" bajo cada gráfico. Lo que muestra cada gráfico con
+  # estos datos se imprime siempre. Desactivado por defecto, para que la
+  # salida sea breve; estos textos pasarán al panel de ayuda de jamovi cuando
+  # esté disponible.
   - name: showGuides
-    title: How to read each table
+    title: Help texts
     type: Bool
     default: false
 

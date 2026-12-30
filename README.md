@@ -74,8 +74,8 @@ the whole toolkit in jamovi's point-and-click interface:
   intervals, selection algorithms, minimum group sizes and every other choice
   is an explicit option, each with an explanatory paragraph.
 - **Guidance with every table.** A key-findings summary at the top, a short
-  guide before each result (shown with **Report Content › How to read each
-  table**) and an interpretation after it, in English or Spanish, following
+  guide before each result and a reading under each plot (shown with
+  **Report Content › Help texts**) and an interpretation after it, in English or Spanish, following
   jamovi's own language setting.
 - **Configurable item response function plots.** Monotonicity, invariant item
   ordering, rest-score and P-matrix plots in jamovi's own colour palette, with
@@ -353,6 +353,7 @@ package.
 | 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`), with Zenodo DOI [10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390) | ✅ Done |
 | 14 | Version 1.0.5 accepted for the jamovi Library (2026-11-29) | ✅ Done |
 | 15 | Version 1.1.0 (requires jamovi 28.14 or later): theoretical subscales with confirmatory DETECT, person fit (Gnormed, U3, Ht), scores and norms as new variables, colour for significant results, simulated example datasets and a reading under every plot, with Zenodo DOI [10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423) | ✅ Done |
+| 16 | Version 1.1.1, fixes from the jamovi audit of 1.1.0 (medcouple with tied values in the person-fit fences, Person fit rows laid out in advance, Save box, Help texts also for the plot readings) | 🔄 In progress |
 
 ---
 

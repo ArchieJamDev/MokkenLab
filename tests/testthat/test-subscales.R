@@ -90,3 +90,18 @@ test_that("subscales works with missing values and two-way imputation", {
     a <- runAnalysis("subscales", data, subscales = s, naHandling = "twoway")
     expect_equal(nrow(a$results$scales$asDF), 2)
 })
+
+test_that("an unnamed subscale takes a free default name", {
+    # jamovi audit of 1.1.0: "Subscale 3" typed or kept must not collide with
+    # the default name of a subscale without one.
+    # ES: Auditoría de jamovi de 1.1.0: un nombre por defecto no choca con
+    # "Subscale 3" ya presente.
+    data <- edgeTwoDimData()
+    s <- twoSubscales(data)
+    s[[1]]$label <- "Subscale 1"
+    s[[2]]$label <- ""
+    s <- list(s[[2]], s[[1]])
+    a <- runAnalysis("subscales", data, subscales = s, showDetect = TRUE, showAisp = TRUE)
+    expect_setequal(a$results$scales$asDF$subscale, c("Subscale 1", "Subscale 2"))
+    expect_equal(nrow(a$results$detect$asDF), 2)
+})

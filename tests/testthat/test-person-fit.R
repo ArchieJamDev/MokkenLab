@@ -85,12 +85,53 @@ test_that("every plot carries its reading, and LCRC is the same on every run", {
     items <- names(D)[-(1:2)]
     m <- runAnalysis("msa", D, vars = items, hiPlot = TRUE, hijPlot = TRUE, showErrors = TRUE, errorsPlot = TRUE,
                      showFit = TRUE, fitPlot = TRUE, showNorms = TRUE, normsPlot = TRUE)
+    # Without "Help texts" each plot keeps only what it shows in these data;
+    # with it, the fixed reading comes first.
+    # ES: Sin "Ayudas" cada gráfico conserva solo lo que muestra con estos
+    # datos; con ella, primero va la lectura fija.
+    for (name in c("hiPlotNote", "hijPlotNote", "errorsPlotNote", "fitPlotNote", "normsPlotNote")) {
+        expect_match(m$results[[name]]$content, "What this plot shows", info = name)
+        expect_no_match(m$results[[name]]$content, "How to read this plot", info = name)
+    }
+    expect_no_match(m$results$hiPlotNote$content, "Each point is the Hi of one item")
+    mh <- runAnalysis("msa", D, vars = items, hiPlot = TRUE, hijPlot = TRUE, showErrors = TRUE, errorsPlot = TRUE,
+                      showFit = TRUE, fitPlot = TRUE, showNorms = TRUE, normsPlot = TRUE, showGuides = TRUE)
     for (name in c("hiPlotNote", "hijPlotNote", "errorsPlotNote", "fitPlotNote", "normsPlotNote"))
-        expect_match(m$results[[name]]$content, "How to read this plot", info = name)
-    ck <- runAnalysis("msacheck", D, vars = items, checkMono = TRUE, monoPlot = TRUE, critPlot = TRUE)
+        expect_match(mh$results[[name]]$content, "How to read this plot", info = name)
+    expect_match(mh$results$hiPlotNote$content, "Each point is the Hi of one item")
+    ck <- runAnalysis("msacheck", D, vars = items, checkMono = TRUE, monoPlot = TRUE, critPlot = TRUE,
+                      showGuides = TRUE)
     expect_match(ck$results$monoPlotNote$content, "response function")
     expect_match(ck$results$critPlotNote$content, "highest Crit")
     r1 <- runAnalysis("msa", D, vars = items, showReliability = TRUE, relLCRC = TRUE)$results$reliability$asDF
     r2 <- runAnalysis("msa", D, vars = items, showReliability = TRUE, relLCRC = TRUE)$results$reliability$asDF
     expect_identical(r1, r2)
+})
+
+test_that("the Person fit and Guttman errors rows are laid out before the run", {
+    # jamovi audit of 1.1.0: the rows depend only on the checkboxes.
+    # ES: Auditoría de jamovi de 1.1.0: las filas dependen solo de las casillas.
+    data <- edgeScaleData()
+    cls <- get("msaClass", envir = asNamespace("MokkenLab"))
+    opts <- get("msaOptions", envir = asNamespace("MokkenLab"))
+    a <- cls$new(options = opts$new(vars = names(data), showFit = TRUE, fitHt = FALSE,
+                                    showErrors = TRUE, errorsOplus = TRUE), data = data)
+    a$init()
+    expect_equal(unlist(a$results$personFit$rowKeys), c("Gnormed", "U3"))
+    expect_equal(unlist(a$results$errors$rowKeys), c("G", "O"))
+    a$run()
+    expect_equal(unlist(a$results$personFit$rowKeys), c("Gnormed", "U3"))
+    expect_equal(a$results$personFit$asDF$stat, c("Normed Guttman errors (Gnormed)", "U3"))
+    expect_equal(nrow(a$results$errors$asDF), 2)
+})
+
+test_that("Ht without values says why and is left out of the counts", {
+    data <- edgeScaleData()
+    a <- runAnalysis("msa", data, vars = names(data), showFit = TRUE)
+    fit <- a$results$personFit$asDF
+    expect_equal(fit$n[fit$stat == "Ht"], 0)
+    notes <- names(a$results$.__enclos_env__$private$.items)
+    notes <- vapply(notes[startsWith(notes, ".mokkenNote")], function(n) a$results$get(n)$content, character(1))
+    expect_true(any(grepl("dichotomous items only", notes)))
+    expect_no_match(a$results$interpretation$content, "Ht 0")
 })

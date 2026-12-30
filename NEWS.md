@@ -1,3 +1,54 @@
+# MokkenLab 1.1.1 (development version)
+
+Fixes from the jamovi audit of 1.1.0 (2026-12-25). No option is renamed, so
+analyses saved with 1.1.0 open unchanged.
+
+* **Person fit: skew-adjusted fence with tied values (fix).** The medcouple
+  behind the adjusted fence gave pairs tied at the median an off-centre
+  pattern of -1, 0 and +1, so with tied values, common on short scales, the
+  skewness and the fence were biased (a symmetric sample such as 1, 2, 2, 2, 3
+  gave -1 instead of 0). It now uses the balanced pattern of Brys et al.
+  (2004) and matches `robustbase::mc()`. This changes the adjusted fence and
+  the flagged respondents of Gnormed, U3 and Ht in the Person fit table, plot,
+  key findings and interpretation; for example, on `mokkenlab_transreas.csv`
+  with T01L, T04W, T08W, T10W, T11P and T12P the Gnormed fence moves from
+  0.418 to 0.537 and the flagged respondents from 47 to 26. The saved Gnormed,
+  U3 and Ht columns and the G+/O+ fences (from mokken) are not affected.
+* **Ht.** One definition of dichotomous items for the table and the
+  statistic: every item with at most two observed values, whatever its coding
+  (0/1, 1/2 or 0/2). When Ht is asked for, by its checkbox or by its saved
+  column, and has no values, a notice at the top says why, and Ht is left out
+  of the counts ("flagged by every statistic").
+* **Person fit and Guttman errors tables** lay out their rows from the
+  checkboxes before the results arrive, so they no longer change shape.
+* **Save box.** The nine saved columns of Mokken Scale Analysis (total score,
+  z, stanine, percentile rank, G+, O+, Gnormed, U3, Ht) are now together in
+  one Save box.
+* **Highlight significant results** now sits under the plot it colours (item
+  scalability plot in Mokken Scale Analysis, violation profile in Model
+  Assumptions) and is enabled only when it has an effect (with Z tests on, in
+  Mokken Scale Analysis).
+* **Theoretical Subscales.** A subscale without a name takes the first free
+  "Subscale k", so deleting a subscale and adding another never repeats a
+  name. Confirmatory DETECT computes the conditional covariances once, keeps
+  them in the cache, and scores both the theoretical and the AISP partitions
+  from them. The reproducibility record shows the two-way imputation seed, as
+  in the other analyses.
+* **References.** Sijtsma (1986) has a link, and the Person fit table cites
+  PerFit (Tendeiro et al., 2016).
+* `data-raw/simulate_datasets.R` no longer writes files to `/tmp`.
+
+## Report Content
+
+* **Report Content › Help texts.** The option that showed the "How to read"
+  blocks is now called **Help texts** (*Ayudas* in Spanish) and holds every
+  fixed text of the report: the block before each table and, new, the "How to
+  read this plot" paragraph under each plot. With it off (the default), each
+  plot keeps only what it shows in these data, under the heading "What this
+  plot shows". The option keeps its internal name (`showGuides`), so saved
+  analyses open unchanged. In Spanish the box is now **Contenido del
+  reporte**.
+
 # MokkenLab 1.1.0 (released 2026-12-25, DOI 10.5281/zenodo.25642423)
 
 New analysis and new options. Requires jamovi 28.14 or later (`minApp:

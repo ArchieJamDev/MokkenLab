@@ -151,6 +151,22 @@
 #   promediada sobre grupos de puntuación ponderados por su tamaño.
 # -----------------------------------------------------------------------------
 .mk_detect <- function(X, membership, checkpoint = function() NULL, conditioning = "both") {
+    .mk_detect_score(.mk_ccov(X, checkpoint, conditioning), membership)
+}
+
+# -----------------------------------------------------------------------------
+# .mk_ccov()
+#
+# Input: X - item matrix (complete); checkpoint - called once per item, so
+#   jamovi can interrupt; conditioning - as in .mk_detect().
+# Output: J x J matrix of conditional covariances. It depends only on the
+#   item scores, not on the partition, so it is computed once per data set
+#   and cached; .mk_detect_score() scores any partition against it.
+# ES: Salida: matriz J x J de covarianzas condicionales. Depende solo de las
+#   puntuaciones, no de la partición: se calcula una vez y se guarda en
+#   caché; .mk_detect_score() evalúa cualquier partición con ella.
+# -----------------------------------------------------------------------------
+.mk_ccov <- function(X, checkpoint = function() NULL, conditioning = "both") {
     X <- as.matrix(X)
     J <- ncol(X)
     total <- rowSums(X)
@@ -176,6 +192,17 @@
             ccov[i, j] <- ccov[j, i] <- v
         }
     }
+    ccov
+}
+
+# -----------------------------------------------------------------------------
+# .mk_detect_score()
+#
+# Input: ccov - matrix from .mk_ccov(); membership - set of each item.
+# Output: list(detect, assi, ratio, pairs, ccov), as .mk_detect().
+# ES: Salida: DETECT, ASSI y RATIO de la partición con esa matriz.
+# -----------------------------------------------------------------------------
+.mk_detect_score <- function(ccov, membership) {
     up <- upper.tri(ccov)
     delta <- outer(membership, membership, function(a, b) ifelse(a == b, 1, -1))
     c_up <- ccov[up]
@@ -314,12 +341,19 @@
     span <- wmax[r + 1] - wmin[r + 1]
     U3 <- ifelse(r > 0 & r < R & span > 0, (wmax[r + 1] - W) / span, NA_real_)
 
-    # Ht, dichotomous items only.
-    # ES: Ht, solo ítems dicotómicos.
+    # Ht, dichotomous items only (.mk_two_valued()): each item is scored 1
+    # at its higher observed value, so 1/2 or 0/2 coding gives the same Ht
+    # as 0/1.
+    # ES: Ht, solo ítems dicotómicos (.mk_two_valued()): cada ítem vale 1 en
+    # su valor observado más alto, así que 1/2 o 0/2 dan el mismo Ht que 0/1.
     Ht <- rep(NA_real_, N)
-    if (st$m == 1) {
+    if (.mk_two_valued(X)) {
         J <- ncol(X)
-        Y <- X - lowest
+        Y <- vapply(seq_len(J), function(j) {
+            top <- max(X[, j])
+            as.numeric(X[, j] == top & top > lowest)
+        }, numeric(N))
+        Y <- matrix(Y, nrow = N)
         t <- rowSums(Y) / J
         col_sums <- colSums(Y)
         # Sum over the other respondents of t_nm (proportion of items both
@@ -336,6 +370,20 @@
         Ht <- ifelse(t > 0 & t < 1 & den > 0, num / den, NA_real_)
     }
     data.frame(G = G, Gnormed = Gnormed, U3 = U3, Ht = Ht)
+}
+
+# -----------------------------------------------------------------------------
+# .mk_two_valued()
+#
+# Input: X - item matrix (complete). Output: TRUE when every item takes at
+#   most two observed values, the one definition of "dichotomous" used for Ht
+#   by .mk_person_fit() and by the Mokken Scale Analysis report.
+# ES: Salida: TRUE cuando cada ítem toma como mucho dos valores observados,
+#   la única definición de "dicotómico" usada para Ht.
+# -----------------------------------------------------------------------------
+.mk_two_valued <- function(X) {
+    X <- as.matrix(X)
+    ncol(X) > 0 && all(vapply(seq_len(ncol(X)), function(j) length(unique(X[, j])) <= 2, logical(1)))
 }
 
 # -----------------------------------------------------------------------------
@@ -362,7 +410,12 @@
     if (any(tie)) {
         rn <- seq_along(xn)
         rp <- seq_along(xp)
-        h[tie] <- sign(outer(rn, rp, function(i, j) length(xp) - 1 - j - i))[tie]
+        # Pairs tied at the median get -1, 0 or +1 in a balanced pattern
+        # (zero on the anti-diagonal of the tied block), as in Brys et al.
+        # (2004), written for ascending, one-based xn and xp.
+        # ES: Los pares empatados en la mediana reciben -1, 0 o +1 en un
+        # patrón equilibrado (cero en la antidiagonal del bloque empatado).
+        h[tie] <- sign(outer(rn, rp, function(i, j) i + j - 1 - length(xn)))[tie]
     }
     stats::median(h)
 }

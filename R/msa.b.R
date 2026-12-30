@@ -84,6 +84,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # Lines of the key findings summary of this run.
         # ES: Líneas del resumen de hallazgos de esta ejecución.
         .key = NULL,
+        .fitNotes = character(0),
         .addKey = function(type, text) {
             if (!is.null(private$.key) && length(text) > 0)
                 private$.key[[type]] <- c(private$.key[[type]], text)
@@ -103,7 +104,28 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showHij))
                 for (j in seq_along(items))
                     self$results$hij$addColumn(name = paste0("c", j), title = items[j], type = "number", format = "zto")
+            if (length(items) == 0)
+                return()
+            # The rows of the Guttman errors and Person fit tables depend
+            # only on their checkboxes; .run() fills them in place.
+            # ES: Las filas de las tablas de errores de Guttman y de ajuste
+            # de personas dependen solo de sus casillas; .run() las llena.
+            . <- .mk_lang(self$options)$tr
+            if (isTRUE(self$options$showErrors)) {
+                if (isTRUE(self$options$errorsGplus))
+                    self$results$errors$addRow(rowKey = "G", values = list(stat = .("Guttman errors (G+)")))
+                if (isTRUE(self$options$errorsOplus))
+                    self$results$errors$addRow(rowKey = "O", values = list(stat = .("Infrequent scores (O+)")))
+            }
+            if (isTRUE(self$options$showFit))
+                for (key in names(private$.fitLabels(.)))
+                    if (isTRUE(self$options[[paste0("fit", key)]]))
+                        self$results$personFit$addRow(rowKey = key, values = list(stat = private$.fitLabels(.)[[key]]))
         },
+
+        # Row labels of the Person fit table, shared by .init() and .run().
+        # ES: Etiquetas de las filas de la tabla de ajuste de personas.
+        .fitLabels = function(.) list(Gnormed = .("Normed Guttman errors (Gnormed)"), U3 = "U3", Ht = "Ht"),
 
         .run = function() {
 
@@ -126,6 +148,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showGuides))
                 private$.fillGuides(lang)
             private$.key <- list(findings = character(0), uncertain = character(0), warnings = character(0))
+            private$.fitNotes <- character(0)
 
             # -----------------------------------------------------------------
             # Validation and preparation (Category A).
@@ -274,6 +297,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showFit) || isTRUE(self$results$gnormedOV$enabled) ||
                 isTRUE(self$results$u3OV$enabled) || isTRUE(self$results$htOV$enabled))
                 fit_res <- private$.runFit(prep, X, lang, tr, txt)
+            warnings <- c(warnings, private$.fitNotes)
 
             # -----------------------------------------------------------------
             # Item scalability plot: only what it draws goes into its state.
@@ -293,7 +317,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (isTRUE(self$options$showZ) && !is.null(zfit))
                     facts <- c(facts, sprintf(txt("plots", "hi_sig"), as.integer(sum(is.finite(z_items) &
                         stats::pnorm(z_items, lower.tail = FALSE) < 0.05))))
-                self$results$hiPlotNote$setContent(.mk_plot_note(lang, "hi", facts))
+                self$results$hiPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "hi", facts))
             }
             if (isTRUE(self$options$hiPlot))
                 self$results$hiPlot$setState(list(
@@ -402,7 +426,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     n_neg <- sum(hij[up] < 0)
                     fact <- if (n_neg > 0) sprintf(txt("plots", "hij_neg"), as.integer(n_neg), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
                             else sprintf(txt("plots", "hij_min"), pair, .mk_fmt_num(hij[m[1], m[2]], 2))
-                    self$results$hijPlotNote$setContent(.mk_plot_note(lang, "hij", fact))
+                    self$results$hijPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "hij", fact))
                 }
             }
             if (isTRUE(self$options$showHij)) {
@@ -611,7 +635,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (any(is.finite(rng))) {
                     it <- items[which.max(rng)]
                     v <- long$est[long$item == it & is.finite(long$est)]
-                    self$results$groupPlotNote$setContent(.mk_plot_note(lang, "group",
+                    self$results$groupPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "group",
                         sprintf(txt("plots", "group_gap"), it, .mk_fmt_num(min(v), 2), .mk_fmt_num(max(v), 2))))
                 }
             }
@@ -691,15 +715,17 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             want_g <- isTRUE(self$options$errorsGplus) || isTRUE(self$results$gplusOV$enabled)
             want_o <- isTRUE(self$options$errorsOplus) || isTRUE(self$results$oplusOV$enabled)
             if (!want_g && !want_o) {
-                .mk_add_row(table, 1, list(stat = txt("common", "not_computable")))
-                table$addFootnote(rowKey = 1, col = "stat", txt("msa", "errors_none"))
+                key <- .mk_first_row_key(table)
+                .mk_add_row(table, key, list(stat = txt("common", "not_computable")))
+                table$addFootnote(rowKey = key, col = "stat", txt("msa", "errors_none"))
                 return(NULL)
             }
             res <- .mk_cached_capture(self$results$cacheStore, "check.errors", list(X, returnGplus = want_g, returnOplus = want_o), mokken::check.errors,
                                       extract = .mk_keep(c("Gplus", "Oplus", "UGplus", "UOplus")))
             if (is.null(res$value)) {
-                .mk_add_row(table, 1, list(stat = txt("common", "not_computable")))
-                table$addFootnote(rowKey = 1, col = "stat", sprintf(txt("msa", "errors_failed"), res$error))
+                key <- .mk_first_row_key(table)
+                .mk_add_row(table, key, list(stat = txt("common", "not_computable")))
+                table$addFootnote(rowKey = key, col = "stat", sprintf(txt("msa", "errors_failed"), res$error))
                 return(NULL)
             }
             err <- res$value
@@ -748,7 +774,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                   u1 = .("Tukey fence (U1)"),
                                   u2 = .("Skew-adjusted fence (U2)"))))
             if (isTRUE(self$options$showErrors) && isTRUE(self$options$errorsPlot) && length(out) > 0)
-                self$results$errorsPlotNote$setContent(.mk_plot_note(lang, "errors", sprintf(txt("plots", "errors_n"),
+                self$results$errorsPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "errors", sprintf(txt("plots", "errors_n"),
                     paste(vapply(out, function(s) sprintf("%s %d", s$label,
                         if (is.finite(s$u2)) as.integer(sum(s$values > s$u2, na.rm = TRUE)) else 0L), ""),
                         collapse = "; "))))
@@ -898,7 +924,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 med <- sc[which.min(abs(nr$perc[, 1] - 50))]
                 width <- nr$perc[, 4] - nr$perc[, 3]
                 w <- which.max(width)
-                self$results$normsPlotNote$setContent(.mk_plot_note(lang, "norms", if (length(w) == 1)
+                self$results$normsPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "norms", if (length(w) == 1)
                     sprintf(txt("plots", "norms_fact"), as.character(med), as.character(sc[w]),
                             .mk_fmt_num(nr$perc[w, 3], 1), .mk_fmt_num(nr$perc[w, 4], 1)) else character(0)))
             }
@@ -943,27 +969,41 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             res <- .mk_capture(.mk_person_fit(X, prep$range[1]))
             if (is.null(res$value)) {
                 if (show) {
-                    .mk_add_row(table, 1, list(stat = txt("common", "not_computable")))
-                    table$addFootnote(rowKey = 1, col = "stat", sprintf(txt("msa", "fit_failed"), res$error))
+                    key <- .mk_first_row_key(table)
+                    .mk_add_row(table, key, list(stat = txt("common", "not_computable")))
+                    table$addFootnote(rowKey = key, col = "stat", sprintf(txt("msa", "fit_failed"), res$error))
                 }
                 return(NULL)
             }
             pf <- res$value
-            dichotomous <- all(vapply(seq_len(ncol(X)), function(j) length(unique(X[, j])) <= 2, logical(1)))
+            # One definition of dichotomous, shared with .mk_person_fit().
+            # When Ht is asked for (checkbox or saved column) and has no
+            # value, a notice at the top says why.
+            # ES: Una sola definición de dicotómico, compartida con
+            # .mk_person_fit(). Si se pide Ht (casilla o columna) y no tiene
+            # valores, un aviso arriba dice por qué.
+            dichotomous <- .mk_two_valued(X)
+            ht_ok <- any(is.finite(pf$Ht))
+            ht_reason <- if (!dichotomous) txt("msa", "fit_ht_polytomous") else txt("msa", "fit_ht_empty")
+            want_ht <- (show && isTRUE(self$options$fitHt)) || isTRUE(self$results$htOV$enabled)
+            if (want_ht && !ht_ok)
+                private$.fitNotes <- ht_reason
             private$.saveColumn(self$results$gnormedOV, prep, pf$Gnormed, "Gnormed", txt("msa", "ov_gnormed"))
             private$.saveColumn(self$results$u3OV, prep, pf$U3, "U3", txt("msa", "ov_u3"))
-            if (dichotomous)
+            if (ht_ok)
                 private$.saveColumn(self$results$htOV, prep, pf$Ht, "Ht", txt("msa", "ov_ht"))
             if (!show)
                 return(NULL)
+            labels <- private$.fitLabels(.)
             stats <- list(
-                Gnormed = list(on = isTRUE(self$options$fitGnormed), label = .("Normed Guttman errors (Gnormed)"),
+                Gnormed = list(on = isTRUE(self$options$fitGnormed), label = labels$Gnormed,
                                values = pf$Gnormed, high = TRUE),
-                U3 = list(on = isTRUE(self$options$fitU3), label = "U3", values = pf$U3, high = TRUE),
-                Ht = list(on = isTRUE(self$options$fitHt), label = "Ht", values = pf$Ht, high = FALSE))
+                U3 = list(on = isTRUE(self$options$fitU3), label = labels$U3, values = pf$U3, high = TRUE),
+                Ht = list(on = isTRUE(self$options$fitHt), label = labels$Ht, values = pf$Ht, high = FALSE))
             if (!any(vapply(stats, function(s) s$on, logical(1)))) {
-                .mk_add_row(table, 1, list(stat = txt("common", "not_computable")))
-                table$addFootnote(rowKey = 1, col = "stat", txt("msa", "fit_none"))
+                key <- .mk_first_row_key(table)
+                .mk_add_row(table, key, list(stat = txt("common", "not_computable")))
+                table$addFootnote(rowKey = key, col = "stat", txt("msa", "fit_none"))
                 return(NULL)
             }
             flagged <- rep(FALSE, nrow(X))
@@ -973,9 +1013,11 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (key in names(stats)) {
                 s <- stats[[key]]
                 if (!s$on) next
-                if (identical(key, "Ht") && !dichotomous) {
-                    .mk_add_row(table, key, list(stat = s$label))
-                    table$addFootnote(rowKey = key, col = "stat", txt("msa", "fit_ht_polytomous"))
+                # Ht without values is left out of the counts, with its reason.
+                # ES: Ht sin valores queda fuera de los recuentos, con su razón.
+                if (identical(key, "Ht") && !ht_ok) {
+                    .mk_add_row(table, key, list(stat = s$label, n = 0L))
+                    table$addFootnote(rowKey = key, col = "stat", ht_reason)
                     next
                 }
                 v <- s$values
@@ -1014,7 +1056,7 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$fitPlot$setState(list(series = series, labels = list(
                     x = .("Value"), y = .("Respondents"),
                     f1 = .("Tukey fence"), f2 = .("Adjusted fence"))))
-                self$results$fitPlotNote$setContent(.mk_plot_note(lang, "fit",
+                self$results$fitPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "fit",
                     sprintf(txt("plots", "fit_n"), paste(counts, collapse = ", "))))
             }
             valid <- !is.na(pf$Gnormed) | !is.na(pf$U3)

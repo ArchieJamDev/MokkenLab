@@ -402,7 +402,7 @@ aispClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     labels = list(x = .("Item scalability within its scale (Hi)"),
                                   color = .("Scale"), bound = .("Lower bound c"))))
                 w <- scaled[which.min(as.numeric(hi_in_scale[scaled]))]
-                self$results$scalePlotNote$setContent(.mk_plot_note(lang, "scale", sprintf(txt("plots", "scale_fact"),
+                self$results$scalePlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "scale", sprintf(txt("plots", "scale_fact"),
                     length(scale_ids), w, as.character(scale_of[w]), .mk_fmt_num(hi_in_scale[w], 2))))
             }
 
@@ -472,7 +472,7 @@ aispClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     labels = list(x = .("Lower bound c"), fill = .("Scale"),
                                   unscalable = .("Unscalable"))))
                 first <- 1L; last <- length(lbs)
-                self$results$sequencePlotNote$setContent(.mk_plot_note(lang, "sequence", sprintf(txt("plots", "sequence_fact"),
+                self$results$sequencePlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "sequence", sprintf(txt("plots", "sequence_fact"),
                     .mk_fmt_num(lbs[first], 2), n_scales[first], as.integer(sum(partition[, first] == 0)),
                     .mk_fmt_num(lbs[last], 2), n_scales[last], as.integer(sum(partition[, last] == 0)))))
             }
@@ -559,7 +559,7 @@ aispClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                       stringsAsFactors = FALSE),
                     items = order_items, labels = list(fill = .("Same scale"))))
                 up <- boot$co[upper.tri(boot$co)]
-                self$results$bootPlotNote$setContent(.mk_plot_note(lang, "boot", sprintf(txt("plots", "boot_fact"),
+                self$results$bootPlotNote$setContent(.mk_plot_note(help = isTRUE(self$options$showGuides), lang, "boot", sprintf(txt("plots", "boot_fact"),
                     as.integer(sum(up > 0.2 & up < 0.8, na.rm = TRUE)), length(up))))
             }
             res$warnings

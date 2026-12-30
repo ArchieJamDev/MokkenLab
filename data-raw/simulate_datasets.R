@@ -15,7 +15,6 @@ for (i in ab) X[i,] <- sample(0:4,12,TRUE)   # respuestas al azar
 X <- cbind(ID=sprintf("P%03d",1:N), aberrant=as.integer(seq_len(N) %in% ab), sex=sample(c("male","female"),N,TRUE),
            weight=sample(1:3,N,TRUE,prob=c(.6,.3,.1)), X)
 write.csv(X,"data/mokkenlab_sim_subscales.csv",row.names=FALSE)
-writeLines(X$ID[ab],"/tmp/ab1.txt")
 # dicotómico
 M <- 400; t <- rnorm(M); b <- seq(-2,2,length=10)
 D <- sapply(b,function(bj) as.integer(runif(M)<plogis(2*(t-bj))))
@@ -24,4 +23,3 @@ ab2 <- sort(sample(M,15))
 for (i in ab2){ k<-sum(D[i,]); D[i,] <- 0; if(k>0) D[i,(11-k):10] <- 1 }  # patrón de Guttman invertido
 D <- data.frame(ID=sprintf("Q%03d",1:M), aberrant=as.integer(seq_len(M) %in% ab2), D)
 write.csv(D,"data/mokkenlab_sim_personfit.csv",row.names=FALSE)
-writeLines(D$ID[ab2],"/tmp/ab2.txt")

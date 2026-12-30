@@ -1167,7 +1167,7 @@ msgstr ""
 #: mlmsa/options/showGuides.title
 #: msa/options/showGuides.title
 #: msacheck/options/showGuides.title
-msgid "How to read each table"
+msgid "Help texts"
 msgstr ""
 
 #: R/texts.R
@@ -4274,6 +4274,12 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"Ht could not be computed for any respondent: every respondent has the lowest "
+"or highest possible total score, where Ht is not defined."
+msgstr ""
+
+#: R/texts.R
+msgid ""
 "Ht is defined for dichotomous items only; these items have more than two "
 "score categories."
 msgstr ""
@@ -4918,6 +4924,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "How to read this plot"
+msgstr ""
+
+#: R/texts.R
+msgid "What this plot shows"
 msgstr ""
 
 #: R/texts.R

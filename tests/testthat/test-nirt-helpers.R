@@ -118,3 +118,49 @@ test_that("the adjusted-boxplot fences widen on the long tail", {
     expect_gt(f$upper2, f$upper1)
     expect_gt(f$lower2, f$lower1)
 })
+
+test_that("the medcouple treats values tied at the median in a balanced way", {
+    # jamovi audit of 1.1.0: a symmetric sample with ties must give 0.
+    # ES: Auditoría de jamovi de 1.1.0: una muestra simétrica con empates
+    # debe dar 0.
+    expect_equal(MokkenLab:::.mk_medcouple(c(1, 2, 2, 2, 3)), 0)
+    expect_equal(MokkenLab:::.mk_medcouple(c(0, 1, 1, 1, 1, 2)), 0)
+    withr::local_seed(11)
+    for (k in 1:20) {
+        x <- sample(0:6, 41, replace = TRUE, prob = c(1, 2, 4, 6, 3, 2, 1))
+        expect_equal(MokkenLab:::.mk_medcouple(-x), -MokkenLab:::.mk_medcouple(x), info = paste("sample", k))
+    }
+})
+
+test_that("the medcouple matches robustbase::mc() on tied and continuous data", {
+    skip_if_not_installed("robustbase")
+    withr::local_seed(5)
+    # Odd sample sizes: with an even number of kernel values robustbase takes
+    # the lower middle value and MokkenLab the mean of the two, which differ
+    # only in the fourth decimal.
+    # ES: Tamaños impares: con un número par de valores del núcleo robustbase
+    # toma el valor central inferior y MokkenLab la media de los dos.
+    samples <- list(c(1, 2, 2, 2, 3), c(1, 1, 2, 2, 2, 5, 9),
+                    sample(0:4, 61, replace = TRUE), round(stats::rexp(81), 1), stats::rexp(201))
+    for (k in seq_along(samples))
+        expect_equal(MokkenLab:::.mk_medcouple(samples[[k]]),
+                     suppressMessages(robustbase::mc(samples[[k]], doReflect = FALSE)), tolerance = 1e-8, info = paste("sample", k))
+})
+
+test_that("Ht uses one definition of dichotomous items, whatever their coding", {
+    withr::local_seed(8)
+    X <- matrix(stats::rbinom(600, 1, rep(seq(0.2, 0.8, length.out = 6), each = 100)), 100, 6)
+    h01 <- MokkenLab:::.mk_person_fit(X, 0)$Ht
+    expect_true(any(is.finite(h01)))
+    expect_true(MokkenLab:::.mk_two_valued(X + 1))
+    expect_equal(MokkenLab:::.mk_person_fit(X + 1, 0)$Ht[is.finite(h01)], h01[is.finite(h01)])
+    expect_equal(MokkenLab:::.mk_person_fit(2 * X, 0)$Ht, h01)
+    expect_false(MokkenLab:::.mk_two_valued(cbind(X, c(0:2, rep(1, 97)))))
+})
+
+test_that("DETECT from cached covariances equals the one-step computation", {
+    X <- as.matrix(edgeTwoDimData())
+    part <- rep(c("a", "b"), length.out = ncol(X))
+    cc <- MokkenLab:::.mk_ccov(X)
+    expect_equal(MokkenLab:::.mk_detect_score(cc, part), MokkenLab:::.mk_detect(X, part))
+})
