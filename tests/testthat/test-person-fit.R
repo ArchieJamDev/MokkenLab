@@ -107,3 +107,31 @@ test_that("every plot carries its reading, and LCRC is the same on every run", {
     r2 <- runAnalysis("msa", D, vars = items, showReliability = TRUE, relLCRC = TRUE)$results$reliability$asDF
     expect_identical(r1, r2)
 })
+
+test_that("the Person fit and Guttman errors rows are laid out before the run", {
+    # jamovi audit of 1.1.0: the rows depend only on the checkboxes.
+    # ES: Auditoría de jamovi de 1.1.0: las filas dependen solo de las casillas.
+    data <- edgeScaleData()
+    cls <- get("msaClass", envir = asNamespace("MokkenLab"))
+    opts <- get("msaOptions", envir = asNamespace("MokkenLab"))
+    a <- cls$new(options = opts$new(vars = names(data), showFit = TRUE, fitHt = FALSE,
+                                    showErrors = TRUE, errorsOplus = TRUE), data = data)
+    a$init()
+    expect_equal(unlist(a$results$personFit$rowKeys), c("Gnormed", "U3"))
+    expect_equal(unlist(a$results$errors$rowKeys), c("G", "O"))
+    a$run()
+    expect_equal(unlist(a$results$personFit$rowKeys), c("Gnormed", "U3"))
+    expect_equal(a$results$personFit$asDF$stat, c("Normed Guttman errors (Gnormed)", "U3"))
+    expect_equal(nrow(a$results$errors$asDF), 2)
+})
+
+test_that("Ht without values says why and is left out of the counts", {
+    data <- edgeScaleData()
+    a <- runAnalysis("msa", data, vars = names(data), showFit = TRUE)
+    fit <- a$results$personFit$asDF
+    expect_equal(fit$n[fit$stat == "Ht"], 0)
+    notes <- names(a$results$.__enclos_env__$private$.items)
+    notes <- vapply(notes[startsWith(notes, ".mokkenNote")], function(n) a$results$get(n)$content, character(1))
+    expect_true(any(grepl("dichotomous items only", notes)))
+    expect_no_match(a$results$interpretation$content, "Ht 0")
+})

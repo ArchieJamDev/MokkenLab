@@ -195,6 +195,15 @@
         table$addRow(rowKey = key, values = values)
 }
 
+.mk_first_row_key <- function(table) {
+    # Key of the first row laid out in .init(), or 1 when there is none, so
+    # a "Not computable" message reuses that row instead of adding another.
+    # ES: Clave de la primera fila dispuesta en .init(), o 1 si no hay, para
+    # que un "No calculable" use esa fila en lugar de agregar otra.
+    keys <- table$rowKeys
+    if (length(keys) > 0) keys[[1]] else 1
+}
+
 .mk_has_column <- function(table, name) {
     name %in% vapply(table$columns, function(column) column$name, character(1))
 }

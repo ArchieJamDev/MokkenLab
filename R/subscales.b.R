@@ -82,16 +82,29 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .structure = function() {
             labels <- character(0)
             items <- list()
-            for (k in seq_along(self$options$subscales)) {
-                s <- self$options$subscales[[k]]
-                vars <- as.character(unlist(s$vars))
+            subs <- self$options$subscales
+            typed <- vapply(subs, function(s) trimws(paste(as.character(unlist(s$label)), collapse = " ")), character(1))
+            typed[is.na(typed)] <- ""
+            # A missing name takes the first "Subscale k" no other subscale
+            # uses, so it never collides with a name already in the list.
+            # ES: Un nombre faltante toma el primer "Subscale k" que ninguna
+            # otra subescala usa, así nunca choca con uno de la lista.
+            used <- typed[nzchar(typed)]
+            next_k <- 1
+            for (k in seq_along(subs)) {
+                if (nzchar(typed[k]))
+                    next
+                while (paste("Subscale", next_k) %in% used)
+                    next_k <- next_k + 1
+                typed[k] <- paste("Subscale", next_k)
+                used <- c(used, typed[k])
+            }
+            for (k in seq_along(subs)) {
+                vars <- as.character(unlist(subs[[k]]$vars))
                 vars <- vars[!is.na(vars) & nzchar(vars)]
                 if (length(vars) == 0)
                     next
-                label <- trimws(paste(as.character(unlist(s$label)), collapse = " "))
-                if (length(label) == 0 || is.na(label) || !nzchar(label))
-                    label <- paste("Subscale", k)
-                labels <- c(labels, label)
+                labels <- c(labels, typed[k])
                 items[[length(items) + 1]] <- vars
             }
             all <- unlist(items)
@@ -471,7 +484,16 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .runDetect = function(key, X, membership, lang, tr, txt) {
             table <- self$results$detect
-            res <- .mk_capture(.mk_detect(X, membership, checkpoint = private$.checkpoint))
+            # The conditional covariances depend only on the item scores:
+            # computed once, cached, and scored against each partition. The
+            # checkpoint stays out of the cache key.
+            # ES: Las covarianzas condicionales dependen solo de las
+            # puntuaciones: se calculan una vez, se guardan en caché y se
+            # evalúan con cada partición. El checkpoint queda fuera de la clave.
+            checkpoint <- private$.checkpoint
+            cc <- .mk_cached_capture(self$results$cacheStore, "ccov", list(X),
+                                     function(X) .mk_ccov(X, checkpoint = checkpoint))
+            res <- if (is.null(cc$value)) cc else .mk_capture(.mk_detect_score(cc$value, membership))
             if (is.null(res$value) || !is.finite(res$value$detect)) {
                 table$setRow(rowKey = key, values = list(reading = txt("common", "not_computable")))
                 table$addFootnote(rowKey = key, col = "detect", sprintf(txt("subscales", "detect_failed"),
@@ -611,7 +633,9 @@ subscalesClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (isTRUE(opts$showAisp))
                 code <- c(code, "# All the items", .mk_r_call("aisp", "X", list(lowerbound = c_bound)))
             code <- c(code, .mk_text(lang, "subscales", "repro_own"))
-            repro <- .mk_repro_block(lang, code)
+            seeds <- if (!is.null(prep$completed)) sprintf(lang$tr("Two-way imputation seed: %d."),
+                                                          as.integer(opts$twowaySeed)) else character(0)
+            repro <- .mk_repro_block(lang, code, seeds)
             self$results$reproducibility$setContent(repro$html)
             self$results$reproducibilityCode$setContent(repro$code)
         },

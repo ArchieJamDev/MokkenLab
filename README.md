@@ -353,6 +353,7 @@ package.
 | 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`), with Zenodo DOI [10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390) | ✅ Done |
 | 14 | Version 1.0.5 accepted for the jamovi Library (2026-11-29) | ✅ Done |
 | 15 | Version 1.1.0 (requires jamovi 28.14 or later): theoretical subscales with confirmatory DETECT, person fit (Gnormed, U3, Ht), scores and norms as new variables, colour for significant results, simulated example datasets and a reading under every plot, with Zenodo DOI [10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423) | ✅ Done |
+| 16 | Version 1.1.1, fixes from the jamovi audit of 1.1.0 (medcouple with tied values in the person-fit fences, Person fit rows laid out in advance, Save box, Help texts also for the plot readings) | 🔄 In progress |
 
 ---
 

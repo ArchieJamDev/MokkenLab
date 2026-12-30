@@ -42,7 +42,7 @@ title: Theoretical Subscales
 menuGroup: Mokken Lab
 menuSubgroup: Scaling
 menuTitle: Theoretical Subscales
-version: '1.1.0'
+version: '1.1.1'
 jas: '1.2'
 
 # Mokken coefficients and checks count respondents; mokken has no weights.

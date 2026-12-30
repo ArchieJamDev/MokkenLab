@@ -27,7 +27,7 @@ title: Model Assumptions
 menuGroup: Mokken Lab
 menuSubgroup: Model fit
 menuTitle: Model Assumptions
-version: '1.1.0'
+version: '1.1.1'
 jas: '1.2'
 
 # mokken counts respondents and has no weights; jamovi replicates each row by

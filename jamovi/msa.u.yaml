@@ -146,10 +146,6 @@ children:
           - type: CheckBox
             name: errorsPlot
             enable: (showErrors)
-      - type: Output
-        name: gplusOV
-      - type: Output
-        name: oplusOV
       - type: CheckBox
         name: showFit
         children:
@@ -165,12 +161,6 @@ children:
           - type: CheckBox
             name: fitPlot
             enable: (showFit)
-      - type: Output
-        name: gnormedOV
-      - type: Output
-        name: u3OV
-      - type: Output
-        name: htOV
   - type: CollapseBox
     label: Bounds and Norms
     collapsed: true
@@ -200,6 +190,10 @@ children:
           - type: CheckBox
             name: normsPercentiles
             enable: (showNorms)
+  - type: CollapseBox
+    label: Save
+    collapsed: true
+    children:
       - type: Output
         name: totalOV
       - type: Output
@@ -208,12 +202,30 @@ children:
         name: sta9OV
       - type: Output
         name: percOV
+      - type: Output
+        name: gplusOV
+      - type: Output
+        name: oplusOV
+      - type: Output
+        name: gnormedOV
+      - type: Output
+        name: u3OV
+      - type: Output
+        name: htOV
   - type: CollapseBox
     label: Plots
     collapsed: true
     children:
       - type: CheckBox
         name: hiPlot
+        children:
+          - type: CheckBox
+            name: sigColorOn
+            enable: (hiPlot && showZ)
+            children:
+              - type: ColorPicker
+                name: sigColor
+                enable: (hiPlot && showZ && sigColorOn)
       - type: CheckBox
         name: hijPlot
       - type: CheckBox
@@ -249,9 +261,3 @@ children:
         name: plotYRange
       - type: CheckBox
         name: plotValueLabels
-      - type: CheckBox
-        name: sigColorOn
-        children:
-          - type: ColorPicker
-            name: sigColor
-            enable: (sigColorOn)

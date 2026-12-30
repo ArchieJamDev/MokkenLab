@@ -382,7 +382,8 @@
         `title`="A coefficient of deviance of response patterns", 
         `publisher`="Kwantitatieve Methoden", 
         `volume`="7", 
-        `pages`="131-145"), 
+        `pages`="131-145", 
+        `url`="https://research.tilburguniversity.edu/en/publications/a-coefficient-of-deviance-of-response-patterns"), 
     `tendeiro_2016`=list(
         `type`="article", 
         `author`="Tendeiro, J. N., Meijer, R. R., & Niessen, A. S. M.", 

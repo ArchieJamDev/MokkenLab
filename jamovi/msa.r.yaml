@@ -564,6 +564,7 @@ items:
       - emons_2008
       - vanderflier_1982
       - sijtsma_1986
+      - tendeiro_2016
       - hubert_2008
     clearWith:
       - vars

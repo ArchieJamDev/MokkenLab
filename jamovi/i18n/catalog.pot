@@ -4274,6 +4274,12 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"Ht could not be computed for any respondent: every respondent has the lowest "
+"or highest possible total score, where Ht is not defined."
+msgstr ""
+
+#: R/texts.R
+msgid ""
 "Ht is defined for dichotomous items only; these items have more than two "
 "score categories."
 msgstr ""

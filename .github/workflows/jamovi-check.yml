@@ -52,8 +52,8 @@ jobs:
       # de casos límite. Una marca verde prueba así que cada análisis degrada
       # con elegancia ante las entradas patológicas cubiertas allí (mismo
       # diseño que AssumptionsLab).
-      - name: Install sirt for the DETECT check
-        run: Rscript -e "install.packages('sirt', repos = 'https://cloud.r-project.org')"
+      - name: Install sirt and robustbase for the DETECT and medcouple checks
+        run: Rscript -e "install.packages(c('sirt', 'robustbase'), repos = 'https://cloud.r-project.org')"
 
       - name: Install MokkenLab and run the edge-case test suite
         # Failures are also emitted as workflow annotations (::error::), so

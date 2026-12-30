@@ -2297,6 +2297,9 @@
             "Ht (dichotomous items)": [
                 "Ht (ítems dicotómicos)"
             ],
+            "Ht could not be computed for any respondent: every respondent has the lowest or highest possible total score, where Ht is not defined.": [
+                "No se pudo calcular Ht para ninguna persona: todas tienen la puntuación total mínima o máxima posible, donde Ht no está definido."
+            ],
             "Ht is defined for dichotomous items only; these items have more than two score categories.": [
                 "Ht solo está definido para ítems dicotómicos; estos ítems tienen más de dos categorías de puntaje."
             ],
