@@ -1,4 +1,4 @@
-# MokkenLab 1.1.1 (development version)
+# MokkenLab 1.1.1 (released 2026-12-31, DOI 10.5281/zenodo.25829871)
 
 Fixes from the jamovi audit of 1.1.0 (2026-12-25). No option is renamed, so
 analyses saved with 1.1.0 open unchanged.
