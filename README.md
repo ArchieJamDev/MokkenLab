@@ -80,9 +80,10 @@ the whole toolkit in jamovi's point-and-click interface:
 - **Configurable item response function plots.** Monotonicity, invariant item
   ordering, rest-score and P-matrix plots in jamovi's own colour palette, with
   control over items, confidence bands, size and layout.
-- **A reading under every plot.** Each plot carries a "How to read this
-  plot" block: how to read it and what it shows in your data (the weakest
-  item, the respondents beyond a fence, the items with serious violations).
+- **A reading under every plot.** Each plot says what it shows in your data
+  (the weakest item, the respondents beyond a fence, the items with serious
+  violations). With **Report Content › Help texts** on, a "How to read this
+  plot" paragraph explains it first.
 - **Native citations.** Every method-backed table cites its own source in
   jamovi's numbered reference format.
 
@@ -208,8 +209,8 @@ evaluated marked as such, and the 40/80 zones), item response functions (IRF
 and ISRFs), item pairs for invariant item ordering and the rest-score method,
 the P-matrix, within and between two-level scalability, the distributions of
 the person-fit statistics and the scalability of every item with every
-subscale. Under each plot a "How to read this plot" block explains it and
-says what it shows in the data. The item scalability plot and the violation
+subscale. Under each plot a block says what it shows in the data; with
+**Help texts** on, a "How to read this plot" paragraph explains it first. The item scalability plot and the violation
 profile can highlight significant results in a colour chosen in the option
 panel (jamovi 28.14 colour picker).
 
@@ -353,7 +354,7 @@ package.
 | 13 | Version 1.0.5, icon cleanup from the jamovi audit of 1.0.4 (single icon route through `menuIcons:`), with Zenodo DOI [10.5281/zenodo.24648390](https://doi.org/10.5281/zenodo.24648390) | ✅ Done |
 | 14 | Version 1.0.5 accepted for the jamovi Library (2026-11-29) | ✅ Done |
 | 15 | Version 1.1.0 (requires jamovi 28.14 or later): theoretical subscales with confirmatory DETECT, person fit (Gnormed, U3, Ht), scores and norms as new variables, colour for significant results, simulated example datasets and a reading under every plot, with Zenodo DOI [10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423) | ✅ Done |
-| 16 | Version 1.1.1, fixes from the jamovi audit of 1.1.0 (medcouple with tied values in the person-fit fences, Person fit rows laid out in advance, Save box, Help texts also for the plot readings) | 🔄 In progress |
+| 16 | Version 1.1.1, fixes from the jamovi audit of 1.1.0 (medcouple with tied values in the person-fit fences, Person fit rows laid out in advance, Save box, Help texts also for the plot readings), with Zenodo DOI [10.5281/zenodo.25829871](https://doi.org/10.5281/zenodo.25829871) | ✅ Done |
 
 ---
 
@@ -363,11 +364,11 @@ If you use MokkenLab in your research, please cite the module and the mokken
 package. Every release is archived in Zenodo. The DOI
 [10.5281/zenodo.23955263](https://doi.org/10.5281/zenodo.23955263) covers all
 versions and always resolves to the latest one; each version also has its own
-DOI, listed on the Zenodo page. Version 1.1.0 is
-[10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423).
+DOI, listed on the Zenodo page. Version 1.1.1 is
+[10.5281/zenodo.25829871](https://doi.org/10.5281/zenodo.25829871).
 
 > Chacón Chacón, A. D. L. (2026). *MokkenLab: A jamovi module for Mokken
-> scale analysis* (Version 1.1.0) [Computer software]. Zenodo.
+> scale analysis* (Version 1.1.1) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.23955263
 
 > van der Ark, L. A. (2012). New developments in Mokken scale analysis in R.
