@@ -355,6 +355,8 @@ package.
 | 14 | Version 1.0.5 accepted for the jamovi Library (2026-11-29) | ✅ Done |
 | 15 | Version 1.1.0 (requires jamovi 28.14 or later): theoretical subscales with confirmatory DETECT, person fit (Gnormed, U3, Ht), scores and norms as new variables, colour for significant results, simulated example datasets and a reading under every plot, with Zenodo DOI [10.5281/zenodo.25642423](https://doi.org/10.5281/zenodo.25642423) | ✅ Done |
 | 16 | Version 1.1.1, fixes from the jamovi audit of 1.1.0 (medcouple with tied values in the person-fit fences, Person fit rows laid out in advance, Save box, Help texts also for the plot readings), with Zenodo DOI [10.5281/zenodo.25829871](https://doi.org/10.5281/zenodo.25829871) | ✅ Done |
+| 17 | Version 1.1.1 accepted for the jamovi Library (2027-01-01) | ✅ Done |
+| 18 | Version 1.1.2, fixes from the jamovi audit of 1.1.1 (saved columns and plots follow the grouping and cluster variables, Ht notice only for the saved column, both person-fit fences in the example data guide), with Zenodo DOI [10.5281/zenodo.25867266](https://doi.org/10.5281/zenodo.25867266) | ✅ Done |
 
 ---
 
@@ -364,11 +366,11 @@ If you use MokkenLab in your research, please cite the module and the mokken
 package. Every release is archived in Zenodo. The DOI
 [10.5281/zenodo.23955263](https://doi.org/10.5281/zenodo.23955263) covers all
 versions and always resolves to the latest one; each version also has its own
-DOI, listed on the Zenodo page. Version 1.1.1 is
-[10.5281/zenodo.25829871](https://doi.org/10.5281/zenodo.25829871).
+DOI, listed on the Zenodo page. Version 1.1.2 is
+[10.5281/zenodo.25867266](https://doi.org/10.5281/zenodo.25867266).
 
-> Chacón Chacón, A. D. L. (2026). *MokkenLab: A jamovi module for Mokken
-> scale analysis* (Version 1.1.1) [Computer software]. Zenodo.
+> Chacón Chacón, A. D. L. (2027). *MokkenLab: A jamovi module for Mokken
+> scale analysis* (Version 1.1.2) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.23955263
 
 > van der Ark, L. A. (2012). New developments in Mokken scale analysis in R.

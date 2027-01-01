@@ -2,9 +2,9 @@ bibentry(
     bibtype = "Manual",
     title = "MokkenLab",
     author = person("A.", "Chacon"),
-    year = "2026",
-    note = "Version 1.1.1 [jamovi module]",
+    year = "2027",
+    note = "Version 1.1.2 [jamovi module]",
     url = "https://github.com/ArchieJamDev/MokkenLab",
-    doi = "10.5281/zenodo.25829871",
-    textVersion = "Chacon, A. (2026). MokkenLab (Version 1.1.1) [jamovi module]. Zenodo. https://doi.org/10.5281/zenodo.25829871"
+    doi = "10.5281/zenodo.25867266",
+    textVersion = "Chacon, A. (2027). MokkenLab (Version 1.1.2) [jamovi module]. Zenodo. https://doi.org/10.5281/zenodo.25867266"
 )
