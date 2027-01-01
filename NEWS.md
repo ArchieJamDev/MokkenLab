@@ -1,3 +1,31 @@
+# MokkenLab 1.1.2
+
+Fixes from the jamovi audit of 1.1.1 (2026-12-31). No option is renamed, so
+analyses saved with 1.1.1 open unchanged.
+
+* **Saved columns and plots follow the grouping and cluster variables
+  (fix).** Respondents with no value on the grouping or cluster variable of
+  Mokken Scale Analysis are left out of the whole analysis, so choosing,
+  changing or removing either variable can change the sample. The nine saved
+  columns (total score, z, stanine, percentile rank, G+, O+, Gnormed, U3, Ht)
+  and the Guttman errors, person-fit, item scalability, Hij and norms plots
+  did not clear with these variables, so jamovi could keep values and
+  pictures from the earlier sample while the tables showed the new one. Every
+  result that depends on the data now clears with both variables. A test
+  reads the results definitions and checks this for every variable that can
+  drop respondents (grouping, cluster and subject variables in all
+  analyses).
+* **Ht notice.** On polytomous items, ticking only "Person fit" no longer
+  opens the report with a warning about Ht, which is on by default. The
+  reason stays as a footnote on the Ht row of the Person fit table. The
+  notice at the top now appears only when the Ht column was asked to be
+  saved and Ht has no values.
+* **`data/README.md`.** The expected person-fit results name the fences as
+  the table does (Tukey fence, Adjusted fence) and give the count for both:
+  on A1-A4 and B4 of `mokkenlab_sim_subscales.csv`, Gnormed flags 25
+  respondents (10 of the 20 random responders) beyond the Tukey fence and 9
+  (4 of them) beyond the Adjusted fence, the one the interpretation counts.
+
 # MokkenLab 1.1.1 (released 2026-12-31, DOI 10.5281/zenodo.25829871)
 
 Fixes from the jamovi audit of 1.1.0 (2026-12-25). No option is renamed, so

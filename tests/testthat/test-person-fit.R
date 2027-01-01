@@ -126,12 +126,24 @@ test_that("the Person fit and Guttman errors rows are laid out before the run", 
 })
 
 test_that("Ht without values says why and is left out of the counts", {
+    # Ticking only the checkbox (fitHt is on by default): the reason goes in
+    # a footnote on the Ht row, and the report does not open with a warning.
+    # ES: Solo la casilla (fitHt viene marcada): la razón va en una nota de
+    # la fila de Ht, y el informe no empieza con un aviso.
     data <- edgeScaleData()
     a <- runAnalysis("msa", data, vars = names(data), showFit = TRUE)
-    fit <- a$results$personFit$asDF
-    expect_equal(fit$n[fit$stat == "Ht"], 0)
-    notes <- names(a$results$.__enclos_env__$private$.items)
-    notes <- vapply(notes[startsWith(notes, ".mokkenNote")], function(n) a$results$get(n)$content, character(1))
-    expect_true(any(grepl("dichotomous items only", notes)))
+    fit <- a$results$personFit
+    expect_equal(fit$asDF$n[fit$asDF$stat == "Ht"], 0)
+    expect_true(any(grepl("dichotomous items only", fit$footnotes)))
+    expect_false(any(grepl("dichotomous items only", mokkenNotes(a))))
     expect_no_match(a$results$interpretation$content, "Ht 0")
+})
+
+test_that("Saving Ht without values gives the reason at the top", {
+    # With no table to carry the reason, the saved column gets the notice.
+    # ES: Sin tabla que lleve la razón, la columna guardada recibe el aviso.
+    data <- edgeScaleData()
+    a <- runAnalysisWithOutputs("msa", data, outputs = "htOV", vars = names(data), showFit = FALSE)
+    expect_true(a$results$htOV$enabled)
+    expect_true(any(grepl("dichotomous items only", mokkenNotes(a))))
 })

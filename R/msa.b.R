@@ -977,16 +977,20 @@ msaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             pf <- res$value
             # One definition of dichotomous, shared with .mk_person_fit().
-            # When Ht is asked for (checkbox or saved column) and has no
-            # value, a notice at the top says why.
+            # When the Ht column was asked to be saved and Ht has no value, a
+            # notice at the top says why (there may be no table to carry it).
+            # The checkbox alone gets the reason as a footnote on the Ht row,
+            # so ordinary runs on Likert items open with no warning.
             # ES: Una sola definición de dicotómico, compartida con
-            # .mk_person_fit(). Si se pide Ht (casilla o columna) y no tiene
-            # valores, un aviso arriba dice por qué.
+            # .mk_person_fit(). Si se pidió guardar la columna Ht y Ht no
+            # tiene valores, un aviso arriba dice por qué (puede no haber
+            # tabla que lo lleve). La casilla sola recibe la razón como nota
+            # en la fila de Ht, así que las ejecuciones corrientes con ítems
+            # Likert no empiezan con un aviso.
             dichotomous <- .mk_two_valued(X)
             ht_ok <- any(is.finite(pf$Ht))
             ht_reason <- if (!dichotomous) txt("msa", "fit_ht_polytomous") else txt("msa", "fit_ht_empty")
-            want_ht <- (show && isTRUE(self$options$fitHt)) || isTRUE(self$results$htOV$enabled)
-            if (want_ht && !ht_ok)
+            if (isTRUE(self$results$htOV$enabled) && !ht_ok)
                 private$.fitNotes <- ht_reason
             private$.saveColumn(self$results$gnormedOV, prep, pf$Gnormed, "Gnormed", txt("msa", "ov_gnormed"))
             private$.saveColumn(self$results$u3OV, prep, pf$U3, "U3", txt("msa", "ov_u3"))

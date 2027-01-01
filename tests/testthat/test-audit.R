@@ -296,3 +296,64 @@ test_that("headings and appended clauses are translated as whole sentences", {
     for (s in unlist(MokkenLab:::.mk_text_table(identity), use.names = FALSE))
         expect_false(grepl("^[;,:] ", s), info = s)
 })
+
+test_that("variables that drop respondents clear every sample-based result", {
+    # A respondent with no value on the grouping, cluster or subject variable
+    # is left out of the analysis, so choosing, changing or removing one of
+    # these variables changes the sample. Every result that depends on the
+    # data (it clears with `vars`) must also clear with them, or jamovi keeps
+    # saved columns and drawn plots from the old sample. Read as text: yaml
+    # is not a dependency of the module.
+    # ES: Un encuestado sin valor en la variable de grupo, de conglomerado o
+    # de sujeto queda fuera del análisis, así que elegir, cambiar o quitar
+    # una de ellas cambia la muestra. Todo resultado que depende de los datos
+    # (se borra con `vars`) debe borrarse también con ellas, o jamovi
+    # conserva columnas guardadas y gráficos dibujados de la muestra vieja.
+    root <- testthat::test_path("..", "..", "jamovi")
+    skip_if_not(dir.exists(root))
+    clear_lists <- function(file) {
+        lines <- readLines(file.path(root, file), warn = FALSE)
+        out <- list()
+        name <- NA_character_
+        i <- 1L
+        while (i <= length(lines)) {
+            l <- lines[i]
+            if (grepl("^[[:space:]]*- name:", l))
+                name <- trimws(sub("^[[:space:]]*- name:", "", l))
+            if (grepl("^[[:space:]]*clearWith:[[:space:]]*$", l)) {
+                ind <- nchar(sub("clearWith.*", "", l))
+                entries <- character(0)
+                i <- i + 1L
+                while (i <= length(lines) && grepl("^[[:space:]]*- ", lines[i]) &&
+                       nchar(sub("-.*", "", lines[i])) >= ind) {
+                    entries <- c(entries, trimws(sub("^[[:space:]]*- ", "", lines[i])))
+                    i <- i + 1L
+                }
+                out[[length(out) + 1L]] <- list(name = name, entries = entries)
+                next
+            }
+            i <- i + 1L
+        }
+        out
+    }
+    droppers <- list(msa.r.yaml = c("groupVar", "clusterVar"),
+                     aisp.r.yaml = "clusterVar",
+                     msacheck.r.yaml = "clusterVar",
+                     mlmsa.r.yaml = "subject")
+    for (file in names(droppers)) {
+        lists <- clear_lists(file)
+        sample_based <- Filter(function(x) "vars" %in% x$entries, lists)
+        expect_gt(length(sample_based), 0)
+        for (x in sample_based)
+            for (v in droppers[[file]])
+                expect_true(v %in% x$entries, info = paste(file, x$name, v))
+    }
+    # The nine saved columns of Mokken Scale Analysis are among them.
+    # ES: Las nueve columnas guardadas de Mokken Scale Analysis están entre
+    # ellas.
+    saved <- c("gplusOV", "oplusOV", "gnormedOV", "u3OV", "htOV", "totalOV", "zOV", "sta9OV", "percOV")
+    msa <- clear_lists("msa.r.yaml")
+    names(msa) <- vapply(msa, `[[`, character(1), "name")
+    for (s in c(saved, "errorsPlot", "fitPlot", "hiPlot", "hijPlotImg", "normsPlotImg"))
+        expect_true(all(c("groupVar", "clusterVar") %in% msa[[s]]$entries), info = s)
+})

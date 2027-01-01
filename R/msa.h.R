@@ -766,6 +766,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "koopman_2021_rp"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -835,6 +836,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "kuijpers_2013"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -910,6 +912,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "mokken_1971"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -941,6 +944,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "vanginkel_2007"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1072,6 +1076,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "vanderark_2011"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1104,6 +1110,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showReliability && relIRC)",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1141,6 +1149,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "hubert_2008"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1203,6 +1213,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotHeight",
                     "plotWidth",
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1225,6 +1237,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1240,6 +1254,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1266,6 +1282,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "hubert_2008"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1324,6 +1342,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showFit && fitPlot)",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1356,6 +1376,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1371,6 +1393,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1386,6 +1410,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1401,6 +1427,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1416,6 +1444,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1431,6 +1461,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1446,6 +1478,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 measureType="continuous",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1468,6 +1502,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ellis_2014"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1536,6 +1572,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "oosterhuis_2017"),
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1575,6 +1613,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showNorms && normsZ)",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1615,6 +1655,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showNorms && normsStanines)",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1655,6 +1697,8 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showNorms && normsPercentiles)",
                 clearWith=list(
                     "vars",
+                    "groupVar",
+                    "clusterVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1710,6 +1754,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotHeight",
                     "plotWidth",
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1746,6 +1791,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotHeight",
                     "plotWidth",
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1783,6 +1829,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotHeight",
                     "plotWidth",
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1820,6 +1867,7 @@ msaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "plotHeight",
                     "plotWidth",
                     "vars",
+                    "groupVar",
                     "negItems",
                     "naHandling",
                     "twowaySets",
@@ -1860,7 +1908,7 @@ msaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "MokkenLab",
                 name = "msa",
-                version = c(1,1,1),
+                version = c(1,1,2),
                 options = options,
                 results = msaResults$new(options=options),
                 data = data,
