@@ -147,3 +147,26 @@ renders <- function(analysis, image, fun) {
 expectRejects <- function(expr, pattern) {
     expect_error(expr, pattern)
 }
+
+# Run an analysis with some saved-column (Output) options switched on, the
+# way jamovi sets them, so that Output$enabled is TRUE.
+# ES: Ejecutar un análisis con algunas opciones de columna guardada (Output)
+# activadas, como las pone jamovi, para que Output$enabled sea TRUE.
+runAnalysisWithOutputs <- function(name, data, outputs, ...) {
+    cls <- get(paste0(name, "Class"), envir = asNamespace("MokkenLab"))
+    opts <- get(paste0(name, "Options"), envir = asNamespace("MokkenLab"))$new(...)
+    for (o in outputs)
+        opts$.__enclos_env__$private$.options[[o]]$value <- list(value = TRUE)
+    analysis <- cls$new(options = opts, data = data)
+    analysis$init()
+    analysis$run()
+    analysis
+}
+
+# The notices shown at the top of the results.
+# ES: Los avisos que se muestran arriba en los resultados.
+mokkenNotes <- function(analysis) {
+    keys <- names(analysis$results$.__enclos_env__$private$.items)
+    keys <- keys[startsWith(keys, ".mokkenNote")]
+    vapply(keys, function(k) analysis$results$get(k)$content, character(1))
+}

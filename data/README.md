@@ -59,7 +59,7 @@ answer at random; `aberrant` = 1 marks them. `weight` (1-3) is a frequency
 weight and `sex` a grouping variable.
 
 What to expect in **Theoretical Subscales** with A = A1-A4, B = B1-B4,
-C = C1-C4 and C2 reversed (values from the 1.1.0 code):
+C = C1-C4 and C2 reversed (values from the 1.1.2 code):
 
 - H: A ≈ .62 and C ≈ .59 (strong), B ≈ .42 (moderate), with minimum Hi in B
   of .18, which is item B4.
@@ -70,10 +70,23 @@ C = C1-C4 and C2 reversed (values from the 1.1.0 code):
   with the A items.
 - Moving `B4` to subscale A makes the theoretical partition match AISP
   (DETECT ≈ 20.5, ASSI = RATIO = 1).
-- Person fit in Mokken Scale Analysis on A1-A4 and B4: Gnormed flags about
-  half of the 20 random responders. With five items some random patterns look
-  consistent by chance, which is the honest limit of person fit on short
-  scales.
+- Person fit in Mokken Scale Analysis on A1-A4 and B4 (487 respondents with
+  a person-fit value). The Person fit table gives two fences; the
+  interpretation and the key findings count respondents beyond the
+  **Adjusted fence** only:
+
+  | Statistic | Fence | Value | Respondents beyond | Of the 20 random responders |
+  |---|---|---|---|---|
+  | Gnormed | Tukey fence | 0.347 | 25 | 10 |
+  | Gnormed | Adjusted fence | 0.575 | 9 | 4 |
+  | U3 | Tukey fence | 0.318 | 19 | 11 |
+  | U3 | Adjusted fence | 0.511 | 7 | 5 |
+
+  The interpretation therefore reports Gnormed 9 and U3 7, and 10
+  respondents beyond the Adjusted fence of at least one statistic. Ht has no
+  value, because the items have five score categories. With five items many
+  random patterns look consistent by chance, which is the honest limit of
+  person fit on short scales.
 
 ## `mokkenlab_sim_personfit.csv`
 
@@ -83,9 +96,20 @@ score but pass the hardest items and fail the easiest ones (a reversed
 Guttman pattern).
 
 What to expect in **Mokken Scale Analysis** with all ten items and person fit
-on: Gnormed, U3 and Ht each flag all 15 reversed patterns beyond the extreme
-cut-off (Gnormed 15, U3 15, Ht 15 below −0.18), plus a few ordinary
-respondents beyond the mild cut-off. Ht of the reversed patterns is about
+on (388 respondents with a person-fit value):
+
+| Statistic | Fence | Value | Respondents beyond | Of the 15 reversed patterns |
+|---|---|---|---|---|
+| Gnormed | Tukey fence | 0.313 | 21 | 15 |
+| Gnormed | Adjusted fence | 0.635 | 15 | 15 |
+| U3 | Tukey fence | 0.323 | 20 | 15 |
+| U3 | Adjusted fence | 0.722 | 15 | 15 |
+| Ht (low values) | Tukey fence | 0.301 | 20 | 15 |
+| Ht (low values) | Adjusted fence | −0.177 | 15 | 15 |
+
+Beyond the Adjusted fence, the one the interpretation and the key findings
+count, each statistic flags exactly the 15 reversed patterns. The Tukey
+fence adds a few ordinary respondents. Ht of the reversed patterns is about
 −0.8, against a median of about 0.71 for the rest. Respondents with all
 items wrong or all right have no person-fit value.
 
